@@ -18,7 +18,31 @@
       <a href="index.html" class="btn btn--outline">← Volver</a>
     </div>
 
-    <div class="vacio">Próximamente: propuestas de logo</div>
+    <div class="logos" id="logos"></div>
   </main>
+
+  <dialog class="visor" id="visor">
+    <button type="button" class="visor__cerrar" id="visor-cerrar" aria-label="Cerrar">×</button>
+    <button type="button" class="visor__flecha visor__flecha--ant" id="visor-ant" aria-label="Anterior">‹</button>
+    <figure>
+      <img id="visor-img" alt="">
+      <figcaption id="visor-nombre"></figcaption>
+    </figure>
+    <button type="button" class="visor__flecha visor__flecha--sig" id="visor-sig" aria-label="Siguiente">›</button>
+  </dialog>
+
+  <script src="js/galeria.js"></script>
+  <script>
+    // Para añadir una propuesta: cópiala en logos/ y añádela a esta lista
+    const LOGOS = [
+      ...Array.from({ length: 26 }, (_, i) => `v${i + 1}.jpg`),
+      'v27.png',
+      'v28.jpg',
+    ];
+    crearGaleria(document.getElementById('logos'), LOGOS.map(archivo => ({
+      src: `logos/${archivo}`,
+      nombre: archivo.replace(/\.\w+$/, '').toUpperCase(),
+    })));
+  </script>
 </body>
 </html>

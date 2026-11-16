@@ -18,7 +18,53 @@
       <a href="index.html" class="btn btn--outline">← Volver</a>
     </div>
 
-    <div class="vacio">Próximamente: propuestas de estructura</div>
+    <section class="seccion">
+      <h2>Portadas de naturaleza</h2>
+      <p class="seccion__nota">Pulsa en cada una para verla de cerca, y otra vez para verla en grande.</p>
+      <div class="abanico" id="portadas"></div>
+    </section>
+
+    <section class="seccion">
+      <h2>Estructuras y secciones</h2>
+      <p class="seccion__nota">Pulsa en una para verla en grande y recorrerla hacia abajo.</p>
+      <div class="webs" id="estructuras"></div>
+    </section>
   </main>
+
+  <dialog class="visor" id="visor">
+    <button type="button" class="visor__cerrar" id="visor-cerrar" aria-label="Cerrar">×</button>
+    <button type="button" class="visor__flecha visor__flecha--ant" id="visor-ant" aria-label="Anterior">‹</button>
+    <figure>
+      <img id="visor-img" alt="">
+      <figcaption id="visor-nombre"></figcaption>
+    </figure>
+    <button type="button" class="visor__flecha visor__flecha--sig" id="visor-sig" aria-label="Siguiente">›</button>
+  </dialog>
+
+  <script src="js/galeria.js"></script>
+  <script src="js/abanico.js"></script>
+  <script src="js/webs.js"></script>
+  <script>
+    // Imágenes en estructuras/propuestas/ (cada una con su versión -mini para la miniatura)
+    const imagen = (archivo, nombre) => ({
+      src: `estructuras/propuestas/${archivo}.jpg`,
+      mini: `estructuras/propuestas/${archivo}-mini.jpg`,
+      nombre,
+    });
+
+    crearAbanico(document.getElementById('portadas'), [
+      { ...imagen('portada-1', 'Portada 1'), etiqueta: 'Niebla' },
+      { ...imagen('portada-2', 'Portada 2'), etiqueta: 'Cumbres' },
+      { ...imagen('portada-3', 'Portada 3'), etiqueta: 'Sendero' },
+    ]);
+
+    // Cada estructura es una lista: la primera es la original y las siguientes, sus variantes
+    crearWebs(document.getElementById('estructuras'), [
+      [imagen('estructura-1', 'Estructura 1'), imagen('estructura-1b', 'Estructura 1 · variante')],
+      [imagen('estructura-4', 'Estructura 2')],
+      [imagen('estructura-3', 'Estructura 3'), imagen('estructura-3b', 'Estructura 3 · variante')],
+      [imagen('estructura-2', 'Estructura 4')],
+    ]);
+  </script>
 </body>
 </html>
