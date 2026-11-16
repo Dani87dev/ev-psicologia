@@ -319,5 +319,7 @@ h1, h2, h3 { font-family: var(--font-title); line-height: 1.2; font-weight: 500;
 .web__selector--vacio { visibility: hidden; }
 .web__selector button[aria-pressed="true"] { background: var(--color-text); color: #fff; }
 @media (max-width: 700px) {
+  .logos { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .logo__nombre { font-size: .9rem; margin-top: .4rem; }
   .webs { grid-template-columns: repeat(2, minmax(0, 160px)); gap: 2rem 1.5rem; }
 }
