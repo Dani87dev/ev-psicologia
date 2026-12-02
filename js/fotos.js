@@ -1,8 +1,12 @@
 // ===== Configuración =====
-// Para añadir fotos: cópialas en img/fotos/ y escribe aquí su nombre de archivo.
+// Para añadir fotos: cópialas en fotos/ y escribe aquí su nombre de archivo.
+// Todas son de Pexels (licencia libre, uso comercial permitido, sin atribución obligatoria).
 const FOTOS = [
-  // 'consulta-luz.jpg',
-  // 'plantas.jpg',
+  'meditacion-grupo.jpg',    // pexels.com/photo/7363293 (usuario arthousestudio)
+  'brazos-abiertos.jpg',     // pexels.com/photo/18252122 (usuario majeed-hasanov)
+  'lluvia.jpg',              // pexels.com/photo/18252181 (usuario majeed-hasanov)
+  'mirada.jpg',              // pexels.com/photo/1439254 (usuario obviouslyarthur)
+  'meditacion-manos.jpg',    // pexels.com/photo/32097008 (usuario rulynurulihsan)
 ];
 
 // Email al que llega la selección
@@ -41,7 +45,7 @@ FOTOS.forEach(nombre => {
   boton.className = 'foto';
   boton.type = 'button';
   boton.setAttribute('aria-pressed', seleccion.includes(nombre));
-  boton.innerHTML = `<img src="img/fotos/${nombre}" alt="${nombre}" loading="lazy"><span class="foto__marca">✓</span>`;
+  boton.innerHTML = `<img src="fotos/${nombre}" alt="${nombre}" loading="lazy"><span class="foto__marca">✓</span>`;
 
   boton.addEventListener('click', () => {
     const elegida = seleccion.includes(nombre);
