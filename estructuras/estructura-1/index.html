@@ -8,20 +8,16 @@
   <title>María del Diego Barquín · Psicóloga en Palma y online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Nunito+Sans:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=1">
-  <link rel="stylesheet" href="../../css/volver.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=9">
 </head>
 <body>
-  <a href="../../estructuras.html" class="volver">← Volver</a>
-
   <!-- ===== Cabecera ===== -->
   <header class="cabecera" id="cabecera">
-    <div class="contenedor cabecera__fila">
-      <a href="#inicio" class="marca">
-        <span class="marca__sello">M</span>
-        <span class="marca__nombre">María del<br>Diego<br>Barquín</span>
-      </a>
+    <div class="contenedor-portada cabecera__fila">
+      <div class="logo-alterno">
+        <button type="button" class="marca marca--imagen" id="logo-btn" aria-label="Logo v1. Pulsa para ver el siguiente"><img id="logo-img" src="img/logos/v1.png" alt="María del Diego Barquín"></button>
+      </div>
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
@@ -29,7 +25,6 @@
         <a href="#enfoque">Enfoque</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#circulo">Círculo de Mujeres</a>
-        <a href="#agenda">Agenda</a>
         <a href="#contacto" class="boton boton--verde">Llamada de valoración</a>
       </nav>
     </div>
@@ -38,15 +33,17 @@
   <main>
     <!-- ===== Portada ===== -->
     <section class="hero" id="inicio">
-      <div class="contenedor hero__texto">
+      <img class="hero__imagen" src="img/cumbres.jpg" alt="">
+      <div class="hero__velo"></div>
+      <div class="contenedor-portada hero__contenedor"><div class="hero__texto">
         <p class="antetitulo">Psicología sanitaria · Palma y online</p>
         <h1>Un lugar firme desde el que mirar <em>lo que cambia</em></h1>
-        <p>Terapia psicológica con perspectiva de género, desde la terapia de aceptación y compromiso y el mindfulness.</p>
+        <p class="hero__subtitulo">Terapia psicológica con perspectiva de género, desde la terapia de aceptación y compromiso y el mindfulness.</p>
         <div class="botones">
           <a href="#contacto" class="boton boton--claro">Agenda tu llamada de valoración</a>
           <a href="#sobre-mi" class="boton boton--borde">Conóceme</a>
         </div>
-      </div>
+      </div></div>
     </section>
 
     <!-- ===== Sobre mí ===== -->
@@ -64,19 +61,14 @@
     <section class="lineas" id="enfoque">
       <div class="contenedor">
         <div class="titular-centro">
-          <p class="manuscrita manuscrita--flecha">así te acompaño</p>
+          <p class="manuscrita manuscrita--flecha">así te acompaño<svg viewBox="0 0 52 44" aria-hidden="true"><path d="M4 2 C 0 18, 10 34, 44 36 M36 29 L45 36 L36 42" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
           <h2>Mis líneas de <em class="subrayado">trabajo</em></h2>
           <p>Tres maneras de mirar que se entrelazan en cada sesión, a tu ritmo y sin juicios.</p>
         </div>
 
         <div class="lineas__grid">
           <article class="linea">
-            <svg class="linea__dibujo" viewBox="0 0 200 140" aria-hidden="true">
-              <ellipse cx="100" cy="78" rx="92" ry="56" fill="#efe1d3"/>
-              <circle cx="132" cy="44" r="18" fill="#e9b48f" opacity=".8"/>
-              <path d="M30 112 L88 44 L104 60 L118 50 L172 112 Z" fill="#8fa48b"/>
-              <path d="M88 44 L96 70 L90 88 L98 112" stroke="#f6f1e8" stroke-width="3" fill="none" stroke-linecap="round"/>
-            </svg>
+            <img class="linea__dibujo" src="img/lineas/aceptacion-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="img/lineas/aceptacion-1.jpg, img/linea-1.png" title="Pulsa para ver otra opción">
             <h3>Aceptación y compromiso</h3>
             <p>Hacer espacio a lo que duele, sin que sea eso lo que decida por ti, y caminar hacia lo que de verdad te importa.</p>
             <button type="button" class="saber-mas" aria-expanded="false">saber más →</button>
@@ -84,13 +76,7 @@
           </article>
 
           <article class="linea">
-            <svg class="linea__dibujo" viewBox="0 0 200 140" aria-hidden="true">
-              <ellipse cx="100" cy="88" rx="86" ry="36" fill="#d7e0d6"/>
-              <ellipse cx="100" cy="90" rx="52" ry="18" fill="none" stroke="#9fb3a0" stroke-width="2.5"/>
-              <ellipse cx="100" cy="90" rx="30" ry="9" fill="none" stroke="#9fb3a0" stroke-width="2"/>
-              <path d="M70 70 C 90 30, 140 26, 150 40 C 140 66, 100 80, 70 70 Z" fill="#7f9a7f"/>
-              <path d="M74 68 C 100 58, 125 48, 146 41" stroke="#d7e0d6" stroke-width="2" fill="none"/>
-            </svg>
+            <img class="linea__dibujo" src="img/lineas/mindfulness-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="img/lineas/mindfulness-1.jpg, img/linea-2.png" title="Pulsa para ver otra opción">
             <h3>Mindfulness</h3>
             <p>Volver al presente, respirar y aprender a mirar tus pensamientos y emociones con más amabilidad.</p>
             <button type="button" class="saber-mas" aria-expanded="false">saber más →</button>
@@ -98,14 +84,7 @@
           </article>
 
           <article class="linea">
-            <svg class="linea__dibujo" viewBox="0 0 200 140" aria-hidden="true">
-              <ellipse cx="100" cy="76" rx="76" ry="60" fill="#efe1e6"/>
-              <path d="M100 128 C 98 100, 92 80, 74 56 M100 128 C 102 96, 108 74, 128 50 M100 128 C 100 100, 100 80, 100 46" stroke="#8a7a5c" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <circle cx="72" cy="52" r="15" fill="#e7a98c" opacity=".9"/>
-              <circle cx="100" cy="40" r="15" fill="#c6a4c8" opacity=".9"/>
-              <circle cx="130" cy="46" r="15" fill="#efcf8f" opacity=".9"/>
-              <path d="M88 104 C 78 96, 74 90, 76 84 C 86 88, 92 96, 88 104 Z" fill="#8fa48b"/>
-            </svg>
+            <img class="linea__dibujo" src="img/lineas/genero-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="img/lineas/genero-1.jpg, img/linea-3.png" title="Pulsa para ver otra opción">
             <h3>Perspectiva de género</h3>
             <p>Entender cómo lo que nos han enseñado como mujeres pesa en el malestar, para que no lo cargues tú sola.</p>
             <button type="button" class="saber-mas" aria-expanded="false">saber más →</button>
@@ -117,7 +96,7 @@
 
     <!-- ===== Círculo de Mujeres ===== -->
     <section class="circulo" id="circulo">
-      <div class="contenedor circulo__fila">
+      <div class="contenedor--ancho circulo__fila">
         <div class="circulo__texto">
           <p class="manuscrita">un espacio para nosotras</p>
           <p class="circulo__pre">Círculo de</p>
@@ -133,17 +112,17 @@
 
           <div class="botones">
             <a href="#contacto" class="boton boton--claro">Quiero más información</a>
-            <a href="#agenda" class="enlace-manuscrito">ver cómo es un encuentro →</a>
+            <a href="#contacto" class="enlace-manuscrito">ver cómo es un encuentro →</a>
           </div>
         </div>
         <div class="circulo__foto">
-          <img src="img/circulo.jpg" alt="Mujer meditando sentada sobre la hierba" loading="lazy">
+          <img src="img/circulo-mujeres.jpg" alt="Un grupo de mujeres sentadas en círculo en un jardín" loading="lazy">
         </div>
       </div>
     </section>
 
     <!-- ===== Agenda ===== -->
-    <section class="agenda" id="agenda">
+    <section class="agenda" id="agenda" hidden>
       <div class="contenedor contenedor--estrecho">
         <div class="agenda__cabecera">
           <div>
@@ -198,7 +177,7 @@
 
     <!-- ===== Contacto ===== -->
     <section class="contacto" id="contacto">
-      <div class="contenedor contacto__fila">
+      <div class="contenedor--ancho contacto__fila">
         <div class="contacto__texto">
           <p class="manuscrita">¿comenzamos?</p>
           <h2>Damos el <em>primer paso</em> juntas</h2>
@@ -235,14 +214,16 @@
       </div>
       <div>
         <h4>Sígueme</h4>
-        <a href="#" class="pie__red">Instagram</a>
-        <a href="#" class="pie__red">Doctoralia ↗</a>
+        <a href="#" class="pie__red"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>Instagram</a>
+        <a href="#" class="pie__red">Doctoralia <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
         <p class="pie__suave">@mariadeldiego.psicologia</p>
       </div>
     </div>
-    <div class="contenedor pie__legal">
-      <p>Psicóloga General Sanitaria · Colegiada nº [número] · [Colegio Oficial de Psicología de las Illes Balears] · Registro sanitario [nº]</p>
-      <p><a href="#">Aviso legal</a> <a href="#">Privacidad</a> <a href="#">Cookies</a> © 2026 María del Diego Barquín</p>
+    <div class="pie__base">
+      <div class="contenedor pie__legal">
+        <p>Psicóloga General Sanitaria · Colegiada nº [número] · [Colegio Oficial de Psicología de las Illes Balears] · Registro sanitario [nº]</p>
+        <p><a href="#">Aviso legal</a> <a href="#">Privacidad</a> <a href="#">Cookies</a> © 2026 María del Diego Barquín</p>
+      </div>
     </div>
   </footer>
 
@@ -262,6 +243,31 @@
     // Cabecera con fondo al bajar
     const cabecera = document.getElementById('cabecera');
     const marcar = () => cabecera.classList.toggle('cabecera--fija', scrollY > 40);
+    // Logos para comparar: al pulsar el logo pasa al siguiente
+    const LOGOS = ['v1', 'v10', 'v19', 'v24', 'v18'];
+    const logoImg = document.getElementById('logo-img');
+    const logoBtn = document.getElementById('logo-btn');
+    let logoActual = 0;
+    try { logoActual = Math.max(0, LOGOS.indexOf(localStorage.getItem('logo-elegido'))); } catch (e) {}
+    LOGOS.forEach(v => { new Image().src = `img/logos/${v}.png`; });
+    const mostrarLogo = () => {
+      const v = LOGOS[logoActual];
+      logoImg.src = `img/logos/${v}.png`;
+      logoBtn.title = `Logo ${v} (${logoActual + 1}/${LOGOS.length}) · pulsa para ver el siguiente`;
+      logoBtn.setAttribute('aria-label', `Logo ${v}. Pulsa para ver el siguiente`);
+      try { localStorage.setItem('logo-elegido', v); } catch (e) {}
+    };
+    logoBtn.addEventListener('click', () => {
+      logoActual = (logoActual + 1) % LOGOS.length;
+      mostrarLogo();
+      medirCabecera();
+    });
+    mostrarLogo();
+
+    // La portada ocupa el resto de la ventana: 100vh menos la cabecera
+    const medirCabecera = () => document.documentElement.style.setProperty('--alto-cabecera', cabecera.offsetHeight + 'px');
+    addEventListener('resize', medirCabecera);
+    medirCabecera();
     addEventListener('scroll', marcar, { passive: true });
     marcar();
 
@@ -272,6 +278,17 @@
       b.setAttribute('aria-expanded', !extra.hidden);
       b.textContent = extra.hidden ? 'saber más →' : 'cerrar ↑';
     }));
+    // Dibujos de las líneas: al pulsar, pasa a la siguiente opción
+    document.querySelectorAll('.linea__dibujo[data-opciones]').forEach(img => {
+      const opciones = img.dataset.opciones.split(',').map(o => o.trim());
+      let actual = 0;
+      opciones.forEach(o => { new Image().src = o; });
+      img.addEventListener('click', () => {
+        actual = (actual + 1) % opciones.length;
+        img.src = opciones[actual];
+        img.classList.toggle('linea__dibujo--antiguo', opciones[actual].endsWith('.png'));
+      });
+    });
   </script>
 </body>
 </html>
