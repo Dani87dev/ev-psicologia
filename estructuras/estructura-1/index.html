@@ -8,8 +8,8 @@
   <title>María del Diego Barquín · Psicóloga en Palma y online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=9">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=10">
 </head>
 <body>
   <!-- ===== Cabecera ===== -->
@@ -118,6 +118,69 @@
         <div class="circulo__foto">
           <img src="img/circulo-mujeres.jpg" alt="Un grupo de mujeres sentadas en círculo en un jardín" loading="lazy">
         </div>
+      </div>
+    </section>
+
+    <!-- ===== ¿Cómo empezamos? ===== -->
+    <section class="proceso" id="como-empezamos" aria-labelledby="proceso-titulo">
+      <div class="proceso__inner">
+
+        <header class="proceso__header">
+          <svg class="proceso__brote" viewBox="0 0 96 96" width="84" height="84" aria-hidden="true">
+            <path d="M48 86 C 48 72, 47 60, 49 46 C 50 38, 52 32, 56 26" fill="none" stroke="#2F4037" stroke-width="3" stroke-linecap="round"/>
+            <path d="M48 58 C 40 60, 24 58, 14 46 C 10 41, 9 36, 10 32 C 24 30, 38 36, 46 50 C 47 53, 48 56, 48 58 Z" fill="#7E9A6B"/>
+            <path d="M47 56 C 38 50, 26 42, 14 34" fill="none" stroke="#5E7A4E" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M54 32 C 60 34, 74 34, 82 24 C 86 19, 87 13, 86 8 C 72 7, 60 14, 55 26 C 54 28, 54 30, 54 32 Z" fill="#A65A38"/>
+            <path d="M55 30 C 62 24, 72 16, 85 9" fill="none" stroke="#8A4A2D" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M30 88 C 36 82, 60 82, 66 88 Z" fill="#8B6B4A" opacity="0.55"/>
+          </svg>
+          <h2 class="proceso__titulo" id="proceso-titulo">¿Cómo <span>empezamos?</span></h2>
+        </header>
+
+        <div class="proceso__media">
+          <video class="proceso__video" autoplay muted loop playsinline preload="metadata"
+                 poster="img/jardinera-quieta.jpg"
+                 aria-label="Una jardinera con cuatro plantas que crecen de izquierda a derecha, de un brote a una planta llena de flores">
+            <source src="img/jardinera-viento.mp4" type="video/mp4">
+          </video>
+          <picture class="proceso__fija">
+            <source srcset="img/jardinera-quieta.webp" type="image/webp">
+            <img src="img/jardinera-quieta.jpg" width="1650" height="855"
+                 alt="Una jardinera con cuatro plantas que crecen de izquierda a derecha, de un brote a una planta llena de flores">
+          </picture>
+        </div>
+
+        <svg class="proceso__lineas" viewBox="0 0 1100 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M87 0 C 87 40, 145 30, 145 70"/><circle cx="87" cy="3" r="4"/>
+          <path d="M293 0 C 293 40, 415 30, 415 70"/><circle cx="293" cy="3" r="4"/>
+          <path d="M522 0 C 522 40, 685 30, 685 70"/><circle cx="522" cy="3" r="4"/>
+          <path d="M855 0 C 855 40, 955 30, 955 70"/><circle cx="855" cy="3" r="4"/>
+        </svg>
+
+        <ol class="proceso__pasos">
+          <li class="paso">
+            <span class="paso__num" aria-hidden="true">1</span>
+            <span class="paso__etiqueta">Gratuita</span>
+            <h3 class="paso__titulo">Llamada de valoración</h3>
+            <p class="paso__texto">[Duración]. Me cuentas qué te trae, sin compromiso. Es un rato para conocernos.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__num" aria-hidden="true">2</span>
+            <h3 class="paso__titulo">Primeras sesiones</h3>
+            <p class="paso__texto">Vemos con calma lo que te pasa y acordamos juntas en qué vamos a trabajar.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__num" aria-hidden="true">3</span>
+            <h3 class="paso__titulo">El proceso</h3>
+            <p class="paso__texto">Sesiones [frecuencia y duración], en consulta, online o en la naturaleza.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__num" aria-hidden="true">4</span>
+            <h3 class="paso__titulo">Cierre</h3>
+            <p class="paso__texto">Vamos hacia tu autonomía, para que sigas tu camino con tus propias herramientas.</p>
+          </li>
+        </ol>
+
       </div>
     </section>
 
