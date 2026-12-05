@@ -584,3 +584,54 @@ h1 em, h2 em { font-style: italic; }
   .precio__linea rect { animation: none !important; stroke-dasharray: none !important; }
   .precio { transition: none; }
 }
+
+/* ===== Sesiones y tarifas · versión 6 ===== */
+.tarifas6 { padding: 96px 20px 110px; background: #F7EFE0; font-family: 'Jost', system-ui, sans-serif; }
+.tarifas6__inner { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.tarifas6__titulo {
+  margin: 0; font-family: 'Jost', system-ui, sans-serif; font-weight: 300;
+  font-size: clamp(34px, 6vw, 64px); line-height: 1; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #2F4037; text-align: center;
+}
+.tarifas6__titulo span { font-weight: 600; color: #A65A38; }
+.tarifas6__intro { margin: 22px 0 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #55524B; text-align: center; }
+.tarifas6__tarjetas {
+  list-style: none; margin: 72px 0 0; padding: 0; width: 100%;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch;
+}
+.tarifa6 {
+  --t-fondo: #FBF5EE; --t-titulo: #2F4037; --t-texto: #55524B; --t-precio: #A65A38; --t-boton: #2F4037; --t-linea: #2F4037; --t-check: #A65A38;
+  position: relative; display: flex; flex-direction: column;
+  padding: 40px 28px 34px; border-radius: 18px;
+  background: var(--t-fondo); box-shadow: 0 10px 24px rgba(47, 64, 55, 0.1);
+}
+.tarifa6--oscura {
+  --t-fondo: #2F4037; --t-titulo: #FBF5EE; --t-texto: #D9E2D3; --t-precio: #E8B79A; --t-boton: #A65A38; --t-linea: #FBF5EE; --t-check: #E8B79A;
+  box-shadow: 0 24px 48px rgba(47, 64, 55, 0.28);
+}
+.tarifa6--borde { border: 1.5px solid #A65A38; }
+.tarifa6__etiqueta {
+  position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+  padding: 6px 16px; border-radius: 999px; background: #A65A38; color: #FBF5EE;
+  font-size: 12px; font-weight: 600; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+}
+.tarifa6__cabecera { display: flex; align-items: center; gap: 12px; }
+.tarifa6__icono { flex: none; fill: none; stroke: var(--t-titulo); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tarifa6__titulo { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1; letter-spacing: 0; color: var(--t-titulo); }
+.tarifa6__desc { margin: 10px 0 0; min-height: 45px; font-size: 15px; line-height: 1.5; color: var(--t-texto); }
+.tarifa6__importe { margin-top: 26px; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.tarifa6__cifra { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 60px; line-height: 1; color: var(--t-precio); }
+.tarifa6__por { font-size: 15px; color: var(--t-texto); }
+.tarifa6__duracion { margin: 6px 0 0; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-texto); }
+.tarifa6__boton {
+  margin-top: 24px; display: flex; align-items: center; justify-content: center; min-height: 50px;
+  border-radius: 999px; background: var(--t-boton); color: #FBF5EE;
+  font-size: 15px; font-weight: 500; text-decoration: none;
+}
+.tarifa6__boton:hover { color: #FBF5EE; filter: brightness(1.1); }
+.tarifa6__separador { display: block; margin: 26px 0 20px; height: 1px; background: var(--t-linea); opacity: 0.15; }
+.tarifa6__lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.tarifa6__lista li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--t-texto); }
+.tarifa6__check { flex: none; margin-top: 3px; fill: none; stroke: var(--t-check); stroke-linecap: round; stroke-linejoin: round; }
+.tarifa6__check circle { stroke-width: 1.5; }
+.tarifa6__check path { stroke-width: 1.8; }
