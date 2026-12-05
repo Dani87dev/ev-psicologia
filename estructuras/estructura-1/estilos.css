@@ -357,3 +357,121 @@ h1 em, h2 em { font-style: italic; }
   .proceso__video { display: none; }
   .proceso__fija { display: block; }
 }
+
+/* ===== Sesiones y tarifas ===== */
+/* Cada vitrina mide 280 × 820 px en el diseño. Para adaptarla se escala entera
+   con --s, así el texto sigue cayendo dentro del cristal del marco. */
+.tarifas {
+  --s: 1;
+  background: #F7EFE0;
+  padding: 96px 20px 100px;
+  font-family: 'Jost', system-ui, sans-serif;
+  overflow: hidden;
+}
+.tarifas__inner { max-width: 1300px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.tarifas__titulo {
+  margin: 0;
+  font-family: 'Jost', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: clamp(34px, 6vw, 64px);
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2F4037;
+  text-align: center;
+}
+.tarifas__titulo span { font-weight: 600; color: #A65A38; }
+.tarifas__intro { margin: 22px 0 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #55524B; text-align: center; }
+
+.vits {
+  list-style: none; margin: 48px 0 0; padding: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, calc(280px * var(--s)));
+  justify-content: space-between;
+  row-gap: 56px;
+}
+.vit-celda { position: relative; width: calc(280px * var(--s)); height: calc(820px * var(--s)); }
+.vit {
+  position: absolute; left: 50%; top: 50%;
+  width: 280px; height: 820px;
+  transform: translate(-50%, -50%) scale(var(--s));
+  transition: transform .45s ease;
+}
+.vit img { position: absolute; max-width: none; pointer-events: none; }
+.vit .gris { filter: grayscale(0.6) brightness(1.02); opacity: .9; transition: opacity .45s ease; }
+.vit .color { left: -63px; top: -20px; width: 415px; height: 871px; opacity: 0; transition: opacity .45s ease; }
+.vit--consulta .gris   { left: -86px; top: 2px; width: 443px; height: 806px; }
+.vit--naturaleza .gris { left: -60px; top: 9px; width: 399px; height: 827px; }
+.vit--online .gris     { left: -78px; top: 2px; width: 443px; height: 806px; }
+.vit--pack .gris       { left: -59px; top: 9px; width: 399px; height: 827px; }
+
+.vit .txt {
+  position: absolute; left: 32px; top: 180px; width: 215px; height: 600px;
+  padding: 18px 16px;
+  display: flex; flex-direction: column; text-align: center;
+  opacity: .82; transition: opacity .45s ease;
+}
+.vit__etiqueta {
+  align-self: center; padding: 4px 12px; border-radius: 999px;
+  background: #A65A38; color: #FBF5EE;
+  font-size: 10.5px; font-weight: 600; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.vit__etiqueta--vacia { height: 22px; padding: 0; background: none; }
+.vit__icono { align-self: center; margin-top: 12px; fill: none; stroke: #2F4037; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.vit__titulo { margin: 8px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; line-height: 1.05; letter-spacing: 0; color: #2F4037; }
+.vit__desc { margin: 6px 0 0; min-height: 38px; font-size: 13px; line-height: 1.45; color: #55524B; }
+.vit__precio { margin: 12px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 48px; line-height: 1; color: #A65A38; }
+.vit__pie { margin: 4px 0 0; font-size: 11px; font-weight: 500; line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; color: #6B6A63; }
+.vit .btn {
+  margin-top: 16px; display: flex; align-items: center; justify-content: center; min-height: 44px;
+  border-radius: 999px; background: #6E7A70; color: #FBF5EE;
+  font-size: 14px; font-weight: 500; text-decoration: none;
+  transition: background .45s ease;
+}
+.vit .btn:hover { color: #FBF5EE; }
+.vit__separador { display: block; margin: 18px auto 14px; width: 48px; height: 1px; background: #A65A38; opacity: 0.5; }
+.vit__lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; text-align: left; }
+.vit__lista li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.4; color: #55524B; }
+.vit__check { flex: none; margin-top: 2px; fill: none; stroke: #A65A38; stroke-linecap: round; stroke-linejoin: round; }
+.vit__check circle { stroke-width: 1.6; }
+.vit__check path { stroke-width: 1.9; }
+
+/* Estado destacado: al pasar el ratón o la seleccionada (En la naturaleza) */
+.vit.sel, .vit:hover { transform: translate(-50%, -50%) scale(calc(var(--s) * 1.04)); }
+.vit.sel .gris, .vit:hover .gris { opacity: 0; }
+.vit.sel .color, .vit:hover .color { opacity: 1; }
+.vit.sel .txt, .vit:hover .txt { opacity: 1; }
+.vit.sel .btn, .vit:hover .btn { background: #A65A38; }
+/* Al pasar por otra vitrina, la seleccionada vuelve a reposo */
+.vits:hover .vit.sel:not(:hover) { transform: translate(-50%, -50%) scale(var(--s)); }
+.vits:hover .vit.sel:not(:hover) .gris { opacity: .9; }
+.vits:hover .vit.sel:not(:hover) .color { opacity: 0; }
+.vits:hover .vit.sel:not(:hover) .txt { opacity: .82; }
+.vits:hover .vit.sel:not(:hover) .btn { background: #6E7A70; }
+
+/* Pantallas medianas: las cuatro en fila, algo más pequeñas */
+@media (max-width: 1440px) { .tarifas { --s: .86; } .tarifas__inner { max-width: 1160px; } }
+@media (max-width: 1200px) { .tarifas { --s: .74; } .tarifas__inner { max-width: 960px; } }
+/* Tablet: 2 × 2 */
+@media (max-width: 1024px) {
+  .tarifas { --s: .86; }
+  .vits { grid-template-columns: repeat(2, calc(280px * var(--s))); justify-content: center; column-gap: 110px; }
+}
+/* Móvil: una columna */
+@media (max-width: 760px) {
+  .tarifas { --s: .84; padding: 64px 16px 72px; }
+  .tarifas__intro { font-size: 16px; }
+  .vits { grid-template-columns: calc(280px * var(--s)); row-gap: 40px; }
+}
+/* Sin ratón (móvil, tablet táctil): todas en color */
+@media (hover: none) {
+  .vit .gris, .vits:hover .vit.sel:not(:hover) .gris { opacity: 0; }
+  .vit .color, .vits:hover .vit.sel:not(:hover) .color { opacity: 1; }
+  .vit .txt, .vits:hover .vit.sel:not(:hover) .txt { opacity: 1; }
+  .vit .btn, .vits:hover .vit.sel:not(:hover) .btn { background: #A65A38; }
+  .vit.sel, .vit:hover { transform: translate(-50%, -50%) scale(var(--s)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vit, .vit * { transition: none; }
+}
