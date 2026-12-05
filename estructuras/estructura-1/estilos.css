@@ -635,3 +635,21 @@ h1 em, h2 em { font-style: italic; }
 .tarifa6__check { flex: none; margin-top: 3px; fill: none; stroke: var(--t-check); stroke-linecap: round; stroke-linejoin: round; }
 .tarifa6__check circle { stroke-width: 1.5; }
 .tarifa6__check path { stroke-width: 1.8; }
+
+/* ===== Selector de versiones (provisional) ===== */
+.selector-version {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 10px 16px;
+  font-family: 'Jost', system-ui, sans-serif; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--suave);
+}
+.selector-version__etiqueta { min-width: 8.5em; text-align: center; }
+.selector-version__flecha {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--linea); background: transparent; color: var(--tinta);
+  font-size: 18px; line-height: 1; cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.selector-version__flecha:hover { background: var(--arena); border-color: #cfc6b6; }
+.selector-version__flecha:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+/* /Selector de versiones */

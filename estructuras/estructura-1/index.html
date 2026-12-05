@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;500;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=12">
+  <link rel="stylesheet" href="estilos.css?v=13">
 </head>
 <body>
   <!-- ===== Cabecera ===== -->
@@ -186,6 +186,16 @@
 
     <!-- ===== Sesiones y tarifas ===== -->
     <div class="tarifas-versiones" id="tarifas">
+      <!-- SELECTOR DE VERSIONES (provisional, para enseñárselo a María) · para quitarlo:
+           borrar este bloque, el <script> de selector-version.js, el bloque «Selector de versiones»
+           de estilos.css y las secciones de las versiones que no se queden. -->
+      <div class="selector-version" data-selector-version>
+        <button type="button" class="selector-version__flecha" data-dir="-1" aria-label="Versión anterior">‹</button>
+        <span class="selector-version__etiqueta" aria-live="polite">Versión 30</span>
+        <button type="button" class="selector-version__flecha" data-dir="1" aria-label="Versión siguiente">›</button>
+      </div>
+      <!-- /SELECTOR DE VERSIONES -->
+
       <!-- Versión 30 (la principal) -->
       <section class="precios" data-version="v30" aria-labelledby="precios-titulo">
         <img class="precios__fondo" src="img/tarifas/fondo-rincon-consulta.png" alt="" loading="lazy">
@@ -639,5 +649,6 @@
       });
     });
   </script>
+  <script src="selector-version.js"></script><!-- SELECTOR DE VERSIONES (provisional) -->
 </body>
 </html>
