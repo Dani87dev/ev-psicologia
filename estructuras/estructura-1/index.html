@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;500;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=11">
+  <link rel="stylesheet" href="estilos.css?v=12">
 </head>
 <body>
   <!-- ===== Cabecera ===== -->
@@ -185,103 +185,210 @@
     </section>
 
     <!-- ===== Sesiones y tarifas ===== -->
-    <section class="tarifas" id="tarifas" aria-labelledby="tarifas-titulo">
-      <div class="tarifas__inner">
-        <h2 class="tarifas__titulo" id="tarifas-titulo">Sesiones y <span>tarifas</span></h2>
-        <p class="tarifas__intro">La primera llamada de valoración es gratuita. Después, eliges la modalidad que mejor encaje contigo.</p>
+    <div class="tarifas-versiones" id="tarifas">
+      <!-- Versión 30 (la principal) -->
+      <section class="precios" data-version="v30" aria-labelledby="precios-titulo">
+        <img class="precios__fondo" src="img/tarifas/fondo-rincon-consulta.png" alt="" loading="lazy">
+        <div class="precios__inner">
+          <span class="precios__antetitulo">Precios</span>
+          <h2 class="precios__titulo" id="precios-titulo">Sesiones y tarifas</h2>
+          <p class="precios__intro">La primera llamada de valoración es gratuita. Después, eliges la modalidad que mejor encaje contigo.</p>
+          <ul class="precios__tarjetas">
+            <li class="precio" tabindex="0">
+              <svg class="precio__linea" aria-hidden="true"><rect class="s0" pathLength="100"></rect><rect class="s1" pathLength="100"></rect><rect class="s2" pathLength="100"></rect><rect class="s3" pathLength="100"></rect><rect class="s4" pathLength="100"></rect><rect class="s5" pathLength="100"></rect><rect class="s6" pathLength="100"></rect></svg>
+              <div class="precio__dibujo"><img src="img/tarifas/dibujo-consulta.png" alt="" loading="lazy"></div>
+              <article class="precio__cuerpo">
+                <div class="precio__cabecera">
+                  <span class="precio__etiqueta">Presencial</span>
+                  <h3 class="precio__titulo">En consulta</h3>
+                </div>
+                <div class="precio__contenido">
+                  <p class="precio__desc">Presencial, cara a cara.</p>
+                  <div class="precio__importe"><span class="precio__cifra">70<span>€</span></span><span class="precio__por">/ sesión</span></div>
+                  <p class="precio__duracion">[Duración] min</p>
+                  <a class="precio__boton" href="#contacto">Reservar</a>
+                  <span class="precio__separador" aria-hidden="true"></span>
+                  <ul class="precio__lista">
+                    <li>Sesión individual presencial</li>
+                    <li>Un espacio tranquilo y confidencial</li>
+                    <li>Consulta en [zona / dirección]</li>
+                    <li>Primera llamada de valoración gratuita</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="precio" tabindex="0">
+              <svg class="precio__linea" aria-hidden="true"><rect class="s0" pathLength="100"></rect><rect class="s1" pathLength="100"></rect><rect class="s2" pathLength="100"></rect><rect class="s3" pathLength="100"></rect><rect class="s4" pathLength="100"></rect><rect class="s5" pathLength="100"></rect><rect class="s6" pathLength="100"></rect></svg>
+              <div class="precio__dibujo"><img src="img/tarifas/dibujo-naturaleza.png" alt="" loading="lazy"></div>
+              <article class="precio__cuerpo precio__cuerpo--destacada">
+                <div class="precio__cabecera">
+                  <span class="precio__etiqueta">Al aire libre</span>
+                  <h3 class="precio__titulo">En la naturaleza</h3>
+                </div>
+                <div class="precio__contenido">
+                  <p class="precio__desc">Terapia caminando, al aire libre.</p>
+                  <div class="precio__importe"><span class="precio__cifra">85<span>€</span></span><span class="precio__por">/ sesión</span></div>
+                  <p class="precio__duracion">[Duración] min</p>
+                  <a class="precio__boton precio__boton--lleno" href="#contacto">Reservar</a>
+                  <span class="precio__separador" aria-hidden="true"></span>
+                  <ul class="precio__lista">
+                    <li>Sesión individual al aire libre</li>
+                    <li>Caminando o en un lugar tranquilo</li>
+                    <li>Para reconectar con el cuerpo y el entorno</li>
+                    <li>Lugar: [zona]</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="precio" tabindex="0">
+              <svg class="precio__linea" aria-hidden="true"><rect class="s0" pathLength="100"></rect><rect class="s1" pathLength="100"></rect><rect class="s2" pathLength="100"></rect><rect class="s3" pathLength="100"></rect><rect class="s4" pathLength="100"></rect><rect class="s5" pathLength="100"></rect><rect class="s6" pathLength="100"></rect></svg>
+              <div class="precio__dibujo"><img src="img/tarifas/dibujo-online.png" alt="" loading="lazy"></div>
+              <article class="precio__cuerpo">
+                <div class="precio__cabecera">
+                  <span class="precio__etiqueta">A distancia</span>
+                  <h3 class="precio__titulo">Online</h3>
+                </div>
+                <div class="precio__contenido">
+                  <p class="precio__desc">Por videollamada, desde donde estés.</p>
+                  <div class="precio__importe"><span class="precio__cifra">60<span>€</span></span><span class="precio__por">/ sesión</span></div>
+                  <p class="precio__duracion">[Duración] min</p>
+                  <a class="precio__boton" href="#contacto">Reservar</a>
+                  <span class="precio__separador" aria-hidden="true"></span>
+                  <ul class="precio__lista">
+                    <li>Sesión individual por videollamada</li>
+                    <li>Desde casa o donde te sientas cómoda</li>
+                    <li>El mismo acompañamiento que en consulta</li>
+                    <li>Primera llamada de valoración gratuita</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="precio" tabindex="0">
+              <svg class="precio__linea" aria-hidden="true"><rect class="s0" pathLength="100"></rect><rect class="s1" pathLength="100"></rect><rect class="s2" pathLength="100"></rect><rect class="s3" pathLength="100"></rect><rect class="s4" pathLength="100"></rect><rect class="s5" pathLength="100"></rect><rect class="s6" pathLength="100"></rect></svg>
+              <div class="precio__dibujo"><img src="img/tarifas/dibujo-pack.png" alt="" loading="lazy"></div>
+              <article class="precio__cuerpo">
+                <div class="precio__cabecera">
+                  <span class="precio__etiqueta">Ahorra</span>
+                  <h3 class="precio__titulo">Pack de 5</h3>
+                </div>
+                <div class="precio__contenido">
+                  <p class="precio__desc">Para darle continuidad al proceso.</p>
+                  <div class="precio__importe"><span class="precio__cifra">325<span>€</span></span><span class="precio__por">/ 5 sesiones</span></div>
+                  <p class="precio__duracion">[Duración] min</p>
+                  <a class="precio__boton" href="#contacto">Reservar pack</a>
+                  <span class="precio__separador" aria-hidden="true"></span>
+                  <ul class="precio__lista">
+                    <li>5 sesiones individuales</li>
+                    <li>Válido para [modalidades]</li>
+                    <li>Caduca a los [plazo]</li>
+                    <li>Ahorras 25 € frente a sesiones sueltas</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Versión 11 -->
+      <section class="tarifas" data-version="v11" aria-labelledby="tarifas-titulo" hidden>
+        <div class="tarifas__inner">
+          <h2 class="tarifas__titulo" id="tarifas-titulo">Sesiones y <span>tarifas</span></h2>
+          <p class="tarifas__intro">La primera llamada de valoración es gratuita. Después, eliges la modalidad que mejor encaje contigo.</p>
     
-        <ul class="vits">
-          <li class="vit-celda">
-            <div class="vit vit--consulta">
-              <img class="gris" src="img/tarifas/consulta-gris.webp" alt="">
-              <img class="color" src="img/tarifas/consulta-color.webp" alt="">
-              <div class="txt">
-                <span class="vit__etiqueta vit__etiqueta--vacia" aria-hidden="true"></span>
-                <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M8 40 V22 L24 10 L40 22 V40 Z"/><path d="M20 40 V30 H28 V40"/></svg>
-                <h3 class="vit__titulo">En consulta</h3>
-                <p class="vit__desc">Presencial, cara a cara.</p>
-                <p class="vit__precio">70 €</p>
-                <p class="vit__pie">Sesión · [Duración] min</p>
-                <a class="btn" href="#contacto">Reservar</a>
-                <span class="vit__separador" aria-hidden="true"></span>
-                <ul class="vit__lista">
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual presencial</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Espacio tranquilo y confidencial</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Consulta en [zona]</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>1.ª llamada de valoración gratuita</span></li>
-                </ul>
+          <ul class="vits">
+            <li class="vit-celda">
+              <div class="vit vit--consulta">
+                <img class="gris" src="img/tarifas/consulta-gris.webp" alt="">
+                <img class="color" src="img/tarifas/consulta-color.webp" alt="">
+                <div class="txt">
+                  <span class="vit__etiqueta vit__etiqueta--vacia" aria-hidden="true"></span>
+                  <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M8 40 V22 L24 10 L40 22 V40 Z"/><path d="M20 40 V30 H28 V40"/></svg>
+                  <h3 class="vit__titulo">En consulta</h3>
+                  <p class="vit__desc">Presencial, cara a cara.</p>
+                  <p class="vit__precio">70 €</p>
+                  <p class="vit__pie">Sesión · [Duración] min</p>
+                  <a class="btn" href="#contacto">Reservar</a>
+                  <span class="vit__separador" aria-hidden="true"></span>
+                  <ul class="vit__lista">
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual presencial</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Espacio tranquilo y confidencial</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Consulta en [zona]</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>1.ª llamada de valoración gratuita</span></li>
+                  </ul>
+                </div>
               </div>
-            </div>
-          </li>
-          <li class="vit-celda">
-            <div class="vit vit--naturaleza sel">
-              <img class="gris" src="img/tarifas/naturaleza-gris.webp" alt="">
-              <img class="color" src="img/tarifas/naturaleza-color.webp" alt="">
-              <div class="txt">
-                <span class="vit__etiqueta">Al aire libre</span>
-                <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M24 42 V20"/><path d="M24 26 C 14 26, 10 18, 12 10 C 20 10, 25 16, 24 26 Z"/><path d="M24 22 C 32 22, 37 16, 36 8 C 28 8, 24 14, 24 22 Z"/><path d="M12 42 H36"/></svg>
-                <h3 class="vit__titulo">En la naturaleza</h3>
-                <p class="vit__desc">Terapia caminando, al aire libre.</p>
-                <p class="vit__precio">85 €</p>
-                <p class="vit__pie">Sesión · [Duración] min</p>
-                <a class="btn" href="#contacto">Reservar</a>
-                <span class="vit__separador" aria-hidden="true"></span>
-                <ul class="vit__lista">
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual al aire libre</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Caminando o en un lugar tranquilo</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Reconectar con cuerpo y entorno</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Lugar: [zona]</span></li>
-                </ul>
+            </li>
+            <li class="vit-celda">
+              <div class="vit vit--naturaleza sel">
+                <img class="gris" src="img/tarifas/naturaleza-gris.webp" alt="">
+                <img class="color" src="img/tarifas/naturaleza-color.webp" alt="">
+                <div class="txt">
+                  <span class="vit__etiqueta">Al aire libre</span>
+                  <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M24 42 V20"/><path d="M24 26 C 14 26, 10 18, 12 10 C 20 10, 25 16, 24 26 Z"/><path d="M24 22 C 32 22, 37 16, 36 8 C 28 8, 24 14, 24 22 Z"/><path d="M12 42 H36"/></svg>
+                  <h3 class="vit__titulo">En la naturaleza</h3>
+                  <p class="vit__desc">Terapia caminando, al aire libre.</p>
+                  <p class="vit__precio">85 €</p>
+                  <p class="vit__pie">Sesión · [Duración] min</p>
+                  <a class="btn" href="#contacto">Reservar</a>
+                  <span class="vit__separador" aria-hidden="true"></span>
+                  <ul class="vit__lista">
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual al aire libre</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Caminando o en un lugar tranquilo</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Reconectar con cuerpo y entorno</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Lugar: [zona]</span></li>
+                  </ul>
+                </div>
               </div>
-            </div>
-          </li>
-          <li class="vit-celda">
-            <div class="vit vit--online">
-              <img class="gris" src="img/tarifas/online-gris.webp" alt="">
-              <img class="color" src="img/tarifas/online-color.webp" alt="">
-              <div class="txt">
-                <span class="vit__etiqueta vit__etiqueta--vacia" aria-hidden="true"></span>
-                <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="3"/><path d="M18 40 H30 M24 34 V40"/></svg>
-                <h3 class="vit__titulo">Online</h3>
-                <p class="vit__desc">Por videollamada, desde donde estés.</p>
-                <p class="vit__precio">60 €</p>
-                <p class="vit__pie">Sesión · [Duración] min</p>
-                <a class="btn" href="#contacto">Reservar</a>
-                <span class="vit__separador" aria-hidden="true"></span>
-                <ul class="vit__lista">
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual por videollamada</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Desde casa o donde estés cómoda</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Mismo acompañamiento que en consulta</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>1.ª llamada de valoración gratuita</span></li>
-                </ul>
+            </li>
+            <li class="vit-celda">
+              <div class="vit vit--online">
+                <img class="gris" src="img/tarifas/online-gris.webp" alt="">
+                <img class="color" src="img/tarifas/online-color.webp" alt="">
+                <div class="txt">
+                  <span class="vit__etiqueta vit__etiqueta--vacia" aria-hidden="true"></span>
+                  <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="3"/><path d="M18 40 H30 M24 34 V40"/></svg>
+                  <h3 class="vit__titulo">Online</h3>
+                  <p class="vit__desc">Por videollamada, desde donde estés.</p>
+                  <p class="vit__precio">60 €</p>
+                  <p class="vit__pie">Sesión · [Duración] min</p>
+                  <a class="btn" href="#contacto">Reservar</a>
+                  <span class="vit__separador" aria-hidden="true"></span>
+                  <ul class="vit__lista">
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual por videollamada</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Desde casa o donde estés cómoda</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Mismo acompañamiento que en consulta</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>1.ª llamada de valoración gratuita</span></li>
+                  </ul>
+                </div>
               </div>
-            </div>
-          </li>
-          <li class="vit-celda">
-            <div class="vit vit--pack">
-              <img class="gris" src="img/tarifas/pack-gris.webp" alt="">
-              <img class="color" src="img/tarifas/pack-color.webp" alt="">
-              <div class="txt">
-                <span class="vit__etiqueta">Ahorra</span>
-                <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="8" y="16" width="32" height="24" rx="2"/><path d="M8 24 H40 M24 16 V40"/><path d="M24 16 C 20 8, 12 8, 14 14 C 16 17, 22 16, 24 16 Z M24 16 C 28 8, 36 8, 34 14 C 32 17, 26 16, 24 16 Z"/></svg>
-                <h3 class="vit__titulo">Pack de 5</h3>
-                <p class="vit__desc">Para dar continuidad al proceso.</p>
-                <p class="vit__precio">325 €</p>
-                <p class="vit__pie">5 sesiones · [Duración] min</p>
-                <a class="btn" href="#contacto">Reservar pack</a>
-                <span class="vit__separador" aria-hidden="true"></span>
-                <ul class="vit__lista">
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>5 sesiones individuales</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Válido para [modalidades]</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Caduca a los [plazo]</span></li>
-                  <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Ahorras 25 € frente a sueltas</span></li>
-                </ul>
+            </li>
+            <li class="vit-celda">
+              <div class="vit vit--pack">
+                <img class="gris" src="img/tarifas/pack-gris.webp" alt="">
+                <img class="color" src="img/tarifas/pack-color.webp" alt="">
+                <div class="txt">
+                  <span class="vit__etiqueta">Ahorra</span>
+                  <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="8" y="16" width="32" height="24" rx="2"/><path d="M8 24 H40 M24 16 V40"/><path d="M24 16 C 20 8, 12 8, 14 14 C 16 17, 22 16, 24 16 Z M24 16 C 28 8, 36 8, 34 14 C 32 17, 26 16, 24 16 Z"/></svg>
+                  <h3 class="vit__titulo">Pack de 5</h3>
+                  <p class="vit__desc">Para dar continuidad al proceso.</p>
+                  <p class="vit__precio">325 €</p>
+                  <p class="vit__pie">5 sesiones · [Duración] min</p>
+                  <a class="btn" href="#contacto">Reservar pack</a>
+                  <span class="vit__separador" aria-hidden="true"></span>
+                  <ul class="vit__lista">
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>5 sesiones individuales</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Válido para [modalidades]</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Caduca a los [plazo]</span></li>
+                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Ahorras 25 € frente a sueltas</span></li>
+                  </ul>
+                </div>
               </div>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
 
     <!-- ===== Agenda ===== -->
     <section class="agenda" id="agenda" hidden>
