@@ -636,6 +636,20 @@ h1 em, h2 em { font-style: italic; }
 .tarifa6__check circle { stroke-width: 1.5; }
 .tarifa6__check path { stroke-width: 1.8; }
 
+/* ===== Sesiones y tarifas · versiones 30 y 6 en tablet y móvil ===== */
+@media (max-width: 1100px) {
+  .precios__tarjetas, .tarifas6__tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 680px; }
+  .tarifas6__tarjetas { row-gap: 40px; }
+}
+@media (max-width: 640px) {
+  .precios { padding: 80px 16px; }
+  .tarifas6 { padding: 72px 16px 80px; }
+  .precios__intro, .tarifas6__intro { font-size: 16px; }
+  .precios__tarjetas, .tarifas6__tarjetas { grid-template-columns: 1fr; max-width: 400px; margin-top: 48px; }
+  .tarifas6__tarjetas { row-gap: 36px; }
+  .precio__dibujo { height: 150px; }
+}
+
 /* ===== Selector de versiones (provisional) ===== */
 .selector-version {
   display: flex; align-items: center; justify-content: center; gap: 10px;
