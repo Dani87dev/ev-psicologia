@@ -653,7 +653,7 @@ h1 em, h2 em { font-style: italic; }
 /* ===== En los medios ===== */
 .medios {
   width: 100%; overflow: hidden;
-  font-family: 'Jost', sans-serif; color: #22302A; background: #FFFFFF;
+  font-family: 'Jost', sans-serif; line-height: normal; color: #22302A; background: #FFFFFF;
 }
 .medios a { color: #22302A; }
 .medios a:hover { color: #000; }
@@ -775,6 +775,37 @@ h1 em, h2 em { font-style: italic; }
 @media (prefers-reduced-motion: reduce) {
   .medios__boton, .reproductor__foto, .reproductor__play { transition: none; }
 }
+/* ----- En los medios · tablet y móvil ----- */
+@media (min-width: 1200px) {
+  .medios__titulo--prensa { white-space: nowrap; }
+}
+@media (max-width: 900px) {
+  .medios__prensa { grid-template-columns: 1fr; min-height: 0; gap: 16px; padding: 56px 20px 72px; }
+  .medios__recortes { width: min(100%, 560px); margin: 0 auto; }
+  .medios__circulo { left: 50%; width: 96%; transform: translate(-50%, -50%); }
+  .medios__texto { padding: 0; }
+  .medios__titulo { font-size: 28px; }
+  .medios__temas { font-size: 15px; letter-spacing: 0.16em; }
+  .medios__texto .medios__temas { margin-top: 28px; }
+  .medios__logo-diario { margin-top: 20px; width: 420px; }
+  .medios__radio { padding: 72px 20px 88px; }
+  .medios__radio-cabecera { margin-bottom: 40px; }
+  .medios__radio-fila { gap: 20px; }
+  .medios__logo-rne { width: 96px; height: 96px; border-radius: 18px; }
+  .medios__radio-cabecera .medios__temas { margin-top: 22px; }
+  .medios .reproductor { border-radius: 16px; }
+  /* El texto del reproductor pasa debajo del vídeo */
+  .reproductor__cuerpo { grid-template-columns: 1fr; gap: 24px; padding: 18px 18px 26px; }
+  .reproductor__titulo { font-size: 26px; }
+}
+@media (max-width: 560px) {
+  .reproductor__barra { gap: 12px; height: 50px; padding: 0 14px; }
+  .reproductor__pestana { flex: 1; }
+  .reproductor__direccion { display: none; }
+  .reproductor__play { width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 13px; }
+  .reproductor__titulo { font-size: 22px; }
+}
+
 /* /En los medios */
 
 /* ===== Selector de versiones (provisional) ===== */
