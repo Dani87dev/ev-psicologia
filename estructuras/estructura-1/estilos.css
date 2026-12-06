@@ -23,7 +23,7 @@
   --portada-titulo: 70px;
   --portada-texto: 20px;
   /* Lo que la foto redonda del Círculo de Mujeres asoma por encima de su sección */
-  --circulo-sobresale: 130px;
+  --circulo-sobresale: 70px;
   --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -189,18 +189,17 @@ h1 em, h2 em { font-style: italic; }
 
 /* ----- Círculo de Mujeres ----- */
 /* Recorta a los lados pero deja que la foto asome por arriba */
-.circulo { background: var(--ciruela); color: #efe3ea; padding: 5.6rem 0 6.2rem; overflow: clip visible; }
+.circulo { background: var(--ciruela); color: #efe3ea; padding: 4rem 0 4.5rem; overflow: clip visible; }
 .circulo__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 4.25rem; align-items: center; }
 .circulo .manuscrita { color: var(--melocoton); font-size: 1.62rem; transform: rotate(-6deg); transform-origin: left bottom; }
 .circulo__pre { font-family: var(--serif); font-style: italic; font-size: 2.2rem; line-height: 1.1; color: #f6ede3; margin-top: .2rem; letter-spacing: -.01em; }
 .circulo h2 { color: #f6ede3; font-size: clamp(3.4rem, 6.8vw, 6.1rem); font-weight: 500; text-transform: uppercase; letter-spacing: 0; line-height: 1; }
 .circulo__lema { font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.3; color: #f2c7ad; margin: 1.6rem 0 1.4rem; }
 .circulo__texto > p:not(.manuscrita):not(.circulo__pre):not(.circulo__lema) { font-size: 1.13rem; line-height: 1.65; max-width: 520px; }
-.circulo__datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.6rem 0 2.2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.2); }
-.circulo__datos dt { font-family: var(--mano); font-size: 1.15rem; letter-spacing: .06em; color: var(--melocoton); margin-bottom: .3rem; }
-.circulo__datos dd { font-size: 1rem; color: #fff; }
+.circulo__texto .botones { margin-top: 2.4rem; }
 .circulo .boton--claro { color: var(--ciruela); padding: 1rem 1.9rem; font-size: 1.06rem; margin-right: 1.25rem; }
-.circulo__foto { position: relative; align-self: start; margin-top: calc(-5.6rem - var(--circulo-sobresale)); }
+/* Redonda, asomando por encima de la sección y sin pasar del alto de la pantalla */
+.circulo__foto { position: relative; align-self: start; justify-self: center; width: min(100%, calc(var(--portada-alto) - 60px)); margin-top: calc(-4rem - var(--circulo-sobresale)); }
 .circulo__foto::before, .circulo__foto::after { content: ""; position: absolute; z-index: 0; filter: blur(1px); }
 .circulo__foto::before {
   inset: 22% 8% 4% -6%; background: var(--grano), #6a5560; opacity: .85;
@@ -341,7 +340,6 @@ h1 em, h2 em { font-style: italic; }
   .cita__firma { font-size: 14px; letter-spacing: 0.12em; }
   .lineas { padding: 7rem 0 5rem; }
   .titular-centro { --titular-aumento: 1.1; }
-  .circulo__datos { grid-template-columns: 1fr 1fr; }
   .evento { grid-template-columns: 70px 1fr; gap: 1.2rem; }
   .evento .boton { grid-column: 2; justify-self: start; }
   /* Contacto: el texto arriba sobre un velo oscuro y el banco a la vista abajo */
