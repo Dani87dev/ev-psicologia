@@ -196,25 +196,51 @@ h1 em, h2 em { font-style: italic; }
 .evento__tipo--consulta { color: #8c4f2f; }
 .evento__tipo--online { color: var(--tinta); }
 
-/* ----- Contacto ----- */
+/* ----- Contacto · Damos el primer paso (versión C) ----- */
 .contacto {
-  min-height: 720px; display: flex; align-items: center; color: #fff;
-  background:
-    linear-gradient(90deg, rgba(70,45,35,0) 30%, rgba(70,45,35,.45) 58%, rgba(60,40,32,.62) 100%),
-    url("img/brazos-abiertos.jpg") 30% 35% / cover;
+  position: relative; min-height: 720px; display: flex; align-items: center; overflow: hidden;
+  background: #3A3424; font-family: 'Source Sans 3', sans-serif;
 }
-.contacto__fila { display: flex; justify-content: flex-end; }
-.contacto__texto { max-width: 456px; padding: 4rem 0; }
-.contacto .manuscrita { color: #f2cdb0; font-size: 1.9rem; transform: rotate(-5deg); }
-.contacto h2 { color: #fff; font-size: clamp(2.6rem, 4.4vw, 4.05rem); line-height: 1.08; margin: .6rem 0 1.6rem; }
-.contacto h2 em { color: #f0c7a6; }
-.contacto__texto > p:not(.manuscrita) { font-size: 1.25rem; line-height: 1.6; margin-bottom: 2.4rem; color: #f6ece4; }
-.whatsapp { display: flex; align-items: center; gap: 1.4rem; text-decoration: none; margin-bottom: 2.6rem; }
-.whatsapp__icono { width: 92px; height: 92px; border-radius: 50%; background: #25d366; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 0 0 8px rgba(37,211,102,.18), 0 12px 32px rgba(0,0,0,.25); transition: transform .2s; }
-.whatsapp:hover .whatsapp__icono { transform: scale(1.06); }
-.whatsapp__icono svg { width: 44px; height: 44px; color: #fff; }
-.whatsapp .manuscrita { display: block; color: #fff; font-size: 1.97rem; transform: rotate(-4deg); margin-bottom: .2rem; }
-.whatsapp small { font-size: 1rem; color: #f3ebe4; }
+.contacto__foto {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 70% 60%;
+}
+.contacto__velo {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(40,34,20,0.78) 0%, rgba(40,34,20,0.5) 34%, rgba(40,34,20,0) 56%);
+}
+.contacto__contenedor {
+  position: relative; width: 100%; max-width: 1280px; margin: 0 auto;
+  padding: 80px clamp(16px, 4vw, 56px);
+}
+.contacto__texto { max-width: 470px; margin-right: auto; display: flex; flex-direction: column; gap: 24px; color: #FBF8F2; }
+.contacto__cabecera { position: relative; display: inline-block; padding-top: 42px; }
+.contacto__antetitulo {
+  position: absolute; top: 0; left: 2px; font-family: 'Nothing You Could Do', cursive; font-size: 32px;
+  line-height: 1; color: #F2C9A8; white-space: nowrap; transform: rotate(-4deg);
+}
+.contacto__titulo {
+  font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(40px, 4.6vw, 62px); line-height: 1.05;
+  letter-spacing: normal; color: #FBF8F2; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.3); font-variation-settings: 'SOFT' 100;
+}
+.contacto__titulo em { color: #F4DCC6; }
+.contacto__intro { max-width: 470px; font-size: 20px; line-height: 1.6; color: #F4EEE3; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+.contacto__whatsapp { display: flex; align-items: center; gap: 22px; padding-top: 8px; }
+.contacto__whatsapp-icono {
+  flex-shrink: 0; width: 92px; height: 92px; border-radius: 50%; background: #25D366;
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+  box-shadow: 0 0 0 8px rgba(37, 211, 102, 0.22), 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+.contacto__whatsapp-texto { display: flex; flex-direction: column; gap: 2px; }
+.contacto__hablamos {
+  font-family: 'Nothing You Could Do', cursive; font-size: 34px; line-height: 1.1; color: #FBF8F2;
+  transform: rotate(-3deg); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+.contacto__whatsapp-sub { font-size: 16px; line-height: 1.6; color: #F4EEE3; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+.contacto__llamada {
+  align-self: flex-start; padding: 8px 0; font-size: 17px; font-weight: 600; line-height: 1.6; color: #FBF8F2;
+  text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(251, 248, 242, 0.5);
+}
 
 /* ----- Pie ----- */
 .pie { background: #22323f; color: #eef1f3; padding: 4.4rem 0 0; font-size: 1rem; }
@@ -274,8 +300,17 @@ h1 em, h2 em { font-style: italic; }
   .circulo__datos { grid-template-columns: 1fr 1fr; }
   .evento { grid-template-columns: 70px 1fr; gap: 1.2rem; }
   .evento .boton { grid-column: 2; justify-self: start; }
-  .contacto { background-position: 25% 35%; }
-  .contacto { background-image: linear-gradient(rgba(50,35,30,.55), rgba(50,35,30,.7)), url("img/brazos-abiertos.jpg"); }
+  /* Contacto: el texto arriba sobre un velo oscuro y el banco a la vista abajo */
+  .contacto { min-height: 0; align-items: flex-start; }
+  .contacto__foto {
+    top: auto; bottom: 0; height: 520px; object-position: 78% 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%); mask-image: linear-gradient(180deg, transparent, #000 35%);
+  }
+  .contacto__velo { background: linear-gradient(180deg, rgba(40,34,20,0.6) 0%, rgba(40,34,20,0.6) 50%, rgba(40,34,20,0) 75%); }
+  .contacto__contenedor { padding: 64px 24px 250px; }
+  .contacto__intro { font-size: 18px; }
+  .contacto__whatsapp-icono { width: 76px; height: 76px; }
+  .contacto__whatsapp-icono svg { width: 42px; height: 42px; }
   .pie__columnas { grid-template-columns: 1fr; }
 }
 
