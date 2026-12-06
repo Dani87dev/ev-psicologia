@@ -22,6 +22,8 @@
   --portada-alto: calc(100vh - var(--alto-cabecera, 88px));
   --portada-titulo: 70px;
   --portada-texto: 20px;
+  /* Lo que la foto redonda del Círculo de Mujeres asoma por encima de su sección */
+  --circulo-sobresale: 130px;
   --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -164,7 +166,7 @@ h1 em, h2 em { font-style: italic; }
 
 /* ----- Líneas de trabajo ----- */
 /* Arriba deja sitio a la orilla de la franja de la cita, que sobresale el 7,2 % del ancho */
-.lineas { background: var(--grano), var(--arena); padding: max(10rem, calc(7.2vw + 3rem)) 0 8rem; }
+.lineas { background: var(--grano), var(--arena); padding: max(10rem, calc(7.2vw + 3rem)) 0 calc(8rem + var(--circulo-sobresale)); }
 .titular-centro { --titular-aumento: 1.3; text-align: center; max-width: 980px; margin: 0 auto 5.5rem; position: relative; }
 .titular-centro h2 { font-size: calc(var(--portada-titulo) * var(--titular-aumento)); margin-bottom: 1.2rem; }
 .titular-centro h2 em { color: var(--terracota); }
@@ -186,7 +188,8 @@ h1 em, h2 em { font-style: italic; }
 .linea__extra { margin-top: .6rem; }
 
 /* ----- Círculo de Mujeres ----- */
-.circulo { background: var(--ciruela); color: #efe3ea; padding: 5.6rem 0 6.2rem; overflow: hidden; }
+/* Recorta a los lados pero deja que la foto asome por arriba */
+.circulo { background: var(--ciruela); color: #efe3ea; padding: 5.6rem 0 6.2rem; overflow: clip visible; }
 .circulo__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 4.25rem; align-items: center; }
 .circulo .manuscrita { color: var(--melocoton); font-size: 1.62rem; transform: rotate(-6deg); transform-origin: left bottom; }
 .circulo__pre { font-family: var(--serif); font-style: italic; font-size: 2.2rem; line-height: 1.1; color: #f6ede3; margin-top: .2rem; letter-spacing: -.01em; }
@@ -197,17 +200,17 @@ h1 em, h2 em { font-style: italic; }
 .circulo__datos dt { font-family: var(--mano); font-size: 1.15rem; letter-spacing: .06em; color: var(--melocoton); margin-bottom: .3rem; }
 .circulo__datos dd { font-size: 1rem; color: #fff; }
 .circulo .boton--claro { color: var(--ciruela); padding: 1rem 1.9rem; font-size: 1.06rem; margin-right: 1.25rem; }
-.circulo__foto { position: relative; }
+.circulo__foto { position: relative; align-self: start; margin-top: calc(-5.6rem - var(--circulo-sobresale)); }
 .circulo__foto::before, .circulo__foto::after { content: ""; position: absolute; z-index: 0; filter: blur(1px); }
 .circulo__foto::before {
-  inset: -7% 6% 30% -3.5%; background: var(--grano), #6a5560; opacity: .85;
+  inset: 22% 8% 4% -6%; background: var(--grano), #6a5560; opacity: .85;
   border-radius: 38% 62% 30% 70% / 30% 40% 60% 70%;
 }
 .circulo__foto::after {
   top: 42%; right: -3%; bottom: -10%; left: 38%; background: var(--grano), linear-gradient(160deg, #8b5145, #9c5a44);
   border-radius: 60% 40% 55% 45% / 40% 35% 65% 60%;
 }
-.circulo__foto img { position: relative; z-index: 1; border: 8px solid #f6efe4; border-radius: 26px; aspect-ratio: 623 / 578; object-fit: cover; object-position: 55% 50%; width: 100%; }
+.circulo__foto img { position: relative; z-index: 1; border: 8px solid #f6efe4; border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: 55% 50%; width: 100%; }
 
 /* ----- Agenda ----- */
 .agenda { padding: 6.8rem 0 8rem; }
@@ -312,7 +315,9 @@ h1 em, h2 em { font-style: italic; }
   .sobre__texto { padding: 4rem 1.5rem 4rem 2rem; }
   .lineas__grid { grid-template-columns: 1fr; gap: 3.5rem; }
   .circulo__fila { grid-template-columns: 1fr; }
-  .circulo__foto { max-width: 560px; }
+  /* Con una sola columna la foto va debajo del texto y ya no asoma */
+  :root { --circulo-sobresale: 0px; }
+  .circulo__foto { max-width: 560px; margin-top: 0; }
   .pie__columnas { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
 }
 
