@@ -123,26 +123,31 @@ h1 em, h2 em { font-style: italic; }
 .sobre__texto p:not(.antetitulo) { font-size: 1.28rem; line-height: 1.56; margin-bottom: 2.2rem; max-width: 525px; }
 
 /* ----- Cita: franja oscura sobre la foto del río ----- */
+/* La foto (1800 × 994) es más alta que la franja (1800 × 865): su parte de abajo,
+   la orilla y la piedra recortadas, sobresale por encima de «Mis líneas de trabajo» */
 .cita {
-  position: relative; min-height: 620px; display: flex; align-items: center; justify-content: center; overflow: hidden;
-  background: #1F2A1C; font-family: 'Source Sans 3', sans-serif; font-size: 18px; line-height: 1.6; color: #F4EEE3;
+  position: relative; z-index: 1; aspect-ratio: 1800 / 865; display: flex; align-items: center; justify-content: center;
+  font-family: 'Source Sans 3', sans-serif; font-size: 18px; line-height: 1.6; color: #F4EEE3;
 }
-.cita__foto { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-.cita__velo { position: absolute; inset: 0; background: rgba(22, 28, 18, 0.68); }
+.cita__foto {
+  position: absolute; top: 0; left: 0; width: 100%; height: auto;
+  filter: drop-shadow(0 8px 10px rgba(30, 24, 14, 0.28));
+}
 .cita__figura {
-  position: relative; max-width: 880px; padding: 96px clamp(20px, 5vw, 64px);
-  display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center;
+  position: relative; max-width: 880px; padding: 40px clamp(20px, 5vw, 64px);
+  display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center;
 }
 .cita__antetitulo { font-family: 'Nothing You Could Do', cursive; font-size: 30px; line-height: 1; color: #F2C9A8; transform: rotate(-3deg); }
 .cita__texto {
-  font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 50px); line-height: 1.2;
+  font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.2;
   color: #FBF8F2; font-variation-settings: 'SOFT' 100;
 }
 .cita__texto em { font-style: italic; color: #F4DCC6; }
 .cita__firma { font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #DCD3C3; }
 
 /* ----- Líneas de trabajo ----- */
-.lineas { background: var(--grano), var(--arena); padding: 10rem 0 8rem; }
+/* Arriba deja sitio a la orilla de la franja de la cita, que sobresale el 7,2 % del ancho */
+.lineas { background: var(--grano), var(--arena); padding: max(10rem, calc(7.2vw + 3rem)) 0 8rem; }
 .titular-centro { text-align: center; max-width: 580px; margin: 0 auto 5.5rem; position: relative; }
 .titular-centro h2 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); margin-bottom: .9rem; }
 .titular-centro h2 em { color: var(--verde); }
@@ -315,11 +320,13 @@ h1 em, h2 em { font-style: italic; }
   .sobre__foto { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
   .sobre__foto img { position: static; height: auto; aspect-ratio: 1; }
   .sobre__texto { padding: 2.5rem 1.5rem 4rem; }
-  .cita { min-height: 520px; }
-  .cita__figura { padding: 72px 24px; gap: 24px; }
+  /* En móvil la franja crece para que quepa la cita y la foto la cubre a lo alto, encuadrada en las piedras */
+  .cita { aspect-ratio: auto; min-height: 460px; overflow-x: clip; }
+  .cita__foto { left: 50%; width: auto; max-width: none; height: calc(100% * 994 / 865); transform: translateX(-62%); }
+  .cita__figura { padding: 56px 24px; gap: 22px; }
   .cita__texto { font-size: 28px; }
   .cita__firma { font-size: 14px; letter-spacing: 0.12em; }
-  .lineas { padding: 5rem 0; }
+  .lineas { padding: 7rem 0 5rem; }
   .circulo__datos { grid-template-columns: 1fr 1fr; }
   .evento { grid-template-columns: 70px 1fr; gap: 1.2rem; }
   .evento .boton { grid-column: 2; justify-self: start; }
