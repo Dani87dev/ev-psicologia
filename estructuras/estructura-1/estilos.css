@@ -167,7 +167,7 @@ h1 em, h2 em { font-style: italic; }
 .lineas { background: var(--grano), var(--arena); padding: max(10rem, calc(7.2vw + 3rem)) 0 8rem; }
 .titular-centro { --titular-aumento: 1.3; text-align: center; max-width: 980px; margin: 0 auto 5.5rem; position: relative; }
 .titular-centro h2 { font-size: calc(var(--portada-titulo) * var(--titular-aumento)); margin-bottom: 1.2rem; }
-.titular-centro h2 em { color: var(--verde); }
+.titular-centro h2 em { color: var(--terracota); }
 .titular-centro > p:last-child { font-size: 1.2rem; line-height: 1.6; max-width: 545px; margin-inline: auto; }
 .lineas__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
 .linea { text-align: center; }
