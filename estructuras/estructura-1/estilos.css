@@ -198,18 +198,23 @@ h1 em, h2 em { font-style: italic; }
 .circulo__texto > p:not(.manuscrita):not(.circulo__pre):not(.circulo__lema) { font-size: 1.13rem; line-height: 1.65; max-width: 520px; }
 .circulo__texto .botones { margin-top: 2.4rem; }
 .circulo .boton--claro { color: var(--ciruela); padding: 1rem 1.9rem; font-size: 1.06rem; margin-right: 1.25rem; }
-/* Redonda, asomando por encima de la sección y sin pasar del alto de la pantalla */
-.circulo__foto { position: relative; align-self: start; justify-self: center; width: min(100%, calc(var(--portada-alto) - 60px)); margin-top: calc(-4rem - var(--circulo-sobresale)); }
-.circulo__foto::before, .circulo__foto::after { content: ""; position: absolute; z-index: 0; filter: blur(1px); }
-.circulo__foto::before {
+/* La foto ocupa todo el alto: desde lo que asoma por encima de la sección hasta la altura de los botones.
+   El círculo toma el lado más corto del hueco (ancho de la columna o ese alto) */
+.circulo__foto {
+  align-self: stretch; margin-top: calc(-4rem - var(--circulo-sobresale));
+  container-type: size; display: grid; place-items: center;
+}
+.circulo__marco { position: relative; width: min(100cqw, 100cqh); }
+.circulo__marco::before, .circulo__marco::after { content: ""; position: absolute; z-index: 0; filter: blur(1px); }
+.circulo__marco::before {
   inset: 22% 8% 4% -6%; background: var(--grano), #6a5560; opacity: .85;
   border-radius: 38% 62% 30% 70% / 30% 40% 60% 70%;
 }
-.circulo__foto::after {
+.circulo__marco::after {
   top: 42%; right: -3%; bottom: -10%; left: 38%; background: var(--grano), linear-gradient(160deg, #8b5145, #9c5a44);
   border-radius: 60% 40% 55% 45% / 40% 35% 65% 60%;
 }
-.circulo__foto img { position: relative; z-index: 1; border: 8px solid #f6efe4; border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: 55% 50%; width: 100%; }
+.circulo__marco img { position: relative; display: block; z-index: 1; border: 8px solid #f6efe4; border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: 55% 50%; width: 100%; }
 
 /* ----- Agenda ----- */
 .agenda { padding: 6.8rem 0 8rem; }
@@ -316,7 +321,8 @@ h1 em, h2 em { font-style: italic; }
   .circulo__fila { grid-template-columns: 1fr; }
   /* Con una sola columna la foto va debajo del texto y ya no asoma */
   :root { --circulo-sobresale: 0px; }
-  .circulo__foto { max-width: 560px; margin-top: 0; }
+  .circulo__foto { margin-top: 0; container-type: normal; display: block; }
+  .circulo__marco { width: 100%; max-width: 560px; }
   .pie__columnas { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
 }
 
