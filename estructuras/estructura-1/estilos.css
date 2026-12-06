@@ -151,15 +151,15 @@ h1 em, h2 em { font-style: italic; }
   filter: drop-shadow(0 8px 10px rgba(30, 24, 14, 0.28));
 }
 .cita__figura {
-  position: relative; max-width: 880px; padding: 40px clamp(20px, 5vw, 64px);
+  position: relative; max-width: 1180px; padding: 40px clamp(20px, 5vw, 64px);
   display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center;
 }
-.cita__antetitulo { font-family: 'Nothing You Could Do', cursive; font-size: 30px; line-height: 1; color: #F2C9A8; transform: rotate(-3deg); }
 .cita__texto {
-  font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.2;
+  font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(36px, 5vw, 74px); line-height: 1.15;
   color: #FBF8F2; font-variation-settings: 'SOFT' 100;
 }
 .cita__texto em { font-style: italic; color: #F4DCC6; }
+.cita__comillas { color: #E8925A; }
 .cita__firma { font-size: 16px; letter-spacing: 0.14em; text-transform: uppercase; color: #DCD3C3; }
 
 /* ----- Líneas de trabajo ----- */
@@ -341,7 +341,7 @@ h1 em, h2 em { font-style: italic; }
   .cita { aspect-ratio: auto; min-height: 460px; overflow-x: clip; }
   .cita__foto { left: 50%; width: auto; max-width: none; height: calc(100% * 994 / 865); transform: translateX(-62%); }
   .cita__figura { padding: 56px 24px; gap: 22px; }
-  .cita__texto { font-size: 28px; }
+  .cita__texto { font-size: 34px; }
   .cita__firma { font-size: 14px; letter-spacing: 0.12em; }
   .lineas { padding: 7rem 0 5rem; }
   .circulo__datos { grid-template-columns: 1fr 1fr; }
