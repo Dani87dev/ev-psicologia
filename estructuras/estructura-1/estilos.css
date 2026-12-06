@@ -18,6 +18,10 @@
   --sans: "Source Sans 3", system-ui, sans-serif;
   --mano: "Nothing You Could Do", cursive;
   --logo: "Cormorant Garamond", Georgia, serif;
+  /* Escala de la portada, compartida con «Sobre mí» */
+  --portada-alto: calc(100vh - var(--alto-cabecera, 88px));
+  --portada-titulo: 70px;
+  --portada-texto: 20px;
   --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -37,6 +41,10 @@ h1 em, h2 em { font-style: italic; }
 .antetitulo--terracota { color: var(--terracota); }
 .manuscrita { font-family: var(--mano); font-size: 1.6rem; line-height: 1.2; color: var(--verde-mano); display: inline-block; transform: rotate(-6deg); letter-spacing: .04em; }
 
+@supports (height: 100svh) {
+  :root { --portada-alto: calc(100svh - var(--alto-cabecera, 88px)); }
+}
+
 /* ----- Botones ----- */
 .botones { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .boton {
@@ -53,6 +61,8 @@ h1 em, h2 em { font-style: italic; }
 .boton--oscuro { background: var(--tinta); color: #fff; padding: .95rem 1.85rem; }
 .boton--linea { border-color: var(--tinta); color: var(--tinta); padding: .75rem 1.5rem; font-size: .95rem; white-space: nowrap; }
 .boton--linea:hover { background: var(--tinta); color: #fff; }
+/* Tamaño de los botones de la portada, también en «Sobre mí» */
+.boton--grande { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; font-size: 17px; }
 
 .enlace-subrayado { font-weight: 600; font-size: 1rem; color: var(--tinta); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .enlace-subrayado--claro { color: #fff; }
@@ -92,7 +102,7 @@ h1 em, h2 em { font-style: italic; }
 /* ----- Portada ----- */
 .hero {
   position: relative; display: flex; align-items: center; overflow: hidden; background: #2E3A33;
-  min-height: calc(100vh - var(--alto-cabecera, 88px)); min-height: calc(100svh - var(--alto-cabecera, 88px));
+  min-height: var(--portada-alto);
 }
 .hero__imagen { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 45%; }
 .hero__velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(22,34,44,0.74) 0%, rgba(22,34,44,0.55) 40%, rgba(22,34,44,0) 66%); }
@@ -100,16 +110,12 @@ h1 em, h2 em { font-style: italic; }
 .hero__texto { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; color: #FBF8F2; }
 .hero .antetitulo { font-size: 13px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #EBCDB3; }
 .hero h1 {
-  font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 70px; line-height: 1.02; letter-spacing: -0.01em;
+  font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: var(--portada-titulo); line-height: 1.02; letter-spacing: -0.01em;
   max-width: 620px; color: #FBF8F2; font-variation-settings: 'SOFT' 60, 'opsz' 110;
 }
 .hero h1 em { color: #D6E0CB; font-variation-settings: 'SOFT' 100; }
-.hero__subtitulo { font-size: 20px; max-width: 500px; color: #F4EEE3; margin: 0; }
+.hero__subtitulo { font-size: var(--portada-texto); max-width: 500px; color: #F4EEE3; margin: 0; }
 .hero .botones { gap: 12px; }
-.hero .boton {
-  display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px;
-  font-weight: 600; font-size: 17px;
-}
 .hero .boton--claro { background: #F4EEE3; color: #2B2620; }
 .hero .boton--borde { background: none; border: 1.5px solid #F4EEE3; color: #FBF8F2; }
 
@@ -314,8 +320,7 @@ h1 em, h2 em { font-style: italic; }
   .hero__contenedor { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .hero__imagen { object-position: 62% 45%; }
   .hero__velo { background: linear-gradient(90deg, rgba(22,34,44,0.74), rgba(22,34,44,0.45)); }
-  .hero h1 { font-size: 44px; }
-  .hero__subtitulo { font-size: 18px; }
+  :root { --portada-titulo: 44px; --portada-texto: 18px; }
   .sobre { grid-template-columns: 1fr; }
   .sobre__foto { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
   .sobre__foto img { position: static; height: auto; aspect-ratio: 1; }
