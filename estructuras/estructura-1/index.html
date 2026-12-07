@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;500;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=48">
+  <link rel="stylesheet" href="estilos.css?v=55">
 </head>
 <body>
   <!-- ===== Cabecera ===== -->
@@ -904,8 +904,8 @@
       const arriba = portada.getBoundingClientRect().top;
       const titulo = portada.querySelector('.portada2__titulo').getBoundingClientRect();
       const parrafo = portada.querySelector('.portada2__texto').getBoundingClientRect();
-      // Entre el título y el párrafo, subida 25px para que se vea más la losa de roca de abajo a la derecha
-      const horizonte = (titulo.bottom + parrafo.top) / 2 - arriba - 25;
+      // A medio camino entre el título y el párrafo
+      const horizonte = (titulo.bottom + parrafo.top) / 2 - arriba;
       const pantalla = portada.querySelector('.portada2__contenedor').offsetHeight;
       const alto = Math.max(portada.offsetWidth * 928 / 1232, (pantalla - horizonte) / 0.349);
       portada.style.setProperty('--foto-alto', alto + 'px');

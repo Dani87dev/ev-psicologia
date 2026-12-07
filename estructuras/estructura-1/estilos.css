@@ -239,7 +239,7 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 /* El bloque de texto se centra en la pantalla visible, por debajo del menú */
 .portada2__contenedor {
   position: absolute; top: 0; left: 0; right: 0; height: var(--portada-alto);
-  max-width: 1280px; margin: 0 auto; padding: var(--hueco-cabecera) 48px 0; color: #FFFFFF;
+  max-width: 1280px; margin: 0 auto; padding: calc(var(--hueco-cabecera) - 56px) 48px 0; color: #FFFFFF; /* el bloque queda algo por encima del centro, como en el diseño */
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
 }
 .portada2__titulo {
@@ -250,10 +250,10 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 @media (max-width: 599px) { .br-desk { display: none; } }
 .portada2__titulo em { font-style: italic; color: #F7E1BE; text-shadow: 0 2px 16px rgba(10,24,40,0.5); font-variation-settings: 'SOFT' 100; }
 .portada2__abajo {
-  margin-top: 56px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(20px, 3.2vh, 30px);
+  margin-top: 40px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(24px, 5.2vh, 40px);
 }
-.portada2__texto { max-width: 520px; margin: 0; font-size: clamp(18px, min(1.3vw, 2.5vh), 20px); line-height: 1.6; color: #FFFFFF; }
+.portada2__texto { max-width: 23.3em; /* 500px a 21,5px: rompe tras «desde la» en todas las pantallas */ margin: 0; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.6; color: #FFFFFF; }
 .portada2__whatsapp {
   display: inline-flex; align-items: center; gap: 14px; padding: 9px 32px 9px 9px; border-radius: 999px;
   background: rgba(251,248,242,0.16); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
