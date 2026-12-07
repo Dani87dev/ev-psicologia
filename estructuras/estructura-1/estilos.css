@@ -243,7 +243,7 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 /* El bloque de texto se centra en la pantalla visible, por debajo del menú */
 .portada2__contenedor {
   position: absolute; top: 0; left: 0; right: 0; height: var(--portada-alto);
-  max-width: 1280px; margin: 0 auto; padding: calc(var(--hueco-cabecera) - 56px) 48px 0; color: #FFFFFF; /* el bloque queda algo por encima del centro, como en el diseño */
+  max-width: 1280px; margin: 0 auto; padding: calc(var(--hueco-cabecera) - 94px) 48px 0; color: #FFFFFF; /* el bloque queda algo por encima del centro, como en el diseño */
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
 }
 .portada2__titulo {
@@ -259,6 +259,7 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 }
 .portada2__texto { max-width: 23.3em; /* 500px a 21,5px: rompe tras «desde la» en todas las pantallas */ margin: 0; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.6; color: #FFFFFF; }
 .portada2__whatsapp {
+  position: absolute; left: 48px; bottom: clamp(22px, 4vh, 40px);
   display: inline-flex; align-items: center; gap: 14px; padding: 9px 32px 9px 9px; border-radius: 999px;
   background: rgba(251,248,242,0.16); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
   border: 1px solid rgba(251,248,242,0.6);
@@ -269,7 +270,7 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 .portada2__whatsapp-circulo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #25D366; flex-shrink: 0; }
 .portada2__whatsapp-circulo svg { width: 24px; height: 24px; fill: #FFFFFF; }
 .portada2__pie {
-  position: absolute; left: 48px; bottom: clamp(22px, 4vh, 40px); margin: 0;
+  margin: 0;
   font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 17px; color: #E9DCC8;
 }
 /* Con la portada nueva, el menú va sin «Llamada de valoración» */
@@ -283,7 +284,7 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 .nav-antigua .portada2 { scroll-margin-top: 0; }
 @media (max-width: 700px) {
   .portada2__contenedor { padding-left: 24px; padding-right: 24px; }
-  .portada2__pie { left: 24px; }
+  .portada2__whatsapp { left: 24px; }
 }
 
 /* ----- Flecha de portadas (provisional) · para quitarla, borrar este bloque ----- */
