@@ -189,25 +189,29 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 /* ----- Portada ----- */
 .hero {
   position: relative; padding-top: var(--hueco-cabecera); display: flex; align-items: center; overflow: hidden; background: #2E3A33;
-  min-height: var(--portada-alto);
+  /* La pantalla visible más el papel rasgado, que queda justo debajo del borde inferior al cargar */
+  min-height: calc(var(--portada-alto) + var(--papel-portada));
 }
 /* La imagen trae abajo un borde de papel rasgado: se ancla abajo para que se vea siempre entero */
 .hero__imagen { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
-/* El texto se centra en la parte del paisaje, sin bajar al papel (el papel ocupa ~12 % del alto de la imagen) */
-.hero { padding-bottom: max(15vh, 8.5vw); }
+/* El papel (con su sombra) ocupa el 15 % inferior de la foto (1456×816). Si la foto se ajusta al alto,
+   mide un 17,65 % de la pantalla; si se ajusta al ancho, un 8,41vw. El texto se centra por encima */
+.hero { --papel-portada: max(calc(var(--portada-alto) * .1765), 8.41vw); padding-bottom: var(--papel-portada); }
 /* Últimos 55px: el papel se funde con el color de «Sobre mí» */
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55px; background: linear-gradient(180deg, rgba(231,227,197,0), #E7E3C5); pointer-events: none; }
 .hero__velo { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 84%); mask-image: linear-gradient(180deg, #000 60%, transparent 84%); background: linear-gradient(90deg, rgba(22,34,44,0.74) 0%, rgba(22,34,44,0.55) 40%, rgba(22,34,44,0) 66%); }
-.hero__contenedor { position: relative; width: 100%; }
-.hero__texto { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; color: #FBF8F2; }
-.hero .antetitulo { font-size: 13px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #EBCDB3; }
+.hero__contenedor { position: relative; width: 100%; max-width: 1280px; }
+/* Tamaños con freno: crecen con el ancho y, en pantallas bajas, con el alto (1440×800 = los tamaños de antes) */
+.hero__texto { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(18px, min(1.8vw, 3.25vh), 30px); color: #FBF8F2; }
+.hero .antetitulo { font-size: clamp(12px, .9vw, 14px); font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #EBCDB3; }
 .hero h1 {
-  font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: var(--portada-titulo); line-height: 1.02; letter-spacing: -0.01em;
-  max-width: 620px; color: #FBF8F2; font-variation-settings: 'SOFT' 60, 'opsz' 110;
+  font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(44px, min(4.9vw, 9vh), 80px); line-height: 1.02; letter-spacing: -0.01em;
+  max-width: 15ch; color: #FBF8F2; font-variation-settings: 'SOFT' 60, 'opsz' 110;
 }
 .hero h1 em { color: #D6E0CB; font-variation-settings: 'SOFT' 100; }
-.hero__subtitulo { font-size: var(--portada-texto); max-width: 500px; color: #F4EEE3; margin: 0; }
+.hero__subtitulo { font-size: clamp(18px, min(1.4vw, 2.5vh), 22px); max-width: 48ch; color: #F4EEE3; margin: 0; }
 .hero .botones { gap: 12px; }
+.hero .boton--grande { min-height: clamp(44px, 3.33vw, 54px); padding: 0 clamp(22px, 1.95vw, 32px); font-size: clamp(15px, 1.18vw, 18px); }
 .hero .boton--claro { background: #F4EEE3; color: #2B2620; }
 .hero .boton--borde { background: none; border: 1.5px solid #F4EEE3; color: #FBF8F2; }
 
@@ -476,6 +480,7 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   .hero__imagen { object-position: 62% 100%; }
   .hero__velo { background: linear-gradient(90deg, rgba(22,34,44,0.74), rgba(22,34,44,0.45)); }
   :root { --portada-titulo: 44px; --portada-texto: 18px; }
+  .hero h1 { max-width: none; }
   /* Apiladas, la foto y el texto ya pasan de una pantalla: sin alto mínimo para que no queden huecos */
   .sobre { --sobre-aumento: 1; grid-template-columns: 1fr; min-height: 0; }
   .sobre__foto { -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
