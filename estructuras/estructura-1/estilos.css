@@ -286,6 +286,15 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   .portada2__contenedor { padding-left: 24px; padding-right: 24px; }
   .portada2__whatsapp { left: 24px; }
 }
+/* Móvil en horizontal (pantalla muy baja): el texto empieza bajo el menú, algo más pequeño,
+   y el botón de WhatsApp va a continuación de la frase en vez de abajo del todo */
+@media (orientation: landscape) and (max-height: 500px) {
+  .portada2__contenedor { justify-content: flex-start; padding-top: calc(var(--hueco-cabecera) + 8px); padding-bottom: 0; }
+  .portada2__titulo { font-size: 38px; }
+  .portada2__abajo { margin-top: 16px; }
+  .portada2__texto { font-size: 16px; }
+  .portada2__whatsapp { position: static; margin-top: 12px; }
+}
 
 /* ----- Flecha de portadas (provisional) · para quitarla, borrar este bloque ----- */
 .portadas { position: relative; }
