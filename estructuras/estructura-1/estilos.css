@@ -374,16 +374,21 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 .tipos-sesion__titulo em { font-style: italic; color: #B7704A; }
 .tipos {
   display: grid; grid-template-columns: repeat(3, 1fr);
-  padding: 52px 8px 40px;
-  background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px;
+  background: #FFFFFF; border: 1px solid #E6DED2; border-radius: 14px; overflow: hidden;
 }
+/* Cada columna ocupa todo el alto de la caja para poder oscurecer su fondo */
 .tipo {
+  position: relative;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 8px 40px 4px; outline: none;
-  transition: filter .35s ease, opacity .35s ease;
+  padding: 60px 48px 44px; outline: none;
+  transition: background-color .35s ease;
 }
-.tipo + .tipo { border-left: 1px solid #EDE6DA; }
-.tipos:hover .tipo:not(:hover), .tipos:focus-within .tipo:not(:focus-within) { filter: grayscale(1); opacity: .5; }
+.tipo > * { transition: filter .35s ease, opacity .35s ease; }
+/* Línea vertical entre columnas, sin llegar a los bordes de la caja */
+.tipo + .tipo::before { content: ""; position: absolute; left: 0; top: 52px; bottom: 40px; width: 1px; background: #EDE6DA; }
+/* Las no señaladas: dibujo y texto en gris y apagados, y el fondo un poco más oscuro */
+.tipos:hover .tipo:not(:hover), .tipos:focus-within .tipo:not(:focus-within) { background-color: #F1EDE6; }
+.tipos:hover .tipo:not(:hover) > *, .tipos:focus-within .tipo:not(:focus-within) > * { filter: grayscale(1); opacity: .5; }
 .tipo__icono { display: block; height: 62px; width: auto; }
 .tipo__titulo { margin: 22px 0 16px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 27px; line-height: 1.2; color: #22323F; }
 .tipo__raya { width: 36px; height: 1px; margin-bottom: 18px; background: #B7704A; }
@@ -395,11 +400,11 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 @media (max-width: 760px) {
   .tipos-sesion { margin-top: 5rem; }
   .tipos-sesion__titulo { font-size: 44px; margin-bottom: 36px; }
-  .tipos { grid-template-columns: 1fr; padding: 8px 4px; }
-  .tipo { padding: 36px 24px 28px; }
-  .tipo + .tipo { border-left: 0; border-top: 1px solid #EDE6DA; }
+  .tipos { grid-template-columns: 1fr; }
+  .tipo { padding: 44px 28px 32px; }
+  .tipo + .tipo::before { left: 28px; right: 28px; top: 0; bottom: auto; width: auto; height: 1px; }
 }
-@media (prefers-reduced-motion: reduce) { .tipo { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tipo, .tipo > * { transition: none; } }
 .saber-mas { margin-top: 1.9rem; background: none; border: 0; cursor: pointer; font-family: var(--mano); font-size: 1.2rem; letter-spacing: .1em; color: #8c5b3e; }
 .saber-mas:hover { text-decoration: underline; }
 .linea__extra { margin-top: .6rem; }
