@@ -709,37 +709,29 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 .precios__tarjetas:hover .precio:not(:hover),
 .precios__tarjetas:focus-within .precio:not(:focus-within) { filter: grayscale(1) brightness(.8) contrast(.92); }
 
-.precio__dibujo {
-  display: flex; justify-content: center; align-items: center;
-  height: 170px; padding: 22px 24px;
-  border: 2px solid rgba(255, 255, 255, 0.85); border-bottom: 0; border-radius: 10px 10px 0 0;
-  background: rgba(30, 26, 20, 0.12);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.precio__dibujo img { max-width: 200px; max-height: 112px; object-fit: contain; }
 .precio__cuerpo {
   flex-grow: 1; display: flex; flex-direction: column;
-  background: #FFFFFF; border-radius: 0 0 10px 10px; overflow: hidden;
+  background: #FFFFFF; border-radius: 10px; overflow: hidden;
   box-shadow: 0 14px 34px rgba(34, 48, 42, 0.08);
 }
 .precio__cuerpo--destacada { box-shadow: 0 26px 50px rgba(34, 48, 42, 0.18); }
 .precio__cabecera { padding: 30px 28px 0; display: flex; flex-direction: column; gap: 8px; }
 .precio__etiqueta { font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #6F6A63; }
-.precio__titulo { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 34px; line-height: 1; letter-spacing: 0; color: #22302A; }
+.precio__titulo { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 38px; line-height: 1.05; letter-spacing: 0; color: #8C4F30; white-space: nowrap; }
 .precio__contenido { padding: 16px 28px 32px; display: flex; flex-direction: column; flex-grow: 1; }
 .precio__desc { margin: 0; font-size: 15px; font-weight: 300; line-height: 1.55; color: #4C4842; }
 .precio__importe { margin-top: 22px; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-.precio__cifra { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 58px; line-height: 1; color: #22302A; }
-.precio__cifra span { font-size: 30px; margin-left: 4px; }
+.precio__cifra { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 74px; line-height: 1; color: #2F4037; }
+.precio__cifra span { font-size: 36px; margin-left: 4px; }
 .precio__por { font-size: 14px; color: #6F6A63; }
 .precio__duracion { margin: 8px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #6F6A63; }
 .precio__boton {
   margin-top: 24px; display: flex; align-items: center; justify-content: center; min-height: 50px;
   border-radius: 4px; background: transparent; color: #22302A; border: 1px solid #CBC2B5;
   font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
 }
-.precio__boton:hover { color: #000; }
-.precio__boton--lleno, .precio__boton--lleno:hover { background: #2F4037; color: #FBF8F3; border-color: #2F4037; }
+.precio:hover .precio__boton, .precio:focus-within .precio__boton { background: #2F4037; color: #FBF8F3; border-color: #2F4037; }
 .precio__separador { display: block; margin: 26px 0 20px; height: 1px; background: #E9E3DA; }
 .precio__lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .precio__lista li { display: flex; gap: 12px; align-items: baseline; font-size: 15px; line-height: 1.5; color: #4C4842; }
@@ -825,6 +817,11 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 .tarifa6__check path { stroke-width: 1.8; }
 
 /* ===== Sesiones y tarifas · versiones 30 y 6 en tablet y móvil ===== */
+/* Portátiles: cuatro tarjetas más estrechas; el título baja un poco para seguir en una línea */
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .precio__cabecera, .precio__contenido { padding-left: 22px; padding-right: 22px; }
+  .precio__titulo { font-size: clamp(32px, 2.7vw, 38px); }
+}
 @media (max-width: 1100px) {
   .precios__tarjetas, .tarifas6__tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 680px; }
   .tarifas6__tarjetas { row-gap: 40px; }
@@ -835,7 +832,6 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   .precios__intro, .tarifas6__intro { font-size: 16px; }
   .precios__tarjetas, .tarifas6__tarjetas { grid-template-columns: 1fr; max-width: 400px; margin-top: 48px; }
   .tarifas6__tarjetas { row-gap: 36px; }
-  .precio__dibujo { height: 150px; }
 }
 
 /* ===== En los medios ===== */
