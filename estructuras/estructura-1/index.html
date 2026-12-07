@@ -17,16 +17,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;500;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=55">
+  <link rel="stylesheet" href="estilos.css?v=56">
 </head>
 <body>
   <!-- ===== Cabecera ===== -->
   <header class="cabecera" id="cabecera">
     <div class="cabecera__capsula">
-      <a href="#inicio" class="cabecera__marca" aria-label="María del Diego Barquín · inicio">
-        <img class="cabecera__sello" src="img/logos/sello-montana.png" alt="" width="50" height="50">
-        <span class="cabecera__nombre">María del Diego<br>Barquín</span>
-      </a>
+      <div class="cabecera__marca">
+        <!-- Al pulsar el sello pasa al siguiente logo (provisional, para que María elija) -->
+        <button type="button" class="cabecera__sello-btn" id="sello-btn" aria-label="Logo montaña. Pulsa para ver el siguiente"><img class="cabecera__sello" id="sello-img" src="img/logos/sello-montana.png" alt="" width="50" height="50"></button>
+        <a href="#inicio" class="cabecera__nombre" aria-label="María del Diego Barquín · inicio">María del Diego<br>Barquín</a>
+      </div>
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
@@ -810,6 +811,25 @@
     addEventListener('scroll', sombra, { passive: true });
     sombra();
     // Logos para comparar: al pulsar el logo pasa al siguiente
+    // Sello de la cápsula: al pulsarlo pasa al siguiente (el símbolo de cada logo, sin el nombre)
+    const SELLOS = ['montana', 'v1', 'v19', 'v24', 'v18'];
+    const selloImg = document.getElementById('sello-img');
+    const selloBtn = document.getElementById('sello-btn');
+    let selloActual = 0;
+    try { selloActual = Math.max(0, SELLOS.indexOf(localStorage.getItem('sello-elegido'))); } catch (e) {}
+    const mostrarSello = () => {
+      const v = SELLOS[selloActual];
+      selloImg.src = `img/logos/sello-${v}.png`;
+      selloBtn.title = `Logo ${v} (${selloActual + 1}/${SELLOS.length}) · pulsa para ver el siguiente`;
+      selloBtn.setAttribute('aria-label', `Logo ${v}. Pulsa para ver el siguiente`);
+      try { localStorage.setItem('sello-elegido', v); } catch (e) {}
+    };
+    selloBtn.addEventListener('click', () => {
+      selloActual = (selloActual + 1) % SELLOS.length;
+      mostrarSello();
+    });
+    mostrarSello();
+
     const LOGOS = ['v1', 'v10', 'v19', 'v24', 'v18'];
     const logoImg = document.getElementById('logo-img');
     const logoBtn = document.getElementById('logo-btn');

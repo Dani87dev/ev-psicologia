@@ -113,8 +113,12 @@ h1 em, h2 em { font-style: italic; }
   border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: 0 12px 32px rgba(20, 26, 24, 0.18);
 }
-.cabecera__marca { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
-.cabecera__sello { width: 50px; height: 50px; }
+.cabecera__marca { display: flex; align-items: center; flex-shrink: 0; }
+.cabecera__sello-btn { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+.cabecera__sello-btn:hover .cabecera__sello { opacity: .8; }
+.cabecera__sello-btn:focus-visible { outline: 2px solid #4F5E4A; outline-offset: 3px; }
+.cabecera__sello { width: 50px; height: 50px; object-fit: contain; transition: opacity .2s; }
+a.cabecera__nombre { text-decoration: none; }
 .cabecera__nombre {
   font-family: var(--serif); font-size: 18px; line-height: 1.1; color: #3E4B3A; white-space: nowrap;
   border-left: 1px solid #9AA690; margin-left: 12px; padding-left: 12px;
