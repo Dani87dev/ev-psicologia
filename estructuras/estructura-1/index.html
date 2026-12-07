@@ -5,23 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <script src="../../js/acceso.js"></script>
+  <script>
+    // Variante de cabecera: por defecto la cápsula que se esconde al bajar
+    let variante = 'esconde';
+    try { variante = localStorage.getItem('variante-cabecera') || variante; } catch (e) {}
+    if (['antigua', 'esconde'].includes(variante)) document.documentElement.classList.add('nav-' + variante);
+  </script>
   <title>María del Diego Barquín · Psicóloga en Palma y online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;500;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=29">
+  <link rel="stylesheet" href="estilos.css?v=40">
 </head>
 <body>
   <!-- ===== Cabecera ===== -->
   <header class="cabecera" id="cabecera">
-    <div class="contenedor-portada cabecera__fila">
-      <div class="logo-alterno">
-        <button type="button" class="marca marca--imagen" id="logo-btn" aria-label="Logo v1. Pulsa para ver el siguiente"><img id="logo-img" src="img/logos/v1.png" alt="María del Diego Barquín"></button>
-      </div>
+    <div class="cabecera__capsula">
+      <a href="#inicio" class="cabecera__marca" aria-label="María del Diego Barquín · inicio">
+        <img class="cabecera__sello" src="img/logos/sello-montana.png" alt="" width="50" height="50">
+        <span class="cabecera__nombre">María del Diego<br>Barquín</span>
+      </a>
+      <button type="button" class="cambiar-cabecera" data-cambiar-cabecera aria-label="Ver la cabecera anterior" title="Ver la cabecera anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
-      <nav class="menu" id="menu">
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#enfoque">Enfoque</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#circulo">Círculo de Mujeres</a>
+        <a href="#medios">En los medios</a>
+        <a href="#contacto" class="cabecera__cta">Llamada de valoración <svg class="cabecera__telefono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Cabecera anterior (para comparar; se cambia con la flechita junto al logo) ===== -->
+  <header class="cabv1" id="cabv1">
+    <div class="contenedor-portada cabv1__fila">
+      <div class="logo-alterno">
+        <button type="button" class="marca marca--imagen" id="logo-btn" aria-label="Logo v1. Pulsa para ver el siguiente"><img id="logo-img" src="img/logos/v1.png" alt="María del Diego Barquín"></button>
+        <button type="button" class="cambiar-cabecera" data-cambiar-cabecera aria-label="Ver la cabecera nueva" title="Ver la cabecera nueva"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <button type="button" class="cabv1__menu-btn" id="cabv1-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="cabv1-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="cabv1__menu" id="cabv1-menu">
         <a href="#enfoque">Enfoque</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#circulo">Círculo de Mujeres</a>
@@ -34,7 +62,7 @@
   <main>
     <!-- ===== Portada ===== -->
     <section class="hero" id="inicio">
-      <img class="hero__imagen" src="img/cumbres.jpg" alt="">
+      <img class="hero__imagen" src="img/portada-mj2-sombra.jpg" alt="">
       <div class="hero__velo"></div>
       <div class="contenedor-portada hero__contenedor"><div class="hero__texto">
         <p class="antetitulo">Psicología sanitaria · Palma y online</p>
@@ -694,16 +722,45 @@
       menuBtn.setAttribute('aria-expanded', false);
     }));
 
-    // Cabecera con fondo al bajar
+    // Enlace activo del menú según la sección que cruza el centro de la pantalla
+    const enlaces = [...menu.querySelectorAll('a[href^="#"]:not(.cabecera__cta)')];
+    const visibles = new Set();
+    const observador = new IntersectionObserver(entradas => {
+      entradas.forEach(e => e.isIntersecting ? visibles.add(e.target.id) : visibles.delete(e.target.id));
+      enlaces.forEach(a => {
+        const activo = visibles.has(a.hash.slice(1));
+        a.classList.toggle('activo', activo);
+        activo ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    enlaces.forEach(a => { const s = document.querySelector(a.hash); if (s) observador.observe(s); });
+
+    // ----- Cabecera anterior, para comparar -----
+    const cabv1 = document.getElementById('cabv1');
     const cabecera = document.getElementById('cabecera');
-    const marcar = () => cabecera.classList.toggle('cabecera--fija', scrollY > 40);
+    const cabv1Btn = document.getElementById('cabv1-menu-btn');
+    const cabv1Menu = document.getElementById('cabv1-menu');
+    const cerrarMenus = () => {
+      menu.classList.remove('menu--abierto'); menuBtn.setAttribute('aria-expanded', false);
+      cabv1Menu.classList.remove('cabv1__menu--abierto'); cabv1Btn.setAttribute('aria-expanded', false);
+    };
+    cabv1Btn.addEventListener('click', () => {
+      const abierto = cabv1Menu.classList.toggle('cabv1__menu--abierto');
+      cabv1Btn.setAttribute('aria-expanded', abierto);
+    });
+    cabv1Menu.querySelectorAll('a').forEach(a => a.addEventListener('click', cerrarMenus));
+    // La portada ocupa el resto de la ventana bajo la cabecera anterior
+    const medirCabecera = () => document.documentElement.style.setProperty('--alto-cabecera', cabv1.offsetHeight + 'px');
+    addEventListener('resize', medirCabecera);
+    const sombra = () => cabv1.classList.toggle('cabv1--fija', scrollY > 40);
+    addEventListener('scroll', sombra, { passive: true });
+    sombra();
     // Logos para comparar: al pulsar el logo pasa al siguiente
     const LOGOS = ['v1', 'v10', 'v19', 'v24', 'v18'];
     const logoImg = document.getElementById('logo-img');
     const logoBtn = document.getElementById('logo-btn');
     let logoActual = 0;
     try { logoActual = Math.max(0, LOGOS.indexOf(localStorage.getItem('logo-elegido'))); } catch (e) {}
-    LOGOS.forEach(v => { new Image().src = `img/logos/${v}.png`; });
     const mostrarLogo = () => {
       const v = LOGOS[logoActual];
       logoImg.src = `img/logos/${v}.png`;
@@ -717,13 +774,60 @@
       medirCabecera();
     });
     mostrarLogo();
-
-    // La portada ocupa el resto de la ventana: 100vh menos la cabecera
-    const medirCabecera = () => document.documentElement.style.setProperty('--alto-cabecera', cabecera.offsetHeight + 'px');
-    addEventListener('resize', medirCabecera);
+    logoImg.addEventListener('load', medirCabecera);
     medirCabecera();
-    addEventListener('scroll', marcar, { passive: true });
-    marcar();
+    // La flechita junto al logo pasa a la siguiente variante de cabecera y la recuerda
+    // (para añadir otra, se mete en VARIANTES con su clase nav-<nombre> en <html>)
+    const VARIANTES = ['antigua', 'nueva', 'esconde'];
+    const NOMBRES = { antigua: 'la cabecera original', nueva: 'la cápsula flotante', esconde: 'la cápsula que se esconde' };
+    const raiz = document.documentElement;
+    const varianteActual = () => VARIANTES.find(v => raiz.classList.contains('nav-' + v)) || 'nueva';
+    const rotularFlechas = () => {
+      const siguiente = VARIANTES[(VARIANTES.indexOf(varianteActual()) + 1) % VARIANTES.length];
+      document.querySelectorAll('[data-cambiar-cabecera]').forEach(b => {
+        b.setAttribute('aria-label', 'Ver ' + NOMBRES[siguiente]);
+        b.title = 'Ver ' + NOMBRES[siguiente];
+      });
+    };
+    document.querySelectorAll('[data-cambiar-cabecera]').forEach(b => b.addEventListener('click', () => {
+      const siguiente = VARIANTES[(VARIANTES.indexOf(varianteActual()) + 1) % VARIANTES.length];
+      VARIANTES.forEach(v => raiz.classList.remove('nav-' + v));
+      raiz.classList.add('nav-' + siguiente);
+      try { localStorage.setItem('variante-cabecera', siguiente); } catch (e) {}
+      cerrarMenus();
+      mostrarCapsula();
+      medirCabecera();
+      rotularFlechas();
+    }));
+    rotularFlechas();
+
+    // Cápsula que se esconde: al bajar se va hacia arriba y al subir vuelve (solo en la variante «esconde»)
+    const hero = document.getElementById('inicio');
+    let ultimoY = scrollY;
+    const mostrarCapsula = () => { cabecera.classList.remove('cabecera--oculta'); ultimoY = scrollY; };
+    // Tras 3 segundos sin hacer scroll también se esconde (fuera de la portada, con el menú cerrado
+    // y sin el ratón o el foco encima)
+    let temporizadorQuieto;
+    const esconderSiQuieto = () => {
+      clearTimeout(temporizadorQuieto);
+      temporizadorQuieto = setTimeout(() => {
+        const capsula = cabecera.querySelector('.cabecera__capsula');
+        if (!raiz.classList.contains('nav-esconde') || scrollY < hero.offsetHeight - 120
+          || menu.classList.contains('menu--abierto') || capsula.matches(':hover') || capsula.contains(document.activeElement)) return;
+        cabecera.classList.add('cabecera--oculta');
+      }, 3000);
+    };
+    cabecera.addEventListener('mouseleave', esconderSiQuieto);
+    cabecera.addEventListener('focusout', esconderSiQuieto);
+    addEventListener('scroll', () => {
+      if (!raiz.classList.contains('nav-esconde')) return;
+      esconderSiQuieto();
+      const y = scrollY;
+      if (y < hero.offsetHeight - 120 || menu.classList.contains('menu--abierto')) { mostrarCapsula(); return; }
+      if (Math.abs(y - ultimoY) < 10) return; // movimientos pequeños: nada, para que no parpadee
+      cabecera.classList.toggle('cabecera--oculta', y > ultimoY);
+      ultimoY = y;
+    }, { passive: true });
 
     // "saber más" de las líneas de trabajo
     document.querySelectorAll('.saber-mas').forEach(b => b.addEventListener('click', () => {
