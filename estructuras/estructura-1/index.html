@@ -10,12 +10,14 @@
     let variante = 'esconde';
     try { variante = localStorage.getItem('variante-cabecera') || variante; } catch (e) {}
     if (['antigua', 'esconde'].includes(variante)) document.documentElement.classList.add('nav-' + variante);
+    // Se abre con la portada nueva (Mallorca): el menú va sin «Llamada de valoración»
+    document.documentElement.classList.add('portada-nueva');
   </script>
   <title>María del Diego Barquín · Psicóloga en Palma y online</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;500;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=43">
+  <link rel="stylesheet" href="estilos.css?v=48">
 </head>
 <body>
   <!-- ===== Cabecera ===== -->
@@ -25,7 +27,6 @@
         <img class="cabecera__sello" src="img/logos/sello-montana.png" alt="" width="50" height="50">
         <span class="cabecera__nombre">María del Diego<br>Barquín</span>
       </a>
-      <button type="button" class="cambiar-cabecera" data-cambiar-cabecera aria-label="Ver la cabecera anterior" title="Ver la cabecera anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
@@ -60,8 +61,29 @@
   </header>
 
   <main>
-    <!-- ===== Portada ===== -->
-    <section class="hero" id="inicio">
+    <!-- ===== Portadas: la nueva (Mallorca) y la anterior (montaña). Solo se ve una: la otra lleva «hidden».
+         La visible es la que lleva id="inicio" ===== -->
+    <div class="portadas">
+    <!-- Portada nueva: Mallorca -->
+    <section class="portada2" id="inicio">
+      <img class="portada2__imagen" src="img/portada-mallorca.jpg" alt="">
+      <div class="portada2__velo"></div>
+      <div class="portada2__contenedor">
+        <h1 class="portada2__titulo">Un lugar firme desde el<br class="br-desk"> que mirar <em>lo que cambia</em></h1>
+        <div class="portada2__abajo">
+          <p class="portada2__texto">Terapia psicológica con perspectiva de género, desde la terapia de aceptación y compromiso y el mindfulness.</p>
+          <!-- TODO: poner el número de María en el enlace (https://wa.me/34XXXXXXXXX) -->
+          <a class="portada2__whatsapp" href="https://wa.me/" target="_blank" rel="noopener">
+            <span class="portada2__whatsapp-circulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+            Escríbeme por WhatsApp
+          </a>
+        </div>
+        <p class="portada2__pie">Psicología sanitaria · Palma y online</p>
+      </div>
+    </section>
+
+    <!-- Portada anterior: montaña -->
+    <section class="hero" hidden>
       <img class="hero__imagen" src="img/portada-mj2-sombra.jpg" alt="">
       <div class="hero__velo"></div>
       <div class="contenedor-portada hero__contenedor"><div class="hero__texto">
@@ -74,6 +96,14 @@
         </div>
       </div></div>
     </section>
+
+    <!-- FLECHA DE PORTADAS (provisional, para enseñárselo a María) · para quitarla: borrar este botón,
+         el bloque «Flecha de portadas» del script y el de estilos.css, y la portada que no se quede -->
+    <button type="button" class="cambiar-portada" aria-label="Ver la otra versión de la portada">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <!-- /FLECHA DE PORTADAS -->
+    </div>
 
     <!-- ===== Sobre mí ===== -->
     <section class="sobre" id="sobre-mi">
@@ -826,7 +856,7 @@
     rotularFlechas();
 
     // Cápsula que se esconde: al bajar se va hacia arriba y al subir vuelve (solo en la variante «esconde»)
-    const hero = document.getElementById('inicio');
+    const altoPortada = () => document.getElementById('inicio').offsetHeight; // la portada visible
     let ultimoY = scrollY;
     const mostrarCapsula = () => { cabecera.classList.remove('cabecera--oculta'); ultimoY = scrollY; };
     // Tras 3 segundos sin hacer scroll también se esconde (fuera de la portada, con el menú cerrado
@@ -836,7 +866,7 @@
       clearTimeout(temporizadorQuieto);
       temporizadorQuieto = setTimeout(() => {
         const capsula = cabecera.querySelector('.cabecera__capsula');
-        if (!raiz.classList.contains('nav-esconde') || scrollY < hero.offsetHeight - 120
+        if (!raiz.classList.contains('nav-esconde') || scrollY < altoPortada() - 120
           || menu.classList.contains('menu--abierto') || capsula.matches(':hover') || capsula.contains(document.activeElement)) return;
         cabecera.classList.add('cabecera--oculta');
       }, 3000);
@@ -847,11 +877,43 @@
       if (!raiz.classList.contains('nav-esconde')) return;
       esconderSiQuieto();
       const y = scrollY;
-      if (y < hero.offsetHeight - 120 || menu.classList.contains('menu--abierto')) { mostrarCapsula(); return; }
+      if (y < altoPortada() - 120 || menu.classList.contains('menu--abierto')) { mostrarCapsula(); return; }
       if (Math.abs(y - ultimoY) < 10) return; // movimientos pequeños: nada, para que no parpadee
       cabecera.classList.toggle('cabecera--oculta', y > ultimoY);
       ultimoY = y;
     }, { passive: true });
+
+    // ===== Flecha de portadas (provisional) · para quitarla, borrar este bloque =====
+    // Alterna entre la portada nueva (por defecto) y la anterior; con la nueva, el menú va sin «Llamada de valoración»
+    document.querySelector('.cambiar-portada').addEventListener('click', () => {
+      const [nueva, anterior] = document.querySelectorAll('.portadas > section');
+      const verNueva = nueva.hidden;
+      nueva.hidden = !verNueva; anterior.hidden = verNueva;
+      (verNueva ? anterior : nueva).removeAttribute('id');
+      (verNueva ? nueva : anterior).id = 'inicio';
+      raiz.classList.toggle('portada-nueva', verNueva);
+      colocarFotoPortada();
+    });
+    // ===== /Flecha de portadas =====
+
+    // Portada nueva: coloca la foto para que el horizonte del mar (33,6 % de su alto) caiga entre el título
+    // y el párrafo, y el papel rasgado (68,5 %) nunca asome por encima del borde inferior de la pantalla
+    const colocarFotoPortada = () => {
+      const portada = document.querySelector('.portada2');
+      if (!portada || portada.hidden) return;
+      const arriba = portada.getBoundingClientRect().top;
+      const titulo = portada.querySelector('.portada2__titulo').getBoundingClientRect();
+      const parrafo = portada.querySelector('.portada2__texto').getBoundingClientRect();
+      // Entre el título y el párrafo, subida 25px para que se vea más la losa de roca de abajo a la derecha
+      const horizonte = (titulo.bottom + parrafo.top) / 2 - arriba - 25;
+      const pantalla = portada.querySelector('.portada2__contenedor').offsetHeight;
+      const alto = Math.max(portada.offsetWidth * 928 / 1232, (pantalla - horizonte) / 0.349);
+      portada.style.setProperty('--foto-alto', alto + 'px');
+      portada.style.setProperty('--foto-top', (horizonte - alto * 0.336) + 'px');
+    };
+    colocarFotoPortada();
+    document.fonts.ready.then(colocarFotoPortada);
+    addEventListener('resize', colocarFotoPortada);
 
     // "saber más" de las líneas de trabajo
     document.querySelectorAll('.saber-mas').forEach(b => b.addEventListener('click', () => {

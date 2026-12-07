@@ -215,6 +215,88 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 .hero .boton--claro { background: #F4EEE3; color: #2B2620; }
 .hero .boton--borde { background: none; border: 1.5px solid #F4EEE3; color: #FBF8F2; }
 
+/* ----- Portada nueva: Mallorca ----- */
+/* La foto (1232×928) trae el papel rasgado: empieza al 68,5 % de su alto y el horizonte del mar está al 33,6 %.
+   El script coloca la foto (--foto-top, --foto-alto) para que el horizonte caiga entre el título y el párrafo,
+   sin que el papel asome por encima del borde inferior de la pantalla. Sin script: papel justo en el borde */
+.portada2 {
+  --foto-alto: max(75.05vw, calc(var(--portada-alto) * 1.46));
+  --foto-top: calc(var(--portada-alto) - var(--foto-alto) * .685);
+  position: relative; overflow: hidden;
+  /* Si la foto baja, el hueco de arriba se rellena con el azul del cielo */
+  background: linear-gradient(90deg, rgb(102,170,219), rgb(51,152,211) 50%, rgb(66,157,214));
+  min-height: calc(var(--foto-top) + var(--foto-alto) * .775);
+}
+.portada2__imagen {
+  position: absolute; left: 0; width: 100%; max-width: none;
+  top: var(--foto-top); height: var(--foto-alto);
+  object-fit: cover; object-position: 30% 50%;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 6%); mask-image: linear-gradient(180deg, transparent, #000 6%);
+}
+.portada2__velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,32,52,0.2), rgba(16,32,52,0) 55%); }
+/* Últimos 55px: el papel se funde con el color de «Sobre mí» */
+.portada2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55px; background: linear-gradient(180deg, rgba(231,227,197,0), #E7E3C5); pointer-events: none; }
+/* El bloque de texto se centra en la pantalla visible, por debajo del menú */
+.portada2__contenedor {
+  position: absolute; top: 0; left: 0; right: 0; height: var(--portada-alto);
+  max-width: 1280px; margin: 0 auto; padding: var(--hueco-cabecera) 48px 0; color: #FFFFFF;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+}
+.portada2__titulo {
+  max-width: 16.5ch; margin: 0; /* lo justo para que «que mirar lo que cambia» quepa en una línea (a 48px hace falta algo más que a 76px) */
+  font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(48px, 5vw, 76px); line-height: 1.02; letter-spacing: -0.01em;
+  color: #FFFFFF; font-variation-settings: 'SOFT' 60, 'opsz' 110;
+}
+@media (max-width: 599px) { .br-desk { display: none; } }
+.portada2__titulo em { font-style: italic; color: #F7E1BE; text-shadow: 0 2px 16px rgba(10,24,40,0.5); font-variation-settings: 'SOFT' 100; }
+.portada2__abajo {
+  margin-top: 56px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(20px, 3.2vh, 30px);
+}
+.portada2__texto { max-width: 520px; margin: 0; font-size: clamp(18px, min(1.3vw, 2.5vh), 20px); line-height: 1.6; color: #FFFFFF; }
+.portada2__whatsapp {
+  display: inline-flex; align-items: center; gap: 14px; padding: 9px 32px 9px 9px; border-radius: 999px;
+  background: rgba(251,248,242,0.16); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  border: 1px solid rgba(251,248,242,0.6);
+  font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.2; color: #FFFFFF; text-decoration: none;
+  transition: background .2s;
+}
+.portada2__whatsapp:hover { background: rgba(251,248,242,0.26); }
+.portada2__whatsapp-circulo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #25D366; flex-shrink: 0; }
+.portada2__whatsapp-circulo svg { width: 24px; height: 24px; fill: #FFFFFF; }
+.portada2__pie {
+  position: absolute; left: 48px; bottom: clamp(22px, 4vh, 40px); margin: 0;
+  font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 17px; color: #E9DCC8;
+}
+/* Con la portada nueva, el menú va sin «Llamada de valoración» */
+.portada-nueva .menu a.cabecera__cta, .portada-nueva .cabv1 .boton--verde { display: none; }
+@media (min-width: 1101px) {
+  .portada-nueva .cabecera__capsula { padding-right: 18px; } /* + los 18px del enlace = 36px tras «En los medios» */
+}
+@media (min-width: 701px) {
+  .portada2 { scroll-snap-align: start; scroll-margin-top: calc(-16px - var(--hueco-cabecera)); }
+}
+.nav-antigua .portada2 { scroll-margin-top: 0; }
+@media (max-width: 700px) {
+  .portada2__contenedor { padding-left: 24px; padding-right: 24px; }
+  .portada2__pie { left: 24px; }
+}
+
+/* ----- Flecha de portadas (provisional) · para quitarla, borrar este bloque ----- */
+.portadas { position: relative; }
+.portadas > [hidden] { display: none; } /* .hero lleva display:flex, que taparía el «hidden» */
+.cambiar-portada {
+  position: absolute; right: 20px; top: calc(var(--portada-alto) / 2); transform: translateY(-50%); z-index: 5;
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+  background: rgba(251,248,242,0.18); border: 1px solid rgba(251,248,242,0.55);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  opacity: .7; transition: opacity .2s, background .2s;
+}
+.cambiar-portada:hover, .cambiar-portada:focus-visible { opacity: 1; background: rgba(251,248,242,0.3); }
+.cambiar-portada:focus-visible { outline: 2px solid #FBF8F2; outline-offset: 3px; }
+.cambiar-portada svg { width: 18px; height: 18px; fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* ----- /Flecha de portadas ----- */
+
 /* ----- Sobre mí ----- */
 /* «Sobre mí» usa la escala de la portada, algo aumentada porque aquí el texto tiene más sitio */
 .sobre { --sobre-aumento: 1.2; display: grid; grid-template-columns: 1fr 1fr; min-height: var(--portada-alto); background: #E7E3C5; }
