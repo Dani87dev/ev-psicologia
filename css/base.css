@@ -323,10 +323,3 @@ h1, h2, h3 { font-family: var(--font-title); line-height: 1.2; font-weight: 500;
   .logo__nombre { font-size: .9rem; margin-top: .4rem; }
   .webs { grid-template-columns: repeat(2, minmax(0, 160px)); gap: 2rem 1.5rem; }
 }
-
-/* ===== Estructura elegida: acceso a la web navegable ===== */
-.elegida {
-  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
-  background: var(--color-bg-alt); border-radius: var(--radius); padding: 1.8rem 2rem;
-}
-.elegida .seccion__nota { margin-bottom: 0; }
