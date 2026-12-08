@@ -966,6 +966,17 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   .precio__cabecera, .precio__contenido { padding-left: 22px; padding-right: 22px; }
   .precio__titulo { font-size: clamp(32px, 2.7vw, 38px); }
 }
+/* iPad en horizontal: tarjetas algo más pequeñas y separadas del borde de la pantalla */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .precios { padding-left: 56px; padding-right: 56px; }
+  .precios__tarjetas { gap: 18px; }
+  .precio__cabecera, .precio__contenido { padding-left: 20px; padding-right: 20px; }
+  .precio__titulo { font-size: 30px; }
+  .precio__cifra { font-size: 58px; }
+  .precio__cifra span { font-size: 28px; }
+  .precio__por { font-size: 13px; }
+  .precio__desc, .precio__lista li { font-size: 14px; }
+}
 @media (max-width: 1100px) {
   .precios__tarjetas, .tarifas6__tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 680px; }
   .tarifas6__tarjetas { row-gap: 40px; }
