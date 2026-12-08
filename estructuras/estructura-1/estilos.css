@@ -1147,6 +1147,154 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 
 /* /En los medios */
 
+/* ===== Colaboraciones ===== */
+.colab {
+  position: relative; width: 100%;
+  padding: 112px 24px 70px;
+  background: #F0E9DE;
+  font-family: 'Jost', sans-serif; line-height: normal; color: #22323F;
+  overflow: hidden;
+}
+.colab a { color: #22323F; }
+.colab a:hover { color: #000; }
+.colab h2, .colab h3 { letter-spacing: normal; font-variant-ligatures: normal; }
+.colab__fondo {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; object-position: 50% 50%; opacity: .3; pointer-events: none;
+}
+/* El diseño original mide los bordes por fuera, no por dentro */
+.colab__nav, .colab__barra, .colab__sello { box-sizing: content-box; }
+.colab__inner { position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+
+/* Título entre dos líneas */
+.colab__cabecera { width: 100%; display: flex; align-items: center; gap: 40px; }
+.colab__raya { flex: 1; height: 1px; background: rgba(34, 50, 63, .28); }
+.colab__titulos { display: flex; flex-direction: column; align-items: center; }
+.colab__titulo { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 76px; line-height: 1; color: #22323F; }
+.colab__subtitulo { margin: 6px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 38px; line-height: 1.15; color: #22323F; }
+
+/* Fila de logos */
+.colab__logos {
+  list-style: none; margin: 56px 0 0; padding: 0; width: 100%;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 40px;
+}
+.colab__logos li { filter: grayscale(1); opacity: .55; transition: opacity .3s ease, filter .3s ease; }
+.colab__logos li:hover { opacity: .85; }
+.colab__logos img { display: block; width: auto; }
+.colab__logo--iki, .colab__logo--herbeta { height: 52px; }
+.colab__logo--prob { height: 44px; }
+.colab__logo--ela { height: 40px; }
+.colab__logo--diario { height: 30px; }
+.colab__logos .colab__logo--rne { height: 48px; width: 48px; border-radius: 10px; }
+/* Mismo gris para todos: se oscurecen o aclaran según el tono principal de cada logo,
+   para igualarlos al de IKI, PROB y el Círculo de Mujeres */
+.colab__logo--herbeta { filter: grayscale(1) brightness(.47); }
+.colab__logo--ela { filter: grayscale(1) brightness(.46); }
+.colab__logo--diario { filter: grayscale(1) brightness(.62); }
+.colab__logos .colab__logo--rne { filter: grayscale(1) brightness(1.15); }
+.colab__logos .colab__circulo {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  color: #3A3A3A; line-height: 1; padding: 8px 0;
+}
+.colab__circulo svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+.colab__circulo-de { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; }
+.colab__circulo-mujeres { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; letter-spacing: .04em; }
+
+/* Abanico de navegadores */
+/* Cuatro navegadores abiertos en abanico; el alto sigue al ancho */
+.colab__abanico { position: relative; margin-top: 72px; width: 100%; aspect-ratio: 1200 / 340; }
+.colab__nav {
+  position: absolute; display: block; border-radius: 10px; overflow: hidden;
+  background: #FFFFFF; border: 1px solid #E2D8C8;
+  box-shadow: 0 22px 48px -26px rgba(34, 50, 63, .45);
+  /* Misma curva y duración que el abanico de Estudi Vila */
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .8s ease;  /* el borde y la sombra cambian al momento */
+  text-decoration: none;
+}
+.colab__nav--1, .colab__nav--2, .colab__nav--3, .colab__nav--4 { width: 33%; }
+.colab__nav--1 { left: 3%; top: 44px; transform: rotate(-5deg); z-index: 3; }
+.colab__nav--2 { left: 23.33%; top: 8px; transform: rotate(-1.5deg); z-index: 3; }
+.colab__nav--3 { left: 43.67%; top: 8px; transform: rotate(1.5deg); z-index: 3; }
+.colab__nav--4 { left: 64%; top: 44px; transform: rotate(5deg); z-index: 2; }
+/* Al pasar el ratón: se endereza, sube un poco, crece algo y pasa al frente sin moverse a los lados */
+/* Marcada: borde terracota claro, más grueso (el borde de 1 px más un anillo de 2 px por fuera) */
+.colab__nav:hover, .colab__nav:focus-visible { transform: translateY(-8px) rotate(0deg) scale(1.15); z-index: 4; border-color: #D9A07A; box-shadow: 0 0 0 2px #D9A07A, 0 30px 60px -26px rgba(34, 50, 63, .55); filter: none; }
+/* Orden de apilado: la marcada delante y las demás detrás según lo lejos que estén de ella
+   (las de inicio ya sirven para la segunda marcada) */
+.colab__abanico:has(.colab__nav--1:is(:hover, :focus-visible)) .colab__nav--3 { z-index: 2; }
+.colab__abanico:has(.colab__nav--1:is(:hover, :focus-visible)) .colab__nav--4 { z-index: 1; }
+.colab__abanico:has(.colab__nav--3:is(:hover, :focus-visible)) .colab__nav--1 { z-index: 2; }
+.colab__abanico:has(.colab__nav--4:is(:hover, :focus-visible)) .colab__nav--1 { z-index: 1; }
+.colab__abanico:has(.colab__nav--4:is(:hover, :focus-visible)) .colab__nav--2 { z-index: 2; }
+/* La segunda (IKI Health) sale marcada de inicio; al pasar por otra, vuelve a su sitio */
+@media (min-width: 901px) {
+  /* Al pasar por una, las demás se quedan grises y apagadas, como en Tarifas; sin ratón encima, todas a color */
+  .colab__abanico:has(.colab__nav:hover, .colab__nav:focus-visible) .colab__nav:not(:hover, :focus-visible) { filter: grayscale(1) brightness(.8) contrast(.92); }
+  .colab__abanico:not(:has(.colab__nav:hover, .colab__nav:focus-visible)) .colab__nav--2 {
+    transform: translateY(-8px) rotate(0deg) scale(1.15); z-index: 4; border-color: #D9A07A; box-shadow: 0 0 0 2px #D9A07A, 0 30px 60px -26px rgba(34, 50, 63, .55); filter: none;
+  }
+}
+.colab__barra { display: flex; align-items: center; gap: 12px; height: 34px; padding: 0 12px; background: #F7F2EA; border-bottom: 1px solid #E2D8C8; }
+.colab__puntos { display: flex; gap: 6px; }
+.colab__puntos span { width: 9px; height: 9px; border-radius: 50%; background: #D9CBB8; }
+.colab__url {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  height: 22px; border-radius: 6px; background: #FFFFFF; font-size: 11px; color: #6B6255;
+}
+.colab__barra-hueco { width: 36px; }
+.colab__web { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0%; }
+
+/* Textos bajo el abanico */
+.colab__textos { margin-top: 30px; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
+.colab__textos h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; line-height: 1.1; color: #22323F; }
+.colab__textos p { margin: 10px 0 0; font-size: 15px; font-weight: 300; line-height: 1.7; color: #4A4640; }
+/* Al marcar una web (o pasar por un texto), los textos de las demás se apagan */
+.colab__texto { transition: opacity .8s ease, filter .8s ease; }
+.colab__inner:has(.colab__nav--1:is(:hover, :focus-visible)) .colab__texto:not(.colab__texto--1),
+.colab__inner:has(.colab__nav--2:is(:hover, :focus-visible)) .colab__texto:not(.colab__texto--2),
+.colab__inner:has(.colab__nav--3:is(:hover, :focus-visible)) .colab__texto:not(.colab__texto--3),
+.colab__inner:has(.colab__nav--4:is(:hover, :focus-visible)) .colab__texto:not(.colab__texto--4),
+.colab__textos:has(.colab__texto:hover) .colab__texto:not(:hover) { opacity: .35; filter: grayscale(1); }
+
+/* Sello de Doctoralia */
+.colab__sello {
+  position: relative; margin-top: 108px;
+  display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 10px 0 26px;
+  border-radius: 999px; background: rgba(255, 255, 255, .85); border: 1px solid #E2D8C8;
+  text-decoration: none; color: #22323F; font-size: 14px; letter-spacing: .04em;
+  transition: background .3s ease, transform .3s ease;
+}
+.colab__sello:hover { background: #FFFFFF; transform: translateY(-2px); }
+.colab__sello img { display: block; height: 30px; width: auto; border-radius: 6px; }
+.colab__oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .colab__nav, .colab__sello, .colab__texto { transition: none; }
+  /* Sin movimiento: la tarjeta se queda quieta y solo pasa al frente con el borde */
+  .colab__nav--1:hover, .colab__nav--1:focus-visible { transform: rotate(-5deg); }
+  .colab__nav--2:hover, .colab__nav--2:focus-visible { transform: rotate(-1.5deg); }
+  .colab__nav--3:hover, .colab__nav--3:focus-visible { transform: rotate(1.5deg); }
+  .colab__nav--4:hover, .colab__nav--4:focus-visible { transform: rotate(5deg); }
+  .colab__abanico:not(:has(.colab__nav:hover, .colab__nav:focus-visible)) .colab__nav--2 { transform: rotate(-1.5deg); }
+}
+/* Móvil: navegadores en columna y sin giros; textos en una columna */
+@media (max-width: 900px) {
+  .colab__abanico { height: auto; aspect-ratio: auto; display: flex; flex-direction: column; gap: 24px; }
+  .colab__nav { position: static; width: 100%; margin: 0; transform: none !important; }
+  .colab__textos { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .colab__logos { gap: 24px 32px; }
+}
+/* Móvil estrecho: el título de 76 px no cabe; se reduce y las rayas se acortan */
+@media (max-width: 600px) {
+  .colab__cabecera { gap: 16px; }
+  .colab__titulo { font-size: clamp(42px, 12vw, 64px); }
+  .colab__subtitulo { font-size: clamp(22px, 6.4vw, 30px); text-align: center; }
+}
+
+/* /Colaboraciones */
+
 /* ===== Selector de versiones (provisional) ===== */
 .selector-version {
   display: flex; align-items: center; justify-content: center; gap: 10px;
