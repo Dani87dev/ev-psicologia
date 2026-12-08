@@ -1,29 +1,269 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <script src="js/acceso.js"></script>
-  <title>María del Diego Barquín | Psicóloga — En construcción</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css?v=2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="js/acceso.js"></script>
+<title>María del Diego Barquín · Espacio de trabajo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --marino: #22323F;
+    --melocoton: #F3D6A4;      /* carpetas (arriba) */
+    --melocoton-b: #EBC48A;    /* carpetas (abajo) */
+    --melocoton-h: #E8BC7C;    /* carpetas al pasar el ratón */
+    --melocoton-t: #5C4527;    /* texto sobre las carpetas */
+    --papel: #FFFFFF;
+    --crema: #F4EEE3;
+    --salvia: #8A9A7E;
+    --salvia-p: #4F5E4A;
+    --tierra: #B7704A;
+    --tinta: #2B2620;
+    --gris: #8B867E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: "Source Sans 3", sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Cabecera ---------- */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 48px 64px 0;
+  }
+
+  .logo { height: 120px; width: auto; display: block; }
+
+  .estado {
+    width: 100%;
+    text-align: center;
+    margin-top: 6px;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  /* ---------- Carpetas ---------- */
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 64px 72px;
+  }
+
+  .carpetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 260px));
+    gap: 44px;
+  }
+
+  .carpeta {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Miniatura encima de la carpeta */
+  .miniatura {
+    width: 82%;
+    aspect-ratio: 16 / 10;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--crema);
+    box-shadow: 0 10px 24px rgba(34, 50, 63, .14);
+    position: relative;
+    z-index: 1;
+    margin-bottom: -34px;          /* asoma por encima de la carpeta */
+    transition: transform .35s ease;
+  }
+
+  .miniatura img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Forma de carpeta */
+  .forma {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 10px 18px rgba(150, 105, 40, .22)) drop-shadow(0 2px 4px rgba(150, 105, 40, .15));
+  }
+
+  .forma::before {                 /* pestaña */
+    content: "";
+    position: absolute;
+    top: -14px; left: 0;
+    width: 38%; height: 18px;
+    background: var(--melocoton);
+    border-radius: 8px 8px 0 0;
+  }
+
+  .forma-cuerpo {
+    background: linear-gradient(180deg, var(--melocoton) 0%, var(--melocoton-b) 100%);
+    border-radius: 0 10px 10px 10px;
+    padding: 40px 26px 26px;
+    color: var(--melocoton-t);
+    transition: background .3s ease;
+  }
+
+  .forma-cuerpo h2 {
+    font-family: "Fraunces", serif;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .forma-cuerpo p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: rgba(92, 69, 39, .78);
+  }
+
+  .carpeta:hover .miniatura { transform: translateY(-14px) rotate(-1.5deg); }
+  .carpeta:hover .forma-cuerpo { background: linear-gradient(180deg, var(--melocoton-b) 0%, var(--melocoton-h) 100%); }
+  .carpeta:hover .forma::before { background: var(--melocoton-b); }
+
+  /* ---------- Miniaturas ---------- */
+
+  /* Logos: el logo entero, sin recortar */
+  .mini-logo { background: #fff; }
+  .mini-logo img { object-fit: contain; padding: 6% 10% 28%; }   /* abajo lo tapa la carpeta */
+
+  /* Prototipo: la portada arriba del todo */
+  .mini-web img { object-position: top; }
+
+  /* Fotos: tres en fila */
+  .mini-fotos {
+    width: 100%; height: 100%; padding: 4px; background: #fff;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 4px;
+  }
+  .mini-fotos img { border-radius: 2px; min-height: 0; }
+
+  /* Antiguas propuestas: hojas apiladas */
+  .mini-antiguas { width: 100%; height: 100%; background: #fff; position: relative; }
+  .miniatura .mini-antiguas img {
+    position: absolute; width: 52%; height: 70%;
+    border: 1px solid #D8D2C8; border-radius: 3px;
+    object-position: top;
+    box-shadow: 0 2px 6px rgba(0,0,0,.12);
+  }
+  .mini-antiguas img:nth-child(1) { left: 10%; top: 18%; transform: rotate(-8deg); }
+  .mini-antiguas img:nth-child(2) { left: 24%; top: 14%; transform: rotate(-2deg); }
+  .mini-antiguas img:nth-child(3) { left: 38%; top: 12%; transform: rotate(5deg); }
+
+  /* ---------- Pie ---------- */
+  footer {
+    padding: 0 64px 32px;
+    font-size: 13px;
+    color: var(--gris);
+  }
+
+  /* ---------- Móvil ---------- */
+  @media (max-width: 900px) {
+    header { padding: 32px 24px 0; }
+    main { padding: 48px 24px; }
+    .carpetas { gap: 3vw; }
+    .forma-cuerpo { padding: 34px 14px 16px; }
+    .forma-cuerpo h2 { font-size: clamp(14px, 2.4vw, 24px); }
+    .forma-cuerpo p { font-size: clamp(11px, 1.6vw, 14px); }
+    footer { padding: 0 24px 24px; }
+  }
+</style>
 </head>
 <body>
-  <main class="construccion">
-    <div>
-      <div class="construccion__logo">María del Diego Barquín <span>Psicóloga</span></div>
-      <h1>Web en construcción</h1>
-      <div class="construccion__linea"></div>
-      <p style="margin-top: 1.5rem;">Espacio para ver el avance del proyecto.</p>
-      <div class="construccion__botones">
-        <a href="logos.html" class="btn btn--outline">Pruebas de logos</a>
-        <a href="estructuras.html" class="btn btn--outline">Estructuras web</a>
-        <a href="fotos.html" class="btn btn--outline">Selección de fotos</a>
+
+<header>
+  <img class="logo" src="logos/v24.jpg" alt="María del Diego Barquín">
+  <div class="estado">Web en construcción · Espacio de trabajo</div>
+</header>
+
+<main>
+  <nav class="carpetas">
+
+    <!-- 1 · LOGOS -->
+    <a class="carpeta" href="logos.html">
+      <div class="miniatura mini-logo">
+        <img src="logos/v28.jpg" alt="">
       </div>
-    </div>
-  </main>
+      <div class="forma">
+        <div class="forma-cuerpo">
+          <h2>Logos</h2>
+          <p>Propuestas y logo elegido</p>
+        </div>
+      </div>
+    </a>
+
+    <!-- 2 · PROTOTIPO WEB NAVEGABLE -->
+    <a class="carpeta" href="estructuras/estructura-1/index.html">
+      <div class="miniatura mini-web">
+        <img src="img/miniaturas/prototipo.png" alt="">
+      </div>
+      <div class="forma">
+        <div class="forma-cuerpo">
+          <h2>Prototipo web navegable</h2>
+          <p>La web tal como se verá</p>
+        </div>
+      </div>
+    </a>
+
+    <!-- 3 · SELECCIÓN DE FOTOS -->
+    <a class="carpeta" href="fotos.html">
+      <div class="miniatura">
+        <div class="mini-fotos">
+          <img src="fotos/meditacion-manos.jpg" alt="">
+          <img src="fotos/mirada.jpg" alt="">
+          <img src="fotos/brazos-abiertos.jpg" alt="">
+        </div>
+      </div>
+      <div class="forma">
+        <div class="forma-cuerpo">
+          <h2>Selección de fotos</h2>
+          <p>Imágenes candidatas</p>
+        </div>
+      </div>
+    </a>
+
+    <!-- 4 · ANTIGUAS PROPUESTAS -->
+    <a class="carpeta" href="estructuras.html">
+      <div class="miniatura">
+        <div class="mini-antiguas">
+          <img src="estructuras/propuestas/estructura-3-mini.jpg" alt="">
+          <img src="estructuras/propuestas/estructura-1-mini.jpg" alt="">
+          <img src="estructuras/propuestas/portada-1-mini.jpg" alt="">
+        </div>
+      </div>
+      <div class="forma">
+        <div class="forma-cuerpo">
+          <h2>Antiguas propuestas</h2>
+          <p>Estructuras y portadas anteriores</p>
+        </div>
+      </div>
+    </a>
+
+  </nav>
+</main>
+
+<footer>mariadeldiegobarquin.com</footer>
+
 </body>
 </html>
