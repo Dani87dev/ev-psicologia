@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="../js/acceso.js"></script>
+  <title>Estructura 1 (versión anterior) | María del Diego Barquín, psicóloga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #2b2b2b; font-family: "Nunito Sans", sans-serif; }
+    img { display: block; width: 100%; height: auto; }
+
+    /* La estructura 1 original, como imagen de página completa */
+    .web { position: relative; max-width: 1440px; margin: 0 auto; }
+
+    /* La portada va encima de la de la estructura: mismo ancho y su cabecera incluida (1440 × 860).
+       La de la estructura acaba unos píxeles más abajo, así que se estira un pelín para taparla entera */
+    .portada { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 1440 / 866; }
+    .portada img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .5s ease; }
+    .portada img.activa { opacity: 1; }
+
+    /* Flechita para cambiar de portada */
+    .cambiar {
+      position: absolute; right: 2.2%; top: 50%; transform: translateY(-50%);
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 8px 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
+      background: rgba(255, 255, 255, .88); color: #2f3a33; font: 600 14px/1 "Nunito Sans", sans-serif;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+      transition: background .3s ease, transform .3s ease;
+    }
+    .cambiar:hover { background: #fff; transform: translateY(-50%) translateX(2px); }
+    .cambiar:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .cambiar svg { width: 30px; height: 30px; padding: 7px; border-radius: 50%; background: #2f3a33; color: #fff; }
+    @media (max-width: 700px) {
+      .cambiar { padding: 6px 6px 6px 12px; font-size: 12px; gap: 8px; }
+      .cambiar svg { width: 24px; height: 24px; padding: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portada img, .cambiar { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="web">
+    <img src="../estructuras/propuestas/estructura-1.jpg" alt="Estructura 1 de la web, versión original" width="1440" height="5450">
+
+    <div class="portada">
+      <img src="../estructuras/propuestas/portada-1.jpg" alt="Portada Niebla" width="1440" height="860">
+      <img src="../estructuras/propuestas/portada-2.jpg" alt="Portada Cumbres" width="1440" height="860">
+      <img src="../estructuras/propuestas/portada-3.jpg" alt="Portada Sendero" width="1440" height="860">
+      <button type="button" class="cambiar" id="cambiar" aria-label="Ver la siguiente portada">
+        <span id="nombre"></span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    // Cambia entre las tres portadas con la flechita; empieza por la primera
+    const portadas = [...document.querySelectorAll('.portada img')];
+    const nombre = document.getElementById('nombre');
+    let actual = 0;
+    const mostrar = i => {
+      portadas.forEach((p, k) => p.classList.toggle('activa', k === i));
+      nombre.textContent = `${i + 1}/3 · ${portadas[i].alt.replace('Portada ', '')}`;
+    };
+    document.getElementById('cambiar').addEventListener('click', () => {
+      actual = (actual + 1) % portadas.length;
+      mostrar(actual);
+    });
+    mostrar(actual);
+  </script>
+</body>
+</html>
