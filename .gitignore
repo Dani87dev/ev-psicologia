@@ -1,2 +1,15 @@
-/material/
+# Imágenes que no usa la web (pruebas, fotos de María, PSD, capturas...): no se suben
+/imagenes/no-utilizado/
+
+# Documentos de trabajo (PDFs y textos de María, zips de diseños, fuentes): no se suben
+/documentos/
+
+# Por si se deja algo suelto
 *.zip
+*.psd
+*.pdf
+
+# Basura del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

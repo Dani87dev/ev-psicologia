@@ -33,14 +33,14 @@
 
   <script src="js/galeria.js"></script>
   <script>
-    // Para añadir una propuesta: cópiala en logos/ y añádela a esta lista
+    // Para añadir una propuesta: cópiala en imagenes/utilizado/ y añádela a esta lista
     const LOGOS = [
       ...Array.from({ length: 26 }, (_, i) => `v${i + 1}.jpg`),
       'v27.png',
       'v28.jpg',
     ];
     crearGaleria(document.getElementById('logos'), LOGOS.map(archivo => ({
-      src: `logos/${archivo}`,
+      src: `imagenes/utilizado/${archivo}`,
       nombre: archivo.replace(/\.\w+$/, '').toUpperCase(),
     })));
   </script>

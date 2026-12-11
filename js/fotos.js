@@ -1,5 +1,5 @@
 // ===== Configuración =====
-// Para añadir fotos: cópialas en fotos/ y escribe aquí su nombre de archivo.
+// Para añadir fotos: cópialas en imagenes/utilizado/ y escribe aquí su nombre de archivo.
 // Todas son de Pexels (licencia libre, uso comercial permitido, sin atribución obligatoria).
 const FOTOS = [
   'meditacion-grupo.jpg',    // pexels.com/photo/7363293 (usuario arthousestudio)
@@ -45,7 +45,7 @@ FOTOS.forEach(nombre => {
   boton.className = 'foto';
   boton.type = 'button';
   boton.setAttribute('aria-pressed', seleccion.includes(nombre));
-  boton.innerHTML = `<img src="fotos/${nombre}" alt="${nombre}" loading="lazy"><span class="foto__marca">✓</span>`;
+  boton.innerHTML = `<img src="imagenes/utilizado/${nombre}" alt="${nombre}" loading="lazy"><span class="foto__marca">✓</span>`;
 
   boton.addEventListener('click', () => {
     const elegida = seleccion.includes(nombre);

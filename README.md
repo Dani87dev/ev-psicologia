@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="estructuras/estructura-1/img/logos/sello-montana.png" alt="María del Diego Barquín" width="96">
+<img src="imagenes/utilizado/sello-montana.png" alt="María del Diego Barquín" width="96">
 
 # ev-psicologia
 
@@ -24,9 +24,9 @@
 
 <br>
 
-<img src="docs/captura-escritorio.jpg" alt="Desktop view of the home page" width="72%">
+<img src="imagenes/utilizado/captura-escritorio.jpg" alt="Desktop view of the home page" width="72%">
 &nbsp;
-<img src="docs/captura-movil.jpg" alt="Mobile view of the home page" width="20%">
+<img src="imagenes/utilizado/captura-movil.jpg" alt="Mobile view of the home page" width="20%">
 
 </div>
 
@@ -81,11 +81,12 @@ ev-psicologia/
 ├── estructuras.html        # Earlier proposals: structures and hero images
 ├── estructuras/
 │   ├── estructura-1/       # Navigable prototype of the website
-│   └── propuestas/         # Images of the earlier proposals
-├── old/                    # First version of structure 1
+│   └── estructura-2/       # Grey wireframe (not linked)
+├── web_start/              # First version of structure 1
+├── imagenes/
+│   └── utilizado/          # Every image the site uses (one flat folder)
 ├── css/                    # Workspace styles
 ├── js/                     # Workspace scripts (PIN, galleries)
-├── docs/                   # Screenshots for this README
 └── CNAME
 ```
 
