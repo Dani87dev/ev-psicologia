@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;500;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilos.css?v=84">
+  <link rel="stylesheet" href="estilos.css?v=97">
 </head>
 <body>
   <!-- ===== Cabecera ===== -->
@@ -160,28 +160,32 @@
 
         <div class="lineas__grid">
           <article class="linea">
-            <img class="linea__dibujo" src="../../imagenes/utilizado/aceptacion-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="../../imagenes/utilizado/aceptacion-1.jpg, ../../imagenes/utilizado/linea-1.png" title="Pulsa para ver otra opción">
-            <h3>Aceptación y compromiso</h3>
-            <p>Hacer espacio a lo que duele, sin que sea eso lo que decida por ti, y caminar hacia lo que de verdad te importa.</p>
-            <button type="button" class="saber-mas" aria-expanded="false">saber más →</button>
-            <p class="linea__extra" hidden>[Texto provisional] Aquí irá una explicación más larga de cómo trabajo con la terapia de aceptación y compromiso.</p>
+            <a class="linea__enlace" href="terapias.html#aceptacion-compromiso">
+              <img class="linea__dibujo" src="../../imagenes/utilizado/aceptacion-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="../../imagenes/utilizado/aceptacion-1.jpg, ../../imagenes/utilizado/linea-1.png" title="Pulsa para ver otra opción">
+              <h3>Aceptación y compromiso</h3>
+              <p>Hacer espacio a lo que duele, sin que sea eso lo que decida por ti, y caminar hacia lo que de verdad te importa.</p>
+            </a>
           </article>
 
           <article class="linea">
-            <img class="linea__dibujo" src="../../imagenes/utilizado/mindfulness-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="../../imagenes/utilizado/mindfulness-1.jpg, ../../imagenes/utilizado/linea-2.png" title="Pulsa para ver otra opción">
-            <h3>Mindfulness</h3>
-            <p>Volver al presente, respirar y aprender a mirar tus pensamientos y emociones con más amabilidad.</p>
-            <button type="button" class="saber-mas" aria-expanded="false">saber más →</button>
-            <p class="linea__extra" hidden>[Texto provisional] Aquí irá una explicación más larga de cómo uso el mindfulness en consulta y en grupo.</p>
+            <a class="linea__enlace" href="terapias.html#mindfulness">
+              <img class="linea__dibujo" src="../../imagenes/utilizado/mindfulness-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="../../imagenes/utilizado/mindfulness-1.jpg, ../../imagenes/utilizado/linea-2.png" title="Pulsa para ver otra opción">
+              <h3>Mindfulness</h3>
+              <p>Volver al presente, respirar y aprender a mirar tus pensamientos y emociones con más amabilidad.</p>
+            </a>
           </article>
 
           <article class="linea">
-            <img class="linea__dibujo" src="../../imagenes/utilizado/genero-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="../../imagenes/utilizado/genero-1.jpg, ../../imagenes/utilizado/linea-3.png" title="Pulsa para ver otra opción">
-            <h3>Perspectiva de género</h3>
-            <p>Entender cómo lo que nos han enseñado como mujeres pesa en el malestar, para que no lo cargues tú sola.</p>
-            <button type="button" class="saber-mas" aria-expanded="false">saber más →</button>
-            <p class="linea__extra" hidden>[Texto provisional] Aquí irá una explicación más larga sobre la perspectiva de género en terapia.</p>
+            <a class="linea__enlace" href="terapias.html#perspectiva-genero">
+              <img class="linea__dibujo" src="../../imagenes/utilizado/genero-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="../../imagenes/utilizado/genero-1.jpg, ../../imagenes/utilizado/linea-3.png" title="Pulsa para ver otra opción">
+              <h3>Perspectiva de género</h3>
+              <p>Entender cómo lo que nos han enseñado como mujeres pesa en el malestar, para que no lo cargues tú sola.</p>
+            </a>
           </article>
+        </div>
+
+        <div class="lineas__accion">
+          <a class="boton-linea" href="terapias.html">Descubre cómo trabajo</a>
         </div>
 
         <!-- Tipos de sesión -->
@@ -1044,19 +1048,13 @@
     document.fonts.ready.then(colocarFotoPortada);
     addEventListener('resize', colocarFotoPortada);
 
-    // "saber más" de las líneas de trabajo
-    document.querySelectorAll('.saber-mas').forEach(b => b.addEventListener('click', () => {
-      const extra = b.nextElementSibling;
-      extra.hidden = !extra.hidden;
-      b.setAttribute('aria-expanded', !extra.hidden);
-      b.textContent = extra.hidden ? 'saber más →' : 'cerrar ↑';
-    }));
-    // Dibujos de las líneas: al pulsar, pasa a la siguiente opción
+    // Dibujos de las líneas: al pulsar, pasa a la siguiente opción (sin seguir el enlace de la tarjeta)
     document.querySelectorAll('.linea__dibujo[data-opciones]').forEach(img => {
       const opciones = img.dataset.opciones.split(',').map(o => o.trim());
       let actual = 0;
       opciones.forEach(o => { new Image().src = o; });
-      img.addEventListener('click', () => {
+      img.addEventListener('click', e => {
+        e.preventDefault();
         actual = (actual + 1) % opciones.length;
         img.src = opciones[actual];
         img.classList.toggle('linea__dibujo--antiguo', opciones[actual].endsWith('.png'));

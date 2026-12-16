@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="../../js/acceso.js"></script>
+  <script>
+    // Misma cabecera que la portada: por defecto la cápsula que se esconde al bajar
+    let variante = 'esconde';
+    try { variante = localStorage.getItem('variante-cabecera') || variante; } catch (e) {}
+    if (['antigua', 'esconde'].includes(variante)) document.documentElement.classList.add('nav-' + variante);
+    // Menú sin «Llamada de valoración», como en la portada nueva
+    document.documentElement.classList.add('portada-nueva');
+  </script>
+  <title>Mis líneas de trabajo · María del Diego Barquín, psicóloga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;500;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=97">
+</head>
+<body>
+  <!-- ===== Cabecera ===== -->
+  <header class="cabecera" id="cabecera">
+    <div class="cabecera__capsula">
+      <div class="cabecera__marca">
+        <a href="index.html#inicio" class="cabecera__sello-enlace" aria-label="Ir a la portada"><img class="cabecera__sello" src="../../imagenes/utilizado/sello-montana.png" alt="" width="50" height="50"></a>
+        <a href="index.html#inicio" class="cabecera__nombre" aria-label="María del Diego Barquín · inicio">María del Diego<br>Barquín</a>
+      </div>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="index.html#enfoque">Enfoque</a>
+        <a href="index.html#sobre-mi">Sobre mí</a>
+        <a href="index.html#circulo">Círculo de Mujeres</a>
+        <a href="index.html#medios">En los medios</a>
+        <a href="index.html#contacto" class="cabecera__cta">Llamada de valoración <svg class="cabecera__telefono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="terapias">
+    <div class="contenedor--estrecho">
+      <header class="terapias__titular">
+        <h1>Mis líneas <em>de trabajo</em></h1>
+        <p>Tres maneras de mirar que se entrelazan en cada sesión, a tu ritmo y sin juicios.</p>
+      </header>
+
+      <!-- Textos provisionales: los escribe María -->
+      <section class="terapia" id="aceptacion-compromiso" aria-labelledby="t-aceptacion">
+        <h2 id="t-aceptacion">Aceptación y compromiso</h2>
+        <div class="terapia__figura"><img class="terapia__dibujo" src="../../imagenes/utilizado/aceptacion-1.jpg" alt="" width="640" height="640" loading="lazy"></div>
+        <div class="terapia__texto">
+        <p>Muchas veces intentamos quitar el malestar a toda costa, y eso suele hacer que pese más. Buscamos la manera de que deje de doler, de no pensar en ello, de tenerlo todo bajo control.</p>
+        <p>En la terapia de aceptación y compromiso trabajo para que dejes de pelearte con lo que sientes y empieces a notar qué es importante para ti. No se trata de sentirte bien todo el tiempo, sino de saber hacia dónde quieres caminar.</p>
+        <p>En consulta vemos qué pasos concretos puedes dar, aunque el malestar siga ahí, hacia la vida que quieres vivir. Lo hacemos despacio y a tu ritmo, empezando por algo pequeño que puedas sostener esta semana.</p>
+        </div>
+      </section>
+
+      <section class="terapia terapia--inversa" id="mindfulness" aria-labelledby="t-mindfulness">
+        <h2 id="t-mindfulness">Mindfulness</h2>
+        <div class="terapia__figura"><img class="terapia__dibujo" src="../../imagenes/utilizado/mindfulness-1.jpg" alt="" width="640" height="640" loading="lazy"></div>
+        <div class="terapia__texto">
+        <p>Estar presente parece sencillo, pero la mente suele estar en otro sitio: en lo que pasó ayer o en lo que vendrá mañana. Practicar mindfulness es volver una y otra vez al momento que estás viviendo, sin juzgarte por haberte distraído.</p>
+        <p>Lo trabajo con ejercicios breves de respiración y de atención, tanto en consulta como en grupo. Empezamos por cosas sencillas, como notar el aire al entrar y salir o escuchar los sonidos de alrededor.</p>
+        <p>Poco a poco esa atención se lleva a la vida diaria: al caminar, al comer o al hablar con alguien. No hace falta tener experiencia previa ni dejar la mente en blanco; basta con practicar un poco cada día.</p>
+        </div>
+      </section>
+
+      <section class="terapia" id="perspectiva-genero" aria-labelledby="t-genero">
+        <h2 id="t-genero">Perspectiva de género</h2>
+        <div class="terapia__figura"><img class="terapia__dibujo" src="../../imagenes/utilizado/genero-1.jpg" alt="" width="640" height="640" loading="lazy"></div>
+        <div class="terapia__texto">
+        <p>Muchas mujeres llegan a consulta pensando que el problema está en ellas. Pero buena parte de lo que sentimos viene de los mandatos, los roles y las expectativas que hemos aprendido desde pequeñas.</p>
+        <p>Miro el malestar teniendo en cuenta ese contexto, sin culpabilizarte. Así se puede entender lo que te pasa y decidir qué quieres cambiar, sin cargarlo todo sobre tus hombros.</p>
+        <p>En consulta hablamos de los papeles y las normas que has heredado, y de cuáles quieres seguir sosteniendo y cuáles prefieres soltar. También puede ser un alivio saber que lo que te pasa no es solo tuyo.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Menú del móvil
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('menu--abierto');
+      menuBtn.setAttribute('aria-expanded', abierto);
+    });
+
+    // Cápsula que se esconde al bajar y vuelve al subir (solo en la variante «esconde»)
+    const cabecera = document.getElementById('cabecera');
+    const raiz = document.documentElement;
+    let ultimoY = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (!raiz.classList.contains('nav-esconde') || y < 120 || menu.classList.contains('menu--abierto')) {
+        cabecera.classList.remove('cabecera--oculta'); ultimoY = y; return;
+      }
+      if (Math.abs(y - ultimoY) < 10) return; // movimientos pequeños: nada, para que no parpadee
+      cabecera.classList.toggle('cabecera--oculta', y > ultimoY);
+      ultimoY = y;
+    }, { passive: true });
+  </script>
+</body>
+</html>
