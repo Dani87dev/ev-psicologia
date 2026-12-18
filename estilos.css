@@ -756,7 +756,7 @@ a.cabecera__nombre { text-decoration: none; }
 .precios__tarjetas {
   list-style: none; margin: 64px 0 0; padding: 0;
   width: 100%;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch;
 }
 .precio {
   position: relative;
