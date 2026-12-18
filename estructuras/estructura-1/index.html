@@ -335,6 +335,7 @@
 
     <!-- ===== ¿Cómo empezamos? ===== -->
     <section class="proceso" id="como-empezamos" aria-labelledby="proceso-titulo">
+      <button type="button" class="lineas-v18__cambio como-cambio" data-cambiar-proceso aria-label="Cambiar de versión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
       <div class="proceso__inner">
 
         <header class="proceso__header">
@@ -374,7 +375,7 @@
             <span class="paso__num" aria-hidden="true">1</span>
             <span class="paso__etiqueta">Gratuita</span>
             <h3 class="paso__titulo">Llamada de valoración</h3>
-            <p class="paso__texto">[Duración]. Me cuentas qué te trae, sin compromiso. Es un rato para conocernos.</p>
+            <p class="paso__texto">50 minutos. Me cuentas qué te trae, sin compromiso. Es un rato para conocernos.</p>
           </li>
           <li class="paso">
             <span class="paso__num" aria-hidden="true">2</span>
@@ -384,7 +385,7 @@
           <li class="paso">
             <span class="paso__num" aria-hidden="true">3</span>
             <h3 class="paso__titulo">El proceso</h3>
-            <p class="paso__texto">Sesiones [frecuencia y duración], en consulta, online o en la naturaleza.</p>
+            <p class="paso__texto">Sesiones semanales de 50 minutos, en consulta, online o en la naturaleza.</p>
           </li>
           <li class="paso">
             <span class="paso__num" aria-hidden="true">4</span>
@@ -395,6 +396,72 @@
 
       </div>
     </section>
+
+    <!-- ===== ¿Cómo empezamos? · versión con círculos (oculta al cargar; el botón la cambia) ===== -->
+    <section class="como2" id="como-empezamos-circulos" aria-labelledby="como2-titulo" hidden>
+      <button type="button" class="lineas-v18__cambio como-cambio" data-cambiar-proceso aria-label="Cambiar de versión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
+      <header class="como2__cabecera">
+        <h2 class="como2__titulo" id="como2-titulo">¿Cómo <em>empezamos?</em></h2>
+        <p class="como2__intro">Cada proceso es diferente, pero estos son los pasos habituales desde que me escribes.</p>
+      </header>
+      <ol class="como2__pasos">
+        <li class="como2__paso">
+          <div class="como2__circulo como2__circulo--oscuro">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15.500 15.500 0 0 1 4.500 6a2 2 0 0 1 2-2z"></path></svg>
+            <span class="como2__num" aria-hidden="true">1</span>
+            <span class="como2__etiqueta">Gratuita</span>
+          </div>
+          <h3>Llamada de valoración</h3>
+          <p>50 minutos. Me cuentas qué te trae, sin compromiso. Es un rato para conocernos.</p>
+        </li>
+        <li class="como2__paso">
+          <div class="como2__circulo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"></rect><path d="M9 5V3.500h6V5M9 11h6M9 15h4"></path></svg>
+            <span class="como2__num" aria-hidden="true">2</span>
+          </div>
+          <h3>Primeras sesiones</h3>
+          <p>Vemos con calma lo que te pasa y acordamos juntas en qué vamos a trabajar.</p>
+        </li>
+        <li class="como2__paso">
+          <div class="como2__circulo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h11v8H9l-3 3v-3H4z"></path><path d="M18 9h2.500v8H19v3l-3-3h-5v-1.500"></path></svg>
+            <span class="como2__num" aria-hidden="true">3</span>
+          </div>
+          <h3>El proceso</h3>
+          <p>Sesiones semanales de 50 minutos, en consulta, online o en la naturaleza.</p>
+        </li>
+        <li class="como2__paso">
+          <div class="como2__circulo">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21v-9M8 21h8M12 14c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-4 3-6 7-6 0 4-3 6-7 6z"></path></svg>
+            <span class="como2__num" aria-hidden="true">4</span>
+          </div>
+          <h3>Cierre</h3>
+          <p>Vamos hacia tu autonomía, para que sigas tu camino con tus propias herramientas.</p>
+        </li>
+      </ol>
+      <div class="como2__accion"><a href="#contacto" class="como2__boton">Reservar llamada de valoración</a></div>
+    </section>
+
+    <script>
+      // Cambia entre la versión de siempre y la de los círculos, sin que la página salte
+      (function () {
+        var antigua = document.getElementById('como-empezamos');
+        var nueva = document.getElementById('como-empezamos-circulos');
+        if (!antigua || !nueva) return;
+        document.querySelectorAll('[data-cambiar-proceso]').forEach(function (boton) {
+          boton.addEventListener('click', function () {
+            var mostrandoNueva = !nueva.hidden;
+            var actual = mostrandoNueva ? nueva : antigua;
+            var otra = mostrandoNueva ? antigua : nueva;
+            var antes = actual.querySelector('h2').getBoundingClientRect().top;
+            actual.hidden = true;
+            otra.hidden = false;
+            var despues = otra.querySelector('h2').getBoundingClientRect().top;
+            window.scrollTo({ top: window.scrollY + (despues - antes), behavior: 'instant' });
+          });
+        });
+      })();
+    </script>
 
     <!-- ===== Contacto ===== -->
     <section class="contacto" id="contacto">

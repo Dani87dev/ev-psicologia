@@ -654,6 +654,7 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   --crema: #FBF5EE;
   --fondo: #F7EFE0; /* mismo tono que el fondo del vídeo, para que no se vea el borde */
   --texto: #55524B;
+  position: relative;
   background: var(--fondo);
   padding: 72px 20px 96px;
   font-family: 'Jost', system-ui, sans-serif;
@@ -1469,4 +1470,40 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 /* Móvil: encuadre que deja ver las dos butacas */
 @media (max-width: 700px) {
   .portada-sillas__imagen { object-position: 71% 100%; }
+}
+
+/* ===== ¿Cómo empezamos? · versión con círculos (segunda versión) ===== */
+/* Botón redondo de 44 px arriba a la derecha; lo usan las dos versiones */
+.como-cambio { position: absolute; top: 24px; right: 24px; z-index: 2; }
+.como2[hidden] { display: none; }
+.como2 { position: relative; box-sizing: border-box; padding: 130px 150px; background: #F7EFE0; color: #2C3F38; font-family: 'Source Sans 3', sans-serif; }
+.como2__cabecera { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; }
+.como2__titulo { margin: 0; font-family: Fraunces, serif; font-variation-settings: 'WONK' 0; font-weight: 400; font-size: clamp(56px, 6.4vw, 92px); line-height: 1.05; letter-spacing: -0.033em; }
+.como2__titulo em { color: #A5573A; }
+.como2__intro { margin: 0; max-width: 600px; font-size: 24px; line-height: 1.55; color: #4C5852; text-wrap: balance; }
+.como2__pasos { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.como2__paso { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.como2__paso::before { content: ""; position: absolute; left: calc(50% + 98px); width: calc(100% - 196px); top: 86px; height: 1px; background: #A5573A; }
+.como2__paso:last-child::before { display: none; }
+.como2__circulo { position: relative; width: 172px; height: 172px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FFFCF6; border: 1px solid #D9BFA9; }
+.como2__circulo--oscuro { background: #2C3F38; border-color: #2C3F38; }
+.como2__circulo > svg { width: 60px; height: 60px; fill: none; stroke: #2C3F38; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.como2__circulo--oscuro > svg { stroke: #FFFFFF; }
+.como2__num { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; box-sizing: border-box; border: 4px solid #F7EFE0; border-radius: 50%; background: #A5573A; color: #FFFFFF; font-size: 19px; line-height: 1; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.como2__etiqueta { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); padding: 5px 18px; border-radius: 20px; background: #DDE6D8; color: #2C3F38; font-size: 17px; line-height: 22px; font-weight: 600; white-space: nowrap; }
+.como2__paso h3 { margin: 40px 0 0; font-family: Fraunces, serif; font-variation-settings: 'WONK' 0; font-weight: 400; font-size: 34px; line-height: 1.15; letter-spacing: -0.6px; }
+.como2__paso p { margin: 14px 0 0; max-width: 310px; font-size: 21px; line-height: 1.6; color: #4C5852; text-wrap: balance; }
+.como2__accion { display: flex; justify-content: center; margin-top: 76px; }
+.como2__boton { min-height: 64px; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: center; border-radius: 32px; background: #2C3F38; color: #FFFFFF; font-size: 21px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.como2__boton:hover { color: #FFFFFF; background: #A5573A; }
+/* Tablet: más margen para que quepan las cuatro columnas */
+@media (max-width: 1200px) { .como2 { padding: 100px 60px; } }
+/* Móvil: los cuatro pasos uno debajo de otro, sin la línea horizontal */
+@media (max-width: 900px) {
+  .como2 { padding: 72px 20px; }
+  .como2__intro { font-size: 19px; }
+  .como2__pasos { grid-template-columns: 1fr; gap: 56px; margin-top: 56px; }
+  .como2__paso::before { display: none; }
+  .como2__accion { margin-top: 56px; }
+  .como2__boton { padding: 0 28px; font-size: 19px; }
 }
