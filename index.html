@@ -1,269 +1,628 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="nav-esconde">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<script src="js/acceso.js"></script>
-<title>María del Diego Barquín · Espacio de trabajo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --marino: #22323F;
-    --melocoton: #F3D6A4;      /* carpetas (arriba) */
-    --melocoton-b: #EBC48A;    /* carpetas (abajo) */
-    --melocoton-h: #E8BC7C;    /* carpetas al pasar el ratón */
-    --melocoton-t: #5C4527;    /* texto sobre las carpetas */
-    --papel: #FFFFFF;
-    --crema: #F4EEE3;
-    --salvia: #8A9A7E;
-    --salvia-p: #4F5E4A;
-    --tierra: #B7704A;
-    --tinta: #2B2620;
-    --gris: #8B867E;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="js/acceso.js"></script>
+  <title>María del Diego Barquín · Psicóloga en Palma y online</title>
+  <!-- SEO provisional: revisar cuando se trabaje el posicionamiento (ver memoria del proyecto) -->
+  <meta name="description" content="Psicóloga en Palma y online. Acompañamiento psicológico individual, presencial u online, y el Círculo de Mujeres.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="María del Diego Barquín">
+  <meta property="og:title" content="María del Diego Barquín · Psicóloga en Palma y online">
+  <meta property="og:description" content="Psicóloga en Palma y online. Acompañamiento psicológico individual, presencial u online, y el Círculo de Mujeres.">
+  <meta property="og:image" content="https://mariadeldiegobarquin.com/imagenes/utilizado/portada-mj2-sombra.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="María del Diego Barquín · Psicóloga en Palma y online">
+  <meta name="twitter:description" content="Psicóloga en Palma y online. Acompañamiento psicológico individual, presencial u online, y el Círculo de Mujeres.">
+  <meta name="twitter:image" content="https://mariadeldiegobarquin.com/imagenes/utilizado/portada-mj2-sombra.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Psychologist",
+    "name": "María del Diego Barquín",
+    "jobTitle": "Psicóloga",
+    "areaServed": ["Palma", "Mallorca", "online"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Palma", "addressRegion": "Illes Balears", "addressCountry": "ES" },
+    "sameAs": ["https://www.doctoralia.es/perfil/maria-del-diego-barquin"]
   }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    min-height: 100vh;
-    background: var(--papel);
-    color: var(--tinta);
-    font-family: "Source Sans 3", sans-serif;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* ---------- Cabecera ---------- */
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    padding: 48px 64px 0;
-  }
-
-  .logo { height: 120px; width: auto; display: block; }
-
-  .estado {
-    width: 100%;
-    text-align: center;
-    margin-top: 6px;
-    font-size: 13px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--gris);
-  }
-
-  /* ---------- Carpetas ---------- */
-  main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 64px 72px;
-  }
-
-  .carpetas {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 260px));
-    gap: 44px;
-  }
-
-  .carpeta {
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  /* Miniatura encima de la carpeta */
-  .miniatura {
-    width: 82%;
-    aspect-ratio: 16 / 10;
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--crema);
-    box-shadow: 0 10px 24px rgba(34, 50, 63, .14);
-    position: relative;
-    z-index: 1;
-    margin-bottom: -34px;          /* asoma por encima de la carpeta */
-    transition: transform .35s ease;
-  }
-
-  .miniatura img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Forma de carpeta */
-  .forma {
-    width: 100%;
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 10px 18px rgba(150, 105, 40, .22)) drop-shadow(0 2px 4px rgba(150, 105, 40, .15));
-  }
-
-  .forma::before {                 /* pestaña */
-    content: "";
-    position: absolute;
-    top: -14px; left: 0;
-    width: 38%; height: 18px;
-    background: var(--melocoton);
-    border-radius: 8px 8px 0 0;
-  }
-
-  .forma-cuerpo {
-    background: linear-gradient(180deg, var(--melocoton) 0%, var(--melocoton-b) 100%);
-    border-radius: 0 10px 10px 10px;
-    padding: 40px 26px 26px;
-    color: var(--melocoton-t);
-    transition: background .3s ease;
-  }
-
-  .forma-cuerpo h2 {
-    font-family: "Fraunces", serif;
-    font-weight: 400;
-    font-size: 24px;
-    line-height: 1.2;
-  }
-
-  .forma-cuerpo p {
-    margin-top: 8px;
-    font-size: 14px;
-    color: rgba(92, 69, 39, .78);
-  }
-
-  .carpeta:hover .miniatura { transform: translateY(-14px) rotate(-1.5deg); }
-  .carpeta:hover .forma-cuerpo { background: linear-gradient(180deg, var(--melocoton-b) 0%, var(--melocoton-h) 100%); }
-  .carpeta:hover .forma::before { background: var(--melocoton-b); }
-
-  /* ---------- Miniaturas ---------- */
-
-  /* Logos: el logo entero, sin recortar */
-  .mini-logo { background: #fff; }
-  .mini-logo img { object-fit: contain; padding: 6% 10% 28%; }   /* abajo lo tapa la carpeta */
-
-  /* Prototipo: la portada arriba del todo */
-  .mini-web img { object-position: top; }
-
-  /* Fotos: tres en fila */
-  .mini-fotos {
-    width: 100%; height: 100%; padding: 4px; background: #fff;
-    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 4px;
-  }
-  .mini-fotos img { border-radius: 2px; min-height: 0; }
-
-  /* Antiguas propuestas: hojas apiladas */
-  .mini-antiguas { width: 100%; height: 100%; background: #fff; position: relative; }
-  .miniatura .mini-antiguas img {
-    position: absolute; width: 52%; height: 70%;
-    border: 1px solid #D8D2C8; border-radius: 3px;
-    object-position: top;
-    box-shadow: 0 2px 6px rgba(0,0,0,.12);
-  }
-  .mini-antiguas img:nth-child(1) { left: 10%; top: 18%; transform: rotate(-8deg); }
-  .mini-antiguas img:nth-child(2) { left: 24%; top: 14%; transform: rotate(-2deg); }
-  .mini-antiguas img:nth-child(3) { left: 38%; top: 12%; transform: rotate(5deg); }
-
-  /* ---------- Pie ---------- */
-  footer {
-    padding: 0 64px 32px;
-    font-size: 13px;
-    color: var(--gris);
-  }
-
-  /* ---------- Móvil ---------- */
-  @media (max-width: 900px) {
-    header { padding: 32px 24px 0; }
-    main { padding: 48px 24px; }
-    .carpetas { gap: 3vw; }
-    .forma-cuerpo { padding: 34px 14px 16px; }
-    .forma-cuerpo h2 { font-size: clamp(14px, 2.4vw, 24px); }
-    .forma-cuerpo p { font-size: clamp(11px, 1.6vw, 14px); }
-    footer { padding: 0 24px 24px; }
-  }
-</style>
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..500,0..100;1,9..144,400..500,0..100&family=Jost:wght@300;400;500;600&family=Nothing+You+Could+Do&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=97">
 </head>
 <body>
-
-<header>
-  <img class="logo" src="imagenes/utilizado/v24.jpg" alt="María del Diego Barquín">
-  <div class="estado">Web en construcción · Espacio de trabajo</div>
-</header>
-
-<main>
-  <nav class="carpetas">
-
-    <!-- 1 · LOGOS -->
-    <a class="carpeta" href="logos.html">
-      <div class="miniatura mini-logo">
-        <img src="imagenes/utilizado/v28.jpg" alt="">
+  <!-- ===== Cabecera ===== -->
+  <header class="cabecera" id="cabecera">
+    <div class="cabecera__capsula">
+      <div class="cabecera__marca">
+        <button type="button" class="cabecera__sello-btn" id="sello-btn" aria-label="Logo montaña"><img class="cabecera__sello" id="sello-img" src="imagenes/utilizado/sello-montana.png" alt="" width="50" height="50"></button>
+        <a href="#inicio" class="cabecera__nombre" aria-label="María del Diego Barquín · inicio">María del Diego<br>Barquín</a>
       </div>
-      <div class="forma">
-        <div class="forma-cuerpo">
-          <h2>Logos</h2>
-          <p>Propuestas y logo elegido</p>
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#enfoque">Enfoque</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#circulo">Círculo de Mujeres</a>
+        <a href="#medios">En los medios</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Portada: butacas en la montaña ===== -->
+    <div class="portadas">
+    <!-- Portada de butacas (la única portada) -->
+    <section class="hero portada-sillas" id="inicio">
+      <img class="hero__imagen portada-sillas__imagen" src="imagenes/utilizado/hero-sillas-2.webp" alt="Dos butacas con una mesita de té frente a una montaña">
+      <div class="hero__velo"></div>
+      <div class="contenedor-portada hero__contenedor"><div class="hero__texto">
+        <p class="antetitulo">Psicología sanitaria · Palma y online</p>
+        <h1>Un lugar firme desde el que mirar <em>lo que cambia</em></h1>
+        <p class="hero__subtitulo">Terapia psicológica con perspectiva de género, desde la terapia de aceptación y compromiso y el mindfulness.</p>
+        <div class="botones">
+          <a href="#contacto" class="boton boton--grande boton--claro">Agenda tu llamada de valoración</a>
+          <a href="#sobre-mi" class="boton boton--grande boton--borde">Conóceme</a>
+        </div>
+      </div></div>
+    </section>
+    </div>
+
+    <!-- ===== Sobre mí ===== -->
+    <section class="sobre" id="sobre-mi">
+      <div class="sobre__foto"><img src="imagenes/utilizado/maria.jpg" alt="María del Diego Barquín" loading="lazy"></div>
+      <div class="sobre__texto">
+        <h2>Hola, soy <span class="sobre__nombre">María del Diego</span> <em>y me alegra que estés aquí.</em></h2>
+        <p>Soy psicóloga general sanitaria con perspectiva de género y especialista en inteligencia emocional. Acompaño desde la terapia de aceptación y compromiso y el mindfulness, en Palma y online.</p>
+        <a href="#contacto" class="boton boton--grande boton--oscuro">Conoce mi trayectoria</a>
+      </div>
+    </section>
+
+    <!-- ===== Cita ===== -->
+    <section class="cita">
+      <!-- La foto va recortada: la orilla y la piedra sobresalen por encima de «Mis líneas de trabajo» -->
+      <img class="cita__foto" src="imagenes/utilizado/franja-rio.webp" alt="" width="1800" height="994" loading="lazy">
+      <figure class="cita__figura">
+        <!-- TODO: frase provisional, pendiente de confirmar con María -->
+        <blockquote class="cita__texto"><span class="cita__comillas">«</span>No se trata de dejar de sentir, sino de <em>aprender a caminar</em> hacia lo que te importa.<span class="cita__comillas">»</span></blockquote>
+        <figcaption class="cita__firma">María del Diego</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Líneas de trabajo · versión 18 (la que se ve al cargar; la anterior queda debajo, oculta) ===== -->
+    <section class="lineas-v18" id="enfoque">
+      <div class="lineas-v18__inner">
+        <header class="lineas-v18__cabecera">
+          <div class="lineas-v18__titulo-fila">
+            <h2 class="lineas-v18__titulo">Mis líneas de <em>trabajo</em></h2>
+          </div>
+          <p class="lineas-v18__intro">Tres maneras de mirar que se entrelazan en cada sesión, a tu ritmo y sin juicios.</p>
+        </header>
+        <img class="lineas-v18__foto" src="imagenes/utilizado/maria-jardin.jpg" alt="María del Diego de espaldas en un jardín mediterráneo" loading="lazy">
+        <div class="lineas-v18__columnas">
+          <article class="lineas-v18__col">
+            <h3>Aceptación y compromiso</h3>
+            <p class="lineas-v18__subtitulo">Hacer espacio a lo que duele, sin que sea eso lo que decida por ti, y caminar hacia lo que de verdad te importa.</p>
+            <p>Cuando algo nos hace daño, lo normal es intentar no sentirlo: evitarlo, darle vueltas o pelearnos con ello. A veces alivia un rato, pero muchas veces esa pelea acaba ocupando más sitio que el propio malestar y nos aleja de la vida que queremos.</p>
+            <p>En la terapia de aceptación y compromiso aprendemos a relacionarnos de otra forma con los pensamientos y las emociones difíciles. Aceptar no es resignarse ni aguantar. Es dejar de gastar la energía en esa lucha y ponerla en lo que te importa, con pasos que pueden ser pequeños.</p>
+          </article>
+          <article class="lineas-v18__col">
+            <h3>Mindfulness</h3>
+            <p class="lineas-v18__subtitulo">Volver al presente, respirar y aprender a mirar tus pensamientos y emociones con más amabilidad.</p>
+            <p>Pasamos buena parte del día en automático, repasando lo que ya ocurrió o adelantándonos a lo que puede venir. El mindfulness, o atención plena, consiste en entrenar la atención para volver a lo que está pasando ahora, sin juzgarlo.</p>
+            <p>No se trata de dejar la mente en blanco ni de estar siempre en calma. Practicamos ejercicios sencillos, con la respiración, el cuerpo o los sentidos, que luego puedes llevar a tu día a día. Poco a poco se hace más fácil darte cuenta de lo que sientes antes de reaccionar.</p>
+          </article>
+          <article class="lineas-v18__col">
+            <h3>Perspectiva de género</h3>
+            <p class="lineas-v18__subtitulo">Entender cómo lo que nos han enseñado como mujeres pesa en el malestar, para que no lo cargues tú sola.</p>
+            <p>Muchas mujeres piensan que el problema son ellas: que no llegan a todo, que exageran, que deberían poder con más. La perspectiva de género mira también lo que hay alrededor: los cuidados, la carga mental, las exigencias sobre el cuerpo o las relaciones sin igualdad.</p>
+            <p>Ponerle nombre a todo eso no busca culpables ni te quita capacidad de decidir. Ayuda a entender de dónde viene parte del malestar, a soltar una culpa que no te toca y a elegir, con más libertad, cómo quieres vivir y relacionarte.</p>
+          </article>
+        </div>
+        <div class="lineas-v18__tipos">
+          <img class="lineas-v18__consulta" src="imagenes/utilizado/maria-consulta.jpg" alt="María del Diego sentada en la butaca de su consulta" loading="lazy">
+          <div class="lineas-v18__tipos-texto">
+            <h2 class="lineas-v18__tipos-titulo">Tipos de <em>sesión</em></h2>
+            <div class="lineas-v18__lista">
+              <div class="lineas-v18__tipo">
+                <div class="lineas-v18__tipo-fila"><img class="lineas-v18__icono" src="imagenes/utilizado/icono-presencial.png" alt=""><h3>Presencial</h3></div>
+                <p>En consulta en Palma, en un espacio tranquilo y privado. Un rato solo para ti, lejos del ruido y de las prisas, donde puedes hablar con calma y sin interrupciones. Nos sentamos frente a frente, sin pantallas de por medio. A muchas personas les ayuda salir de casa y tener un lugar aparte para hablar de lo suyo.</p>
+              </div>
+              <div class="lineas-v18__tipo">
+                <div class="lineas-v18__tipo-fila"><img class="lineas-v18__icono" src="imagenes/utilizado/icono-online.png" alt=""><h3>Online</h3></div>
+                <p>Por videollamada segura, con la misma cercanía que en consulta. Solo necesitas conexión y un lugar donde puedas hablar con intimidad. Puedes conectarte desde casa o desde donde estés, sin desplazamientos. Así es más fácil encajar la sesión en tu semana y mantenerla cuando cambia tu rutina.</p>
+              </div>
+              <div class="lineas-v18__tipo">
+                <div class="lineas-v18__tipo-fila"><img class="lineas-v18__icono" src="imagenes/utilizado/icono-naturaleza.png" alt=""><h3>En la naturaleza</h3></div>
+                <p>Sesiones al aire libre en distintos entornos de Mallorca. Caminamos o nos sentamos, a tu ritmo, y hablamos mientras el cuerpo también se mueve y respira. Fuera de la consulta, a veces las palabras salen con más facilidad. El paisaje acompaña, los silencios pesan menos y no hace falta mirarse todo el rato.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lineas-v18__accion"><a class="lineas-v18__boton" href="terapias.html">Descubre cómo trabajo</a></div>
+      </div>
+    </section>
+
+    <!-- ===== Círculo de Mujeres ===== -->
+    <section class="circulo" id="circulo">
+      <div class="contenedor--ancho circulo__fila">
+        <div class="circulo__texto">
+          <p class="manuscrita">un espacio para nosotras</p>
+          <p class="circulo__pre">Círculo de</p>
+          <h2>Mujeres</h2>
+          <p class="circulo__lema">Un viaje de bienestar entre la psicología y la naturaleza.</p>
+          <p>Un grupo pequeño de mujeres que se encuentra al aire libre para parar, escucharse y compartir lo que a veces cuesta decir en voz alta. Lo acompañamos María del Diego, psicóloga general sanitaria, y Malena Bibiloni, bióloga y profesional de terapia de bosque, uniendo lo que pasa dentro con lo que nos enseña la naturaleza.</p>
+
+
+          <div class="botones">
+            <a href="#contacto" class="boton boton--claro">Quiero más información</a>
+          </div>
+        </div>
+        <div class="circulo__foto">
+          <div class="circulo__marco">
+            <img src="imagenes/utilizado/circulo-mujeres-2.jpg" alt="Un grupo de mujeres sentadas en círculo en un jardín" loading="lazy">
+          </div>
         </div>
       </div>
-    </a>
+    </section>
 
-    <!-- 2 · PROTOTIPO WEB NAVEGABLE -->
-    <a class="carpeta" href="estructuras/estructura-1/index.html">
-      <div class="miniatura mini-web">
-        <img src="imagenes/utilizado/prototipo.png" alt="">
+    <!-- ===== ¿Cómo empezamos? ===== -->
+    <section class="proceso" id="como-empezamos" aria-labelledby="proceso-titulo">
+      <div class="proceso__inner">
+
+        <header class="proceso__header">
+          <svg class="proceso__brote" viewBox="0 0 96 96" width="84" height="84" aria-hidden="true">
+            <path d="M48 86 C 48 72, 47 60, 49 46 C 50 38, 52 32, 56 26" fill="none" stroke="#2F4037" stroke-width="3" stroke-linecap="round"/>
+            <path d="M48 58 C 40 60, 24 58, 14 46 C 10 41, 9 36, 10 32 C 24 30, 38 36, 46 50 C 47 53, 48 56, 48 58 Z" fill="#7E9A6B"/>
+            <path d="M47 56 C 38 50, 26 42, 14 34" fill="none" stroke="#5E7A4E" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M54 32 C 60 34, 74 34, 82 24 C 86 19, 87 13, 86 8 C 72 7, 60 14, 55 26 C 54 28, 54 30, 54 32 Z" fill="#A65A38"/>
+            <path d="M55 30 C 62 24, 72 16, 85 9" fill="none" stroke="#8A4A2D" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M30 88 C 36 82, 60 82, 66 88 Z" fill="#8B6B4A" opacity="0.55"/>
+          </svg>
+          <h2 class="proceso__titulo" id="proceso-titulo">¿Cómo <span>empezamos?</span></h2>
+        </header>
+
+        <div class="proceso__media">
+          <video class="proceso__video" autoplay muted loop playsinline preload="metadata"
+                 poster="imagenes/utilizado/jardinera-quieta.jpg"
+                 aria-label="Una jardinera con cuatro plantas que crecen de izquierda a derecha, de un brote a una planta llena de flores">
+            <source src="imagenes/utilizado/jardinera-viento.mp4" type="video/mp4">
+          </video>
+          <picture class="proceso__fija">
+            <source srcset="imagenes/utilizado/jardinera-quieta.webp" type="image/webp">
+            <img src="imagenes/utilizado/jardinera-quieta.jpg" width="1650" height="855"
+                 alt="Una jardinera con cuatro plantas que crecen de izquierda a derecha, de un brote a una planta llena de flores">
+          </picture>
+        </div>
+
+        <svg class="proceso__lineas" viewBox="0 0 1100 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M87 0 C 87 40, 145 30, 145 70"/><circle cx="87" cy="3" r="4"/>
+          <path d="M293 0 C 293 40, 415 30, 415 70"/><circle cx="293" cy="3" r="4"/>
+          <path d="M522 0 C 522 40, 685 30, 685 70"/><circle cx="522" cy="3" r="4"/>
+          <path d="M855 0 C 855 40, 955 30, 955 70"/><circle cx="855" cy="3" r="4"/>
+        </svg>
+
+        <ol class="proceso__pasos">
+          <li class="paso">
+            <span class="paso__num" aria-hidden="true">1</span>
+            <span class="paso__etiqueta">Gratuita</span>
+            <h3 class="paso__titulo">Llamada de valoración</h3>
+            <p class="paso__texto">50 minutos. Me cuentas qué te trae, sin compromiso. Es un rato para conocernos.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__num" aria-hidden="true">2</span>
+            <h3 class="paso__titulo">Primeras sesiones</h3>
+            <p class="paso__texto">Vemos con calma lo que te pasa y acordamos juntas en qué vamos a trabajar.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__num" aria-hidden="true">3</span>
+            <h3 class="paso__titulo">El proceso</h3>
+            <p class="paso__texto">Sesiones semanales de 50 minutos, en consulta, online o en la naturaleza.</p>
+          </li>
+          <li class="paso">
+            <span class="paso__num" aria-hidden="true">4</span>
+            <h3 class="paso__titulo">Cierre</h3>
+            <p class="paso__texto">Vamos hacia tu autonomía, para que sigas tu camino con tus propias herramientas.</p>
+          </li>
+        </ol>
+
       </div>
-      <div class="forma">
-        <div class="forma-cuerpo">
-          <h2>Prototipo web navegable</h2>
-          <p>La web tal como se verá</p>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <section class="contacto" id="contacto">
+      <img class="contacto__foto" src="imagenes/utilizado/banco-olivo.jpg" alt="" width="1456" height="816" loading="lazy">
+      <div class="contacto__velo" aria-hidden="true"></div>
+      <div class="contacto__contenedor">
+        <div class="contacto__texto">
+          <div class="contacto__cabecera">
+            <span class="contacto__antetitulo">¿comenzamos?</span>
+            <h2 class="contacto__titulo">Damos el <em>primer paso</em> juntas</h2>
+          </div>
+          <p class="contacto__intro">Si has llegado hasta aquí, quizá ya sea un buen momento. Escríbeme y me cuentas qué te trae: vemos juntas si este es tu espacio.</p>
+          <div class="contacto__whatsapp">
+            <!-- TODO: poner el enlace real de WhatsApp (https://wa.me/<número>) -->
+            <a class="contacto__whatsapp-icono" href="#contacto" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 32 32" width="50" height="50" aria-hidden="true"><path d="M16 4.5C9.6 4.5 4.5 9.5 4.5 15.8c0 2.2.6 4.2 1.7 6L4.6 27.5l5.9-1.6c1.7.9 3.6 1.4 5.5 1.4 6.4 0 11.5-5 11.5-11.4S22.4 4.5 16 4.5Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path><path d="M11.6 10.4c.3-.6.6-.6 1-.6h.7c.2 0 .5 0 .7.5l1 2.4c.1.3 0 .6-.1.8l-.7.9c-.2.2-.2.5 0 .8.5.9 1.2 1.7 2 2.4.8.7 1.6 1.1 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.5-.3.8-.2l2.3 1.1c.3.2.5.3.5.5 0 .7-.2 1.6-1.1 2.2-.8.6-1.9.8-3.1.4-1.4-.4-3-1.2-4.7-2.7-1.6-1.5-2.6-3.1-3.1-4.4-.5-1.4-.4-2.6.1-3.4Z" fill="#FFFFFF"></path></svg></a>
+            <div class="contacto__whatsapp-texto">
+              <span class="contacto__hablamos">¿hablamos?</span>
+              <span class="contacto__whatsapp-sub">Escríbeme por WhatsApp</span>
+            </div>
+          </div>
+          <!-- TODO: poner el enlace real de la llamada de valoración -->
+          <a class="contacto__llamada" href="#contacto">o agenda tu llamada de valoración</a>
         </div>
       </div>
-    </a>
+    </section>
 
-    <!-- 3 · SELECCIÓN DE FOTOS -->
-    <a class="carpeta" href="fotos.html">
-      <div class="miniatura">
-        <div class="mini-fotos">
-          <img src="imagenes/utilizado/meditacion-manos.jpg" alt="">
-          <img src="imagenes/utilizado/mirada.jpg" alt="">
-          <img src="imagenes/utilizado/brazos-abiertos.jpg" alt="">
+    <!-- ===== En los medios ===== -->
+    <section class="medios" id="medios" aria-label="En los medios">
+
+      <!-- Prensa: Diario de Mallorca -->
+      <div class="medios__prensa">
+        <div class="medios__recortes">
+          <div class="medios__circulo" aria-hidden="true"></div>
+          <img class="medios__recorte medios__recorte--pagina" src="imagenes/utilizado/diario-mallorca-entrevista.jpg" alt="Página 12 del Diario de Mallorca con la entrevista a María del Diego Barquín" width="1707" height="2186" loading="lazy">
+          <img class="medios__recorte medios__recorte--portada" src="imagenes/utilizado/diario-mallorca-portada.jpg" alt="Portada del Diario de Mallorca del 25 de noviembre de 2026 con María del Diego Barquín" width="1707" height="2186" loading="lazy">
+        </div>
+
+        <div class="medios__texto">
+          <h2 class="medios__titulo medios__titulo--prensa">LÉEME EN LA PRENSA EN</h2>
+          <img class="medios__logo-diario" src="imagenes/utilizado/logo-diario-mallorca.png" alt="Diario de Mallorca" width="652" height="70" loading="lazy">
+          <p class="medios__temas">PSICOLOGÍA SANITARIA | VIOLENCIAS MACHISTAS<br>IGUALDAD | 25N</p>
+          <!-- TODO: poner el enlace a la entrevista del Diario de Mallorca -->
+          <a class="medios__boton" href="#">Leer la entrevista</a>
         </div>
       </div>
-      <div class="forma">
-        <div class="forma-cuerpo">
-          <h2>Selección de fotos</h2>
-          <p>Imágenes candidatas</p>
+
+      <!-- Radio: RNE -->
+      <div class="medios__radio">
+        <div class="medios__radio-cabecera">
+          <div class="medios__radio-fila">
+            <h2 class="medios__titulo">ESCÚCHAME EN LA RADIO EN</h2>
+            <img class="medios__logo-rne" src="imagenes/utilizado/logo-rne-medios.png" alt="RNE, Radio Nacional de España" width="232" height="232" loading="lazy">
+          </div>
+          <p class="medios__temas">RADIO NACIONAL DE ESPAÑA</p>
         </div>
-      </div>
-    </a>
 
-    <!-- 4 · ANTIGUAS PROPUESTAS -->
-    <a class="carpeta" href="estructuras.html">
-      <div class="miniatura">
-        <div class="mini-antiguas">
-          <img src="imagenes/utilizado/estructura-3-mini.jpg" alt="">
-          <img src="imagenes/utilizado/estructura-1-mini.jpg" alt="">
-          <img src="imagenes/utilizado/portada-1-mini.jpg" alt="">
+        <a class="reproductor" href="https://share.google/4FwCnM6fWJgem8zpb" target="_blank" rel="noopener" aria-label="Escuchar la entrevista a María del Diego en RNE (se abre en una pestaña nueva)">
+          <span class="reproductor__barra" aria-hidden="true">
+            <span class="reproductor__puntos"><span></span><span></span><span></span></span>
+            <span class="reproductor__pestana">
+              <img src="imagenes/utilizado/logo-rne-medios.png" alt="" width="20" height="20" loading="lazy">
+              <span class="reproductor__pestana-texto">Entrevista a María del Diego · RNE</span>
+            </span>
+            <span class="reproductor__direccion">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              Radio Nacional de España · entrevista
+            </span>
+          </span>
+
+          <span class="reproductor__cuerpo">
+            <span class="reproductor__video">
+              <img class="reproductor__foto" src="imagenes/utilizado/rne-estudio.jpg" alt="" width="1440" height="810" loading="lazy">
+              <span class="reproductor__degradado" aria-hidden="true"></span>
+              <span class="reproductor__play" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"></path></svg>
+              </span>
+              <span class="reproductor__controles" aria-hidden="true">
+                <span class="reproductor__progreso"><span></span></span>
+                <span class="reproductor__iconos">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M8 5v14l11-7z"></path></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M17 9a4 4 0 0 1 0 6"></path></svg>
+                  <span class="reproductor__hueco"></span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+                </span>
+              </span>
+            </span>
+
+            <span class="reproductor__info">
+              <span class="reproductor__etiqueta">EN LA RADIO</span>
+              <span class="reproductor__titulo">Entrevista a María del Diego en Radio Nacional de España</span>
+              <span class="reproductor__canal">
+                <img src="imagenes/utilizado/logo-rne-medios.png" alt="" width="40" height="40" loading="lazy">
+                <span class="reproductor__canal-texto">
+                  <span class="reproductor__canal-nombre">RNE</span>
+                  <span class="reproductor__canal-sub">Radio Nacional de España</span>
+                </span>
+              </span>
+              <span class="reproductor__separador" aria-hidden="true"></span>
+              <!-- TODO: poner el nombre del programa y la fecha de emisión -->
+              <span class="reproductor__programa">[PROGRAMA · FECHA]</span>
+              <span class="reproductor__cta">Escuchar la entrevista</span>
+            </span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Sesiones y tarifas ===== -->
+    <div class="tarifas-versiones" id="tarifas">
+      <!-- Versión 30 (la principal) -->
+      <section class="precios" data-version="v30" aria-labelledby="precios-titulo">
+        <img class="precios__fondo" src="imagenes/utilizado/fondo-rincon-consulta.png" alt="" loading="lazy">
+        <div class="precios__inner">
+          <span class="precios__antetitulo">Precios</span>
+          <h2 class="precios__titulo" id="precios-titulo">Sesiones y <em>tarifas</em></h2>
+          <ul class="precios__tarjetas">
+            <li class="precio" tabindex="0">
+              <svg class="precio__linea" aria-hidden="true"><rect class="s0" pathLength="100"></rect><rect class="s1" pathLength="100"></rect><rect class="s2" pathLength="100"></rect><rect class="s3" pathLength="100"></rect><rect class="s4" pathLength="100"></rect><rect class="s5" pathLength="100"></rect><rect class="s6" pathLength="100"></rect></svg>
+              <article class="precio__cuerpo">
+                <div class="precio__cabecera">
+                  <span class="precio__etiqueta">Presencial</span>
+                  <h3 class="precio__titulo">En consulta</h3>
+                </div>
+                <div class="precio__contenido">
+                  <p class="precio__desc">Presencial, cara a cara.</p>
+                  <div class="precio__importe"><span class="precio__cifra">70<span>€</span></span><span class="precio__por">/ sesión</span></div>
+                  <p class="precio__duracion">[Duración] min</p>
+                  <a class="precio__boton" href="#contacto">Reservar</a>
+                  <span class="precio__separador" aria-hidden="true"></span>
+                  <ul class="precio__lista">
+                    <li>Sesión individual presencial</li>
+                    <li>Un espacio tranquilo y confidencial</li>
+                    <li>Consulta en [zona / dirección]</li>
+                    <li>Primera llamada de valoración gratuita</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="precio" tabindex="0">
+              <svg class="precio__linea" aria-hidden="true"><rect class="s0" pathLength="100"></rect><rect class="s1" pathLength="100"></rect><rect class="s2" pathLength="100"></rect><rect class="s3" pathLength="100"></rect><rect class="s4" pathLength="100"></rect><rect class="s5" pathLength="100"></rect><rect class="s6" pathLength="100"></rect></svg>
+              <article class="precio__cuerpo precio__cuerpo--destacada">
+                <div class="precio__cabecera">
+                  <span class="precio__etiqueta">Al aire libre</span>
+                  <h3 class="precio__titulo">En la naturaleza</h3>
+                </div>
+                <div class="precio__contenido">
+                  <p class="precio__desc">Terapia caminando, al aire libre.</p>
+                  <div class="precio__importe"><span class="precio__cifra">85<span>€</span></span><span class="precio__por">/ sesión</span></div>
+                  <p class="precio__duracion">[Duración] min</p>
+                  <a class="precio__boton" href="#contacto">Reservar</a>
+                  <span class="precio__separador" aria-hidden="true"></span>
+                  <ul class="precio__lista">
+                    <li>Sesión individual al aire libre</li>
+                    <li>Caminando o en un lugar tranquilo</li>
+                    <li>Para reconectar con el cuerpo y el entorno</li>
+                    <li>Lugar: [zona]</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="precio" tabindex="0">
+              <svg class="precio__linea" aria-hidden="true"><rect class="s0" pathLength="100"></rect><rect class="s1" pathLength="100"></rect><rect class="s2" pathLength="100"></rect><rect class="s3" pathLength="100"></rect><rect class="s4" pathLength="100"></rect><rect class="s5" pathLength="100"></rect><rect class="s6" pathLength="100"></rect></svg>
+              <article class="precio__cuerpo">
+                <div class="precio__cabecera">
+                  <span class="precio__etiqueta">A distancia</span>
+                  <h3 class="precio__titulo">Online</h3>
+                </div>
+                <div class="precio__contenido">
+                  <p class="precio__desc">Por videollamada, desde donde estés.</p>
+                  <div class="precio__importe"><span class="precio__cifra">60<span>€</span></span><span class="precio__por">/ sesión</span></div>
+                  <p class="precio__duracion">[Duración] min</p>
+                  <a class="precio__boton" href="#contacto">Reservar</a>
+                  <span class="precio__separador" aria-hidden="true"></span>
+                  <ul class="precio__lista">
+                    <li>Sesión individual por videollamada</li>
+                    <li>Desde casa o donde te sientas cómoda</li>
+                    <li>El mismo acompañamiento que en consulta</li>
+                    <li>Primera llamada de valoración gratuita</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+            <li class="precio" tabindex="0">
+              <svg class="precio__linea" aria-hidden="true"><rect class="s0" pathLength="100"></rect><rect class="s1" pathLength="100"></rect><rect class="s2" pathLength="100"></rect><rect class="s3" pathLength="100"></rect><rect class="s4" pathLength="100"></rect><rect class="s5" pathLength="100"></rect><rect class="s6" pathLength="100"></rect></svg>
+              <article class="precio__cuerpo">
+                <div class="precio__cabecera">
+                  <span class="precio__etiqueta">Ahorra</span>
+                  <h3 class="precio__titulo">Pack de 5</h3>
+                </div>
+                <div class="precio__contenido">
+                  <p class="precio__desc">Para darle continuidad al proceso.</p>
+                  <div class="precio__importe"><span class="precio__cifra">325<span>€</span></span><span class="precio__por">/ 5 sesiones</span></div>
+                  <p class="precio__duracion">[Duración] min</p>
+                  <a class="precio__boton" href="#contacto">Reservar pack</a>
+                  <span class="precio__separador" aria-hidden="true"></span>
+                  <ul class="precio__lista">
+                    <li>5 sesiones individuales</li>
+                    <li>Válido para [modalidades]</li>
+                    <li>Caduca a los [plazo]</li>
+                    <li>Ahorras 25 € frente a sesiones sueltas</li>
+                  </ul>
+                </div>
+              </article>
+            </li>
+          </ul>
         </div>
-      </div>
-      <div class="forma">
-        <div class="forma-cuerpo">
-          <h2>Antiguas propuestas</h2>
-          <p>Estructuras y portadas anteriores</p>
+      </section>
+
+    </div>
+
+    <!-- ===== Colaboraciones ===== -->
+    <section class="colab" id="colaboraciones" aria-labelledby="colab-titulo">
+      <img class="colab__fondo" src="imagenes/utilizado/fondo-mares.jpg" alt="">
+      <div class="colab__inner">
+        <div class="colab__cabecera">
+          <span class="colab__raya" aria-hidden="true"></span>
+          <div class="colab__titulos">
+            <h2 class="colab__titulo" id="colab-titulo">Colaboraciones</h2>
+            <p class="colab__subtitulo">y lugares que se han hecho eco de mi trabajo</p>
+          </div>
+          <span class="colab__raya" aria-hidden="true"></span>
         </div>
+
+        <ul class="colab__logos" aria-label="Entidades con las que colaboro y medios que se han hecho eco de mi trabajo">
+          <li><img class="colab__logo--iki" src="imagenes/utilizado/logo-iki.png" alt="IKI Health"></li>
+          <li><img class="colab__logo--prob" src="imagenes/utilizado/logo-prob.png" alt="PROB Medicina física y rehabilitación"></li>
+          <li><img class="colab__logo--herbeta" src="imagenes/utilizado/logo-herbeta.png" alt="Herbeta del Bosc"></li>
+          <li><img class="colab__logo--ela" src="imagenes/utilizado/logo-ela-balears.png" alt="ELA Balears"></li>
+          <li class="colab__circulo">
+            <svg viewBox="0 0 184 84" width="184" height="84" aria-hidden="true"><path d="M92 2 A90 40 0 0 0 92 82" fill="none" stroke="#3A3A3A" stroke-width="1.2" stroke-linecap="round"></path></svg>
+            <span class="colab__circulo-de">Círculo de</span>
+            <span class="colab__circulo-mujeres">MUJERES</span>
+          </li>
+          <li><img class="colab__logo--diario" src="imagenes/utilizado/logo-diario-de-mallorca.png" alt="Diario de Mallorca"></li>
+          <li><img class="colab__logo--rne" src="imagenes/utilizado/logo-rne.png" alt="RNE, Radio Nacional de España"></li>
+        </ul>
+
+        <div class="colab__abanico">
+        <a class="colab__nav colab__nav--1" href="https://herbetadelbosc.com/" target="_blank" rel="noopener" aria-label="Herbeta del Bosc (se abre en otra pestaña)">
+          <div class="colab__barra">
+            <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="colab__url">herbetadelbosc.com</div>
+            <div class="colab__barra-hueco"></div>
+          </div>
+          <img class="colab__web" src="imagenes/utilizado/web-herbeta.jpg" alt="Portada de la web de Herbeta del Bosc">
+        </a>
+        <a class="colab__nav colab__nav--2" href="https://iki.health/es" target="_blank" rel="noopener" aria-label="IKI Health (se abre en otra pestaña)">
+          <div class="colab__barra">
+            <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="colab__url">iki.health</div>
+            <div class="colab__barra-hueco"></div>
+          </div>
+          <img class="colab__web" src="imagenes/utilizado/web-iki.jpg" alt="Portada de la web de IKI Health">
+        </a>
+        <a class="colab__nav colab__nav--3" href="https://probrehabilitacion.com/" target="_blank" rel="noopener" aria-label="PROB (se abre en otra pestaña)">
+          <div class="colab__barra">
+            <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="colab__url">probrehabilitacion.com</div>
+            <div class="colab__barra-hueco"></div>
+          </div>
+          <img class="colab__web" src="imagenes/utilizado/web-prob.jpg" alt="Portada de la web de PROB">
+        </a>
+        <a class="colab__nav colab__nav--4" href="https://www.elabalears.org/" target="_blank" rel="noopener" aria-label="ELA Balears (se abre en otra pestaña)">
+          <div class="colab__barra">
+            <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="colab__url">elabalears.org</div>
+            <div class="colab__barra-hueco"></div>
+          </div>
+          <img class="colab__web" src="imagenes/utilizado/web-ela.jpg" alt="Portada de la web de ELA Balears">
+        </a>
+        </div>
+
+        <div class="colab__textos">
+          <div class="colab__texto colab__texto--1">
+            <h3>Herbeta del Bosc</h3>
+            <p>Experiencias guiadas en la naturaleza de Mallorca: baños de bosque, educación ambiental y propuestas creativas.</p>
+          </div>
+          <div class="colab__texto colab__texto--2">
+            <h3>IKI Health</h3>
+            <p>Plataforma de salud de la mujer que ayuda a los profesionales a acompañar a sus pacientes entre consultas.</p>
+          </div>
+          <div class="colab__texto colab__texto--3">
+            <h3>PROB</h3>
+            <p>Centro de medicina física y rehabilitación en Palma, con un enfoque integral y transdisciplinar.</p>
+          </div>
+          <div class="colab__texto colab__texto--4">
+            <h3>ELA Balears</h3>
+            <p>Asociación balear de esclerosis lateral amiotrófica, que acompaña a las personas afectadas y a sus familias.</p>
+          </div>
+        </div>
+
+        <a class="colab__sello" href="https://www.doctoralia.es/perfil/maria-del-diego-barquin" target="_blank" rel="noopener">
+          <span>Mira mis opiniones en</span>
+          <span class="colab__doctoralia"><img src="imagenes/utilizado/doctoralia.png" alt="Doctoralia"></span>
+          <span class="colab__oculto">(se abre en otra pestaña)</span>
+        </a>
       </div>
-    </a>
+    </section>
 
-  </nav>
-</main>
+  </main>
 
-<footer>mariadeldiegobarquin.com</footer>
+  <!-- ===== Pie ===== -->
+  <footer class="pie">
+    <div class="contenedor pie__columnas">
+      <div>
+        <a href="#inicio" class="marca marca--clara">
+          <span class="marca__sello">M</span>
+          <span class="marca__nombre">María del<br>Diego<br>Barquín</span>
+        </a>
+        <p>Psicóloga general sanitaria con perspectiva de género. Terapia de aceptación y compromiso y mindfulness.</p>
+      </div>
+      <div>
+        <h4>Consulta</h4>
+        <p>[Calle y número]<br>[Código postal] Palma, Illes Balears<br>También online, por videollamada<br><span class="pie__suave">[Horario de atención]</span></p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>[Teléfono]<br>[Correo electrónico]<br>WhatsApp</p>
+      </div>
+      <div>
+        <h4>Sígueme</h4>
+        <a href="#" class="pie__red"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>Instagram</a>
+        <a href="#" class="pie__red">Doctoralia <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        <p class="pie__suave">@mariadeldiego.psicologia</p>
+      </div>
+    </div>
+    <div class="pie__base">
+      <div class="contenedor pie__legal">
+        <p>Psicóloga General Sanitaria · Colegiada nº [número] · [Colegio Oficial de Psicología de las Illes Balears] · Registro sanitario [nº]</p>
+        <p><a href="#">Aviso legal</a> <a href="#">Privacidad</a> <a href="#">Cookies</a> © 2026 María del Diego Barquín</p>
+      </div>
+    </div>
+  </footer>
 
+  <script>
+    // Menú del móvil
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      const abierto = menu.classList.toggle('menu--abierto');
+      menuBtn.setAttribute('aria-expanded', abierto);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('menu--abierto');
+      menuBtn.setAttribute('aria-expanded', false);
+    }));
+
+    // Enlace activo del menú según la sección que cruza el centro de la pantalla
+    const enlaces = [...menu.querySelectorAll('a[href^="#"]')];
+    const visibles = new Set();
+    const observador = new IntersectionObserver(entradas => {
+      entradas.forEach(e => e.isIntersecting ? visibles.add(e.target.id) : visibles.delete(e.target.id));
+      enlaces.forEach(a => {
+        const activo = visibles.has(a.hash.slice(1));
+        a.classList.toggle('activo', activo);
+        activo ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    enlaces.forEach(a => { const s = document.querySelector(a.hash); if (s) observador.observe(s); });
+
+    const cabecera = document.getElementById('cabecera');
+    const raiz = document.documentElement;
+    // Cápsula que se esconde: al bajar se va hacia arriba y al subir vuelve (solo en la variante «esconde»)
+    const altoPortada = () => document.getElementById('inicio').offsetHeight; // la portada visible
+    let ultimoY = scrollY;
+    const mostrarCapsula = () => { cabecera.classList.remove('cabecera--oculta'); ultimoY = scrollY; };
+    // Tras 3 segundos sin hacer scroll también se esconde (fuera de la portada, con el menú cerrado
+    // y sin el ratón o el foco encima)
+    let temporizadorQuieto;
+    const esconderSiQuieto = () => {
+      clearTimeout(temporizadorQuieto);
+      temporizadorQuieto = setTimeout(() => {
+        const capsula = cabecera.querySelector('.cabecera__capsula');
+        if (!raiz.classList.contains('nav-esconde') || scrollY < altoPortada() - 120
+          || menu.classList.contains('menu--abierto') || capsula.matches(':hover') || capsula.contains(document.activeElement)) return;
+        cabecera.classList.add('cabecera--oculta');
+      }, 3000);
+    };
+    cabecera.addEventListener('mouseleave', esconderSiQuieto);
+    cabecera.addEventListener('focusout', esconderSiQuieto);
+    addEventListener('scroll', () => {
+      if (!raiz.classList.contains('nav-esconde')) return;
+      esconderSiQuieto();
+      const y = scrollY;
+      if (y < altoPortada() - 120 || menu.classList.contains('menu--abierto')) { mostrarCapsula(); return; }
+      if (Math.abs(y - ultimoY) < 10) return; // movimientos pequeños: nada, para que no parpadee
+      cabecera.classList.toggle('cabecera--oculta', y > ultimoY);
+      ultimoY = y;
+    }, { passive: true });
+
+  </script>
 </body>
 </html>
