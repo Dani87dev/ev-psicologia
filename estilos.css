@@ -44,11 +44,9 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; color: var(--tinta
 h1 em, h2 em { font-style: italic; }
 
 .contenedor { width: min(1200px, 100% - 3rem); margin-inline: auto; }
-.contenedor--estrecho { width: min(1040px, 100% - 3rem); }
 .contenedor--ancho { width: calc(100% - 2 * clamp(1.5rem, 5vw, 72px)); margin-inline: auto; }
 
 .antetitulo { font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 700; }
-.antetitulo--terracota { color: var(--terracota); }
 .manuscrita { font-family: var(--mano); font-size: 1.6rem; line-height: 1.2; color: var(--verde-mano); display: inline-block; transform: rotate(-6deg); letter-spacing: .04em; }
 
 @supports (height: 100svh) {
@@ -63,21 +61,13 @@ h1 em, h2 em { font-style: italic; }
   border: 1px solid transparent; transition: transform .2s, background .2s, color .2s;
 }
 .boton:hover { transform: translateY(-2px); }
-.boton--verde { background: var(--verde); color: #fff; padding: .85rem 1.4rem; }
-.boton--verde:hover { background: #3f4b3c; }
 .boton--claro { background: #f8f2e8; color: var(--tinta); }
 .boton--borde { border-color: rgba(255,255,255,.85); color: #fff; }
 .boton--borde:hover { background: rgba(255,255,255,.15); }
 .boton--oscuro { background: var(--tinta); color: #fff; padding: .95rem 1.85rem; }
-.boton--linea { border-color: var(--tinta); color: var(--tinta); padding: .75rem 1.5rem; font-size: .95rem; white-space: nowrap; }
-.boton--linea:hover { background: var(--tinta); color: #fff; }
 /* Tamaño de los botones de la portada, también en «Sobre mí» */
 .boton--grande { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; font-size: 17px; }
 
-.enlace-subrayado { font-weight: 600; font-size: 1rem; color: var(--tinta); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.enlace-subrayado--claro { color: #fff; }
-.enlace-manuscrito { font-family: var(--mano); font-size: 1.3rem; color: #f3dbe0; text-decoration: none; letter-spacing: .05em; }
-.enlace-manuscrito:hover { text-decoration: underline; }
 
 /* ----- Logo ----- */
 .marca { display: flex; align-items: center; text-decoration: none; }
@@ -89,11 +79,6 @@ h1 em, h2 em { font-style: italic; }
   font-family: var(--logo); font-size: 1.08rem; font-weight: 500; line-height: 1.08; color: var(--tinta);
   border-left: 1px solid currentColor; margin-left: 14px; padding-left: 14px;
 }
-/* Logo de la cabecera con selector de versiones */
-.logo-alterno { display: flex; align-items: center; gap: 10px; }
-.marca--imagen { background: none; border: 0; padding: 0; cursor: pointer; }
-.marca--imagen img { height: 50px; width: auto; mix-blend-mode: multiply; transition: opacity .2s; }
-.marca--imagen:hover img { opacity: .8; }
 .marca--clara .marca__sello { background: var(--crema); color: var(--tinta); }
 .marca--clara .marca__nombre { color: var(--crema); }
 
@@ -116,9 +101,9 @@ h1 em, h2 em { font-style: italic; }
   box-shadow: 0 12px 32px rgba(20, 26, 24, 0.18);
 }
 .cabecera__marca { display: flex; align-items: center; flex-shrink: 0; }
-.cabecera__sello-btn, .cabecera__sello-enlace { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
-.cabecera__sello-btn:hover .cabecera__sello, .cabecera__sello-enlace:hover .cabecera__sello { opacity: .8; }
-.cabecera__sello-btn:focus-visible, .cabecera__sello-enlace:focus-visible { outline: 2px solid #4F5E4A; outline-offset: 3px; }
+.cabecera__sello-enlace { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+.cabecera__sello-enlace:hover .cabecera__sello { opacity: .8; }
+.cabecera__sello-enlace:focus-visible { outline: 2px solid #4F5E4A; outline-offset: 3px; }
 .cabecera__sello { width: 50px; height: 50px; object-fit: contain; transition: opacity .2s; }
 a.cabecera__nombre { text-decoration: none; }
 .cabecera__nombre {
@@ -148,21 +133,6 @@ a.cabecera__nombre { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .nav-esconde .cabecera { transition: none; }
 }
-
-/* ----- Cabecera anterior (se ve con html.nav-antigua) ----- */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* ----- Portada ----- */
 .hero {
@@ -205,7 +175,6 @@ a.cabecera__nombre { text-decoration: none; }
 /* El bloque de texto se centra en la pantalla visible, por debajo del menú */
 
 
-@media (max-width: 599px) { .br-desk { display: none; } }
 
 
 
@@ -270,10 +239,6 @@ a.cabecera__nombre { text-decoration: none; }
 /* ----- Líneas de trabajo ----- */
 /* Arriba deja sitio a la orilla de la franja de la cita, que sobresale el 7,2 % del ancho */
 
-.titular-centro { --titular-aumento: 1.3; text-align: center; max-width: 980px; margin: 0 auto 5.5rem; position: relative; }
-.titular-centro h2 { font-size: calc(var(--portada-titulo) * var(--titular-aumento)); margin-bottom: 1.2rem; }
-.titular-centro h2 em { color: var(--terracota); }
-.titular-centro > p:last-child { font-size: 1.2rem; line-height: 1.6; max-width: 545px; margin-inline: auto; }
 
 .linea { text-align: center; }
 
@@ -285,45 +250,7 @@ a.cabecera__nombre { text-decoration: none; }
 
 
 
-.boton-linea {
-  display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px;
-  border-radius: 999px; background: #E2E7DA; color: #4F5E4A;
-  font-family: var(--sans); font-size: 16px; font-weight: 600; text-decoration: none;
-  transition: background-color .2s ease;
-}
-.boton-linea:hover, .boton-linea:focus-visible, .boton-linea:active { background: #D5DCCA; }
-.boton-linea:focus-visible { outline: 3px solid #4F5E4A; outline-offset: 3px; }
 
-/* ----- Página de líneas de trabajo (terapias.html) ----- */
-.terapias { padding: 9rem 0 7rem; background: var(--papel); }
-.terapias__titular { text-align: center; margin-bottom: 6rem; }
-.terapias__titular h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1.1; color: var(--tinta); margin-bottom: 1rem; }
-.terapias__titular h1 em { color: var(--terracota); }
-.terapias__titular p { font-size: 1.2rem; line-height: 1.6; max-width: 545px; margin-inline: auto; }
-/* El contenedor ocupa el ancho de la web (centrado); en pantallas anchas, el título a la izquierda y el texto a la derecha */
-.terapias .contenedor--estrecho { width: min(1200px, 100% - 3rem); margin-inline: auto; }
-.terapia { margin: 0 0 6rem; scroll-margin-top: 7rem; }
-.terapia h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.15; color: var(--tinta); margin-bottom: 1.6rem; }
-.terapia p { font-size: 1.12rem; line-height: 1.75; color: var(--texto); margin-bottom: 1.2rem; }
-/* Imagen de cada línea: en escritorio ocupa lo mismo de alto que el texto (la fila se estira);
-   la imagen recorta un poco el borde blanco del original */
-.terapia__figura { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1; margin-bottom: 2rem; }
-.terapia__dibujo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(5%); }
-.terapia__texto { min-width: 0; }
-@media (min-width: 900px) {
-  .terapia { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); column-gap: 4.5rem; align-items: stretch; }
-  .terapia h2 { grid-column: 2; grid-row: 1; margin-bottom: 1.4rem; }
-  .terapia__figura { grid-column: 1; grid-row: 1 / span 2; max-width: none; aspect-ratio: auto; margin-bottom: 0; }
-  /* La imagen es cuadrada y su lado es el alto del texto */
-  .terapia__dibujo { width: auto; aspect-ratio: 1; }
-  .terapia__texto { grid-column: 2; grid-row: 2; }
-  .terapia__texto p:last-child { margin-bottom: 0; }
-  /* Zig zag: esta línea tiene la imagen a la derecha */
-  .terapia--inversa { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
-  .terapia--inversa h2, .terapia--inversa .terapia__texto { grid-column: 1; }
-  .terapia--inversa .terapia__figura { grid-column: 2; }
-  .terapia--inversa .terapia__dibujo { left: auto; right: 0; }
-}
 
 /* Tipos de sesión (dentro de Mis líneas de trabajo) */
 
@@ -391,20 +318,6 @@ a.cabecera__nombre { text-decoration: none; }
 
 
 
-.eventos { list-style: none; border-top: 1px solid var(--linea); margin-bottom: 3.4rem; }
-.evento { display: grid; grid-template-columns: 96px 1fr auto; gap: 2.5rem; align-items: center; padding: 1.9rem 0; border-bottom: 1px solid var(--linea); }
-.evento__fecha { text-align: center; border-right: 1px solid var(--linea); padding: .2rem 1.75rem .2rem 0; font-family: var(--serif); color: var(--tinta); }
-.evento__fecha span { display: block; font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; margin-bottom: .2rem; }
-.evento__fecha strong { display: block; font-size: 2.6rem; font-weight: 400; line-height: 1; font-variant-numeric: oldstyle-nums; }
-.evento__fecha small { font-family: var(--sans); font-size: .85rem; color: var(--suave); }
-.evento__info h3 { font-size: 1.46rem; line-height: 1.25; margin: .35rem 0 .45rem; letter-spacing: -.005em; }
-.evento__info > p:last-child { font-size: 1rem; color: #5b6168; }
-.evento__tipo { font-size: .9rem; font-weight: 600; display: flex; align-items: center; gap: .6rem; }
-.evento__tipo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.evento__tipo--circulo { color: var(--ciruela); }
-.evento__tipo--naturaleza { color: var(--verde); }
-.evento__tipo--consulta { color: #8c4f2f; }
-.evento__tipo--online { color: var(--tinta); }
 
 /* ----- Contacto · Damos el primer paso (versión C) ----- */
 .contacto {
@@ -531,9 +444,6 @@ a.cabecera__nombre { text-decoration: none; }
   .cita__texto { font-size: 34px; }
   .cita__firma { font-size: 14px; letter-spacing: 0.12em; }
   
-  .titular-centro { --titular-aumento: 1.1; }
-  .evento { grid-template-columns: 70px 1fr; gap: 1.2rem; }
-  .evento .boton { grid-column: 2; justify-self: start; }
   /* Contacto: el texto arriba sobre un velo oscuro y el banco a la vista abajo */
   .contacto { min-height: 0; align-items: flex-start; }
   .contacto__foto {
@@ -628,107 +538,6 @@ a.cabecera__nombre { text-decoration: none; }
   .proceso__fija { display: block; }
 }
 
-/* ===== Sesiones y tarifas ===== */
-/* Cada vitrina mide 280 × 820 px en el diseño. Para adaptarla se escala entera
-   con --s, así el texto sigue cayendo dentro del cristal del marco. */
-
-
-
-
-
-
-.vits {
-  list-style: none; margin: 48px 0 0; padding: 0;
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(4, calc(280px * var(--s)));
-  justify-content: space-between;
-  row-gap: 56px;
-}
-.vit-celda { position: relative; width: calc(280px * var(--s)); height: calc(820px * var(--s)); }
-.vit {
-  position: absolute; left: 50%; top: 50%;
-  width: 280px; height: 820px;
-  transform: translate(-50%, -50%) scale(var(--s));
-  transition: transform .45s ease;
-}
-.vit img { position: absolute; max-width: none; pointer-events: none; }
-.vit .gris { filter: grayscale(0.6) brightness(1.02); opacity: .9; transition: opacity .45s ease; }
-.vit .color { left: -63px; top: -20px; width: 415px; height: 871px; opacity: 0; transition: opacity .45s ease; }
-.vit--consulta .gris   { left: -86px; top: 2px; width: 443px; height: 806px; }
-.vit--naturaleza .gris { left: -60px; top: 9px; width: 399px; height: 827px; }
-.vit--online .gris     { left: -78px; top: 2px; width: 443px; height: 806px; }
-.vit--pack .gris       { left: -59px; top: 9px; width: 399px; height: 827px; }
-
-.vit .txt {
-  position: absolute; left: 32px; top: 180px; width: 215px; height: 600px;
-  padding: 18px 16px;
-  display: flex; flex-direction: column; text-align: center;
-  opacity: .82; transition: opacity .45s ease;
-}
-.vit__etiqueta {
-  align-self: center; padding: 4px 12px; border-radius: 999px;
-  background: #A65A38; color: #FBF5EE;
-  font-size: 10.5px; font-weight: 600; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase;
-}
-.vit__etiqueta--vacia { height: 22px; padding: 0; background: none; }
-.vit__icono { align-self: center; margin-top: 12px; fill: none; stroke: #2F4037; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.vit__titulo { margin: 8px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; line-height: 1.05; letter-spacing: 0; color: #2F4037; }
-.vit__desc { margin: 6px 0 0; min-height: 38px; font-size: 13px; line-height: 1.45; color: #55524B; }
-.vit__precio { margin: 12px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 48px; line-height: 1; color: #A65A38; }
-.vit__pie { margin: 4px 0 0; font-size: 11px; font-weight: 500; line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase; color: #6B6A63; }
-.vit .btn {
-  margin-top: 16px; display: flex; align-items: center; justify-content: center; min-height: 44px;
-  border-radius: 999px; background: #6E7A70; color: #FBF5EE;
-  font-size: 14px; font-weight: 500; text-decoration: none;
-  transition: background .45s ease;
-}
-.vit .btn:hover { color: #FBF5EE; }
-.vit__separador { display: block; margin: 18px auto 14px; width: 48px; height: 1px; background: #A65A38; opacity: 0.5; }
-.vit__lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; text-align: left; }
-.vit__lista li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.4; color: #55524B; }
-.vit__check { flex: none; margin-top: 2px; fill: none; stroke: #A65A38; stroke-linecap: round; stroke-linejoin: round; }
-.vit__check circle { stroke-width: 1.6; }
-.vit__check path { stroke-width: 1.9; }
-
-/* Estado destacado: al pasar el ratón o la seleccionada (En la naturaleza) */
-.vit.sel, .vit:hover { transform: translate(-50%, -50%) scale(calc(var(--s) * 1.04)); }
-.vit.sel .gris, .vit:hover .gris { opacity: 0; }
-.vit.sel .color, .vit:hover .color { opacity: 1; }
-.vit.sel .txt, .vit:hover .txt { opacity: 1; }
-.vit.sel .btn, .vit:hover .btn { background: #A65A38; }
-/* Al pasar por otra vitrina, la seleccionada vuelve a reposo */
-.vits:hover .vit.sel:not(:hover) { transform: translate(-50%, -50%) scale(var(--s)); }
-.vits:hover .vit.sel:not(:hover) .gris { opacity: .9; }
-.vits:hover .vit.sel:not(:hover) .color { opacity: 0; }
-.vits:hover .vit.sel:not(:hover) .txt { opacity: .82; }
-.vits:hover .vit.sel:not(:hover) .btn { background: #6E7A70; }
-
-/* Pantallas medianas: las cuatro en fila, algo más pequeñas */
-
-
-/* Tablet: 2 × 2 */
-@media (max-width: 1024px) {
-  
-  .vits { grid-template-columns: repeat(2, calc(280px * var(--s))); justify-content: center; column-gap: 110px; }
-}
-/* Móvil: una columna */
-@media (max-width: 760px) {
-  
-  
-  .vits { grid-template-columns: calc(280px * var(--s)); row-gap: 40px; }
-}
-/* Sin ratón (móvil, tablet táctil): todas en color */
-@media (hover: none) {
-  .vit .gris, .vits:hover .vit.sel:not(:hover) .gris { opacity: 0; }
-  .vit .color, .vits:hover .vit.sel:not(:hover) .color { opacity: 1; }
-  .vit .txt, .vits:hover .vit.sel:not(:hover) .txt { opacity: 1; }
-  .vit .btn, .vits:hover .vit.sel:not(:hover) .btn { background: #A65A38; }
-  .vit.sel, .vit:hover { transform: translate(-50%, -50%) scale(var(--s)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vit, .vit * { transition: none; }
-}
 
 /* ===== Sesiones y tarifas · versión 30 (la principal) ===== */
 
@@ -746,14 +555,12 @@ a.cabecera__nombre { text-decoration: none; }
   background: linear-gradient(180deg, rgba(28, 24, 18, 0.62) 0%, rgba(28, 24, 18, 0.48) 45%, rgba(28, 24, 18, 0.62) 100%);
 }
 .precios__inner { position: relative; z-index: 2; max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
-.precios__antetitulo { font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.88); }
 .precios__titulo {
   margin: 14px 0 0;
   font-family: var(--serif); font-weight: 400;
   font-size: clamp(48px, 7vw, 88px); line-height: 1; letter-spacing: -.015em;
   color: #FFFFFF; text-align: center;
 }
-.precios__intro { margin: 18px 0 0; max-width: 560px; font-size: 17px; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,0.92); text-align: center; }
 
 .precios__tarjetas {
   list-style: none; margin: 64px 0 0; padding: 0;
@@ -830,34 +637,6 @@ a.cabecera__nombre { text-decoration: none; }
   .precio { transition: none; }
 }
 
-/* ===== Sesiones y tarifas · versión 6 ===== */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ===== Sesiones y tarifas · versiones 30 y 6 en tablet y móvil ===== */
 /* Portátiles: cuatro tarjetas más estrechas; el título baja un poco para seguir en una línea */
 @media (min-width: 1101px) and (max-width: 1439px) {
@@ -882,7 +661,6 @@ a.cabecera__nombre { text-decoration: none; }
 @media (max-width: 640px) {
   .precios { padding: 80px 16px; }
   
-  .precios__intro { font-size: 16px; }
   .precios__tarjetas { grid-template-columns: 1fr; max-width: 400px; margin-top: 48px; }
   
 }
@@ -1272,13 +1050,6 @@ a.cabecera__nombre { text-decoration: none; }
   margin: 0; font-size: clamp(16px, 1.458vw, 21px); line-height: 1.65; color: #46515B; text-wrap: pretty;
   text-align: justify; hyphens: auto;
 }
-.lineas-v18__accion { display: flex; justify-content: center; margin-top: clamp(80px, 8.33vw, 120px); }
-.lineas-v18__boton {
-  min-height: 60px; box-sizing: border-box; padding: 0 34px; display: flex; align-items: center;
-  border-radius: 30px; background: #1F2D3A; color: #FFFFFF; font-size: 20px; font-weight: 600; text-decoration: none;
-  transition: background .2s;
-}
-.lineas-v18__boton:hover { background: #A5573A; color: #FFFFFF; }
 /* Por debajo de 800 px: una columna, sin líneas verticales; foto arriba y textos alineados a la izquierda */
 @media (max-width: 799px) {
   .lineas-v18 { padding: 7rem 0 5rem; }
@@ -1291,7 +1062,6 @@ a.cabecera__nombre { text-decoration: none; }
   .lineas-v18__consulta { flex-basis: auto; width: 100%; }
   .lineas-v18__tipos-texto { gap: 28px; }
 }
-/* Versión anterior oculta: nada de su contenido se ve */
 
 /* ===== Portada tercera versión: butacas en la montaña (la cambia la flecha) =====
    Usa la misma distribución que la portada de montaña (.hero); solo cambia la foto */

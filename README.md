@@ -70,7 +70,6 @@ The visual identity (logo, palette and typography) was created specifically for 
 ```
 ev-psicologia/
 ├── index.html              # Home page (navigable prototype)
-├── terapias.html           # Therapies page
 ├── estilos.css             # Styles
 ├── js/
 │   └── acceso.js           # Access PIN
