@@ -131,22 +131,13 @@ a.cabecera__nombre { text-decoration: none; }
 }
 .menu a:hover { background: rgba(230, 233, 223, .6); }
 .menu a.activo { background: #E6E9DF; }
-.menu a.cabecera__cta {
-  display: inline-flex; align-items: center; gap: 10px; margin-left: 8px;
-  padding: 12px 22px; background: #4F5E4A; color: #FBF8F2; font-weight: 600;
-}
-.menu a.cabecera__cta:hover { background: #3f4b3c; }
-.cabecera__telefono { width: 17px; height: 17px; fill: #FBF8F2; flex-shrink: 0; }
 .menu-btn { display: none; }
 
 /* Flechita junto al logo para cambiar a la otra cabecera */
-.cambiar-cabecera {
-  display: grid; place-items: center; width: 26px; height: 26px; margin-left: 6px; flex-shrink: 0;
-  border: 0; border-radius: 50%; background: none; color: #9AA690; cursor: pointer; transition: background .2s, color .2s;
-}
-.cambiar-cabecera svg { width: 14px; height: 14px; }
-.cambiar-cabecera:hover { background: rgba(154, 166, 144, .18); color: #3E4B3A; }
-.cabecera__capsula > .cambiar-cabecera { margin-right: auto; }
+
+
+
+
 
 /* ----- Variante «cápsula que se esconde» (html.nav-esconde): la misma cápsula, que se va al bajar ----- */
 .nav-esconde .cabecera { transition: transform .35s ease; }
@@ -157,38 +148,19 @@ a.cabecera__nombre { text-decoration: none; }
 }
 
 /* ----- Cabecera anterior (se ve con html.nav-antigua) ----- */
-html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
-:root.nav-antigua {
-  --hueco-cabecera: 0px;
-  --portada-alto: calc(100vh - var(--alto-cabecera, 88px));
-  scroll-padding-top: var(--alto-cabecera, 88px);
-}
-@supports (height: 100svh) {
-  :root.nav-antigua { --portada-alto: calc(100svh - var(--alto-cabecera, 88px)); }
-}
-.nav-antigua .hero, .nav-antigua .sobre { scroll-margin-top: 0; }
-.cabv1 { position: sticky; top: 0; z-index: 50; background: var(--crema); transition: box-shadow .3s; }
-.cabv1--fija { box-shadow: 0 2px 16px rgba(34,48,60,.08); }
-.cabv1__fila { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
-.cabv1__menu { display: flex; align-items: center; gap: 24px; }
-.cabv1__menu a:not(.boton) { text-decoration: none; font-size: 16px; font-weight: 500; color: var(--verde); }
-.cabv1__menu a:not(.boton):hover { color: var(--terracota); }
-.cabv1__menu .boton { padding: 12px 22px; border-radius: 999px; background: #4F5E4A; color: #FBF8F2; }
-.cabv1__menu-btn { display: none; }
-@media (max-width: 960px) {
-  .cabv1__menu-btn { display: flex; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: .5rem; }
-  .cabv1__menu-btn span { width: 24px; height: 2px; background: var(--tinta); transition: transform .3s, opacity .3s; }
-  .cabv1__menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .cabv1__menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .cabv1__menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  .cabv1__menu {
-    position: absolute; top: 88px; left: 0; right: 0; flex-direction: column; gap: 1.2rem;
-    background: var(--crema); padding: 1.5rem 1.5rem 2rem; box-shadow: 0 12px 20px rgba(34,48,60,.08);
-    display: none;
-  }
-  .cabv1__menu--abierto { display: flex; }
-  .cabv1__menu a:not(.boton) { font-size: 1.1rem; }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ----- Portada ----- */
 .hero {
@@ -223,93 +195,34 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 /* La foto (1232×928) trae el papel rasgado: empieza al 68,5 % de su alto y el horizonte del mar está al 33,6 %.
    El script coloca la foto (--foto-top, --foto-alto) para que el horizonte caiga entre el título y el párrafo,
    sin que el papel asome por encima del borde inferior de la pantalla. Sin script: papel justo en el borde */
-.portada2 {
-  --foto-alto: max(75.05vw, calc(var(--portada-alto) * 1.46));
-  --foto-top: calc(var(--portada-alto) - var(--foto-alto) * .685);
-  position: relative; overflow: hidden;
-  /* Si la foto baja, el hueco de arriba se rellena con el azul del cielo */
-  background: linear-gradient(90deg, rgb(102,170,219), rgb(51,152,211) 50%, rgb(66,157,214));
-  min-height: calc(var(--foto-top) + var(--foto-alto) * .775);
-}
-.portada2__imagen {
-  position: absolute; left: 0; width: 100%; max-width: none;
-  top: var(--foto-top); height: var(--foto-alto);
-  object-fit: cover; object-position: 30% 50%;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 6%); mask-image: linear-gradient(180deg, transparent, #000 6%);
-}
-.portada2__velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,32,52,0.2), rgba(16,32,52,0) 55%); }
+
+
+
 /* Últimos 55px: el papel se funde con el color de «Sobre mí» */
-.portada2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55px; background: linear-gradient(180deg, rgba(231,227,197,0), #E7E3C5); pointer-events: none; }
+
 /* El bloque de texto se centra en la pantalla visible, por debajo del menú */
-.portada2__contenedor {
-  position: absolute; top: 0; left: 0; right: 0; height: var(--portada-alto);
-  max-width: 1280px; margin: 0 auto; padding: 0 48px 28px; color: #FFFFFF; /* centrado en la pantalla y 14px más arriba, como en el diseño */
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-}
-.portada2__titulo {
-  max-width: 16.5ch; margin: 0; /* lo justo para que «que mirar lo que cambia» quepa en una línea (a 48px hace falta algo más que a 76px) */
-  font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(48px, 5vw, 76px); line-height: 1.02; letter-spacing: -0.01em;
-  color: #FFFFFF; font-variation-settings: 'SOFT' 60, 'opsz' 110;
-}
+
+
 @media (max-width: 599px) { .br-desk { display: none; } }
-.portada2__titulo em { font-style: italic; color: #F7E1BE; text-shadow: 0 2px 16px rgba(10,24,40,0.5); font-variation-settings: 'SOFT' 100; }
-.portada2__abajo {
-  margin-top: 40px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; /* la frase va justo debajo del párrafo */
-}
-.portada2__texto { max-width: 23.3em; /* 500px a 21,5px: rompe tras «desde la» en todas las pantallas */ margin: 0; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.6; color: #FFFFFF; }
-.portada2__whatsapp {
-  position: absolute; left: 48px; bottom: calc(clamp(22px, 4vh, 40px) + 15px);
-  display: inline-flex; align-items: center; gap: 14px; padding: 9px 32px 9px 9px; border-radius: 999px;
-  background: rgba(251,248,242,0.16); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-  border: 1px solid rgba(251,248,242,0.6);
-  font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.2; color: #FFFFFF; text-decoration: none;
-  transition: background .2s;
-}
-.portada2__whatsapp:hover { background: rgba(251,248,242,0.26); }
-.portada2__whatsapp-circulo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #25D366; flex-shrink: 0; }
-.portada2__whatsapp-circulo svg { width: 24px; height: 24px; fill: #FFFFFF; }
-.portada2__pie {
-  margin: 0; position: relative; top: -10px; /* 10px más pegada al párrafo, sin mover el resto */
-  font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 17px; color: #E9DCC8;
-}
+
+
+
+
+
+
+
+
 /* Con la portada nueva, el menú va sin «Llamada de valoración» */
-.portada-nueva .menu a.cabecera__cta, .portada-nueva .cabv1 .boton--verde { display: none; }
 @media (min-width: 1101px) {
-  .portada-nueva .cabecera__capsula { padding-right: 18px; } /* + los 18px del enlace = 36px tras «En los medios» */
-}
-@media (min-width: 701px) {
-  .portada2 { scroll-snap-align: start; scroll-margin-top: calc(-16px - var(--hueco-cabecera)); }
-}
-.nav-antigua .portada2 { scroll-margin-top: 0; }
-@media (max-width: 700px) {
-  .portada2__contenedor { padding-left: 24px; padding-right: 24px; }
-  .portada2__whatsapp { left: 24px; }
-}
-/* Móvil en horizontal (pantalla muy baja): el texto empieza bajo el menú, algo más pequeño,
-   y el botón de WhatsApp va a continuación de la frase en vez de abajo del todo */
-@media (orientation: landscape) and (max-height: 500px) {
-  .portada2__contenedor { justify-content: flex-start; padding-top: calc(var(--hueco-cabecera) + 8px); padding-bottom: 0; }
-  .portada2__titulo { font-size: 38px; }
-  .portada2__abajo { margin-top: 16px; }
-  .portada2__texto { font-size: 16px; }
-  .portada2__whatsapp { position: static; margin-top: 12px; }
+  .cabecera__capsula { padding-right: 18px; } /* conserva el espacio que dejaba el botón oculto */
 }
 
-/* ----- Flecha de portadas (provisional) · para quitarla, borrar este bloque ----- */
-.portadas { position: relative; }
-.portadas > [hidden] { display: none; } /* .hero lleva display:flex, que taparía el «hidden» */
-.cambiar-portada {
-  position: absolute; right: 20px; top: calc(var(--portada-alto) / 2); transform: translateY(-50%); z-index: 5;
-  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
-  background: rgba(251,248,242,0.18); border: 1px solid rgba(251,248,242,0.55);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-  opacity: .7; transition: opacity .2s, background .2s;
-}
-.cambiar-portada:hover, .cambiar-portada:focus-visible { opacity: 1; background: rgba(251,248,242,0.3); }
-.cambiar-portada:focus-visible { outline: 2px solid #FBF8F2; outline-offset: 3px; }
-.cambiar-portada svg { width: 18px; height: 18px; fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-/* ----- /Flecha de portadas ----- */
+
+
+/* Móvil en horizontal (pantalla muy baja): el texto empieza bajo el menú, algo más pequeño,
+   y el botón de WhatsApp va a continuación de la frase en vez de abajo del todo */
+
+
 
 /* ----- Sobre mí ----- */
 /* «Sobre mí» usa la escala de la portada, algo aumentada porque aquí el texto tiene más sitio */
@@ -354,27 +267,22 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 
 /* ----- Líneas de trabajo ----- */
 /* Arriba deja sitio a la orilla de la franja de la cita, que sobresale el 7,2 % del ancho */
-.lineas { background: var(--grano), var(--arena); padding: max(10rem, calc(7.2vw + 3rem)) 0 calc(8rem + var(--circulo-sobresale)); }
+
 .titular-centro { --titular-aumento: 1.3; text-align: center; max-width: 980px; margin: 0 auto 5.5rem; position: relative; }
 .titular-centro h2 { font-size: calc(var(--portada-titulo) * var(--titular-aumento)); margin-bottom: 1.2rem; }
 .titular-centro h2 em { color: var(--terracota); }
 .titular-centro > p:last-child { font-size: 1.2rem; line-height: 1.6; max-width: 545px; margin-inline: auto; }
-.lineas__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+
 .linea { text-align: center; }
-.linea__dibujo {
-  width: 100%; max-width: 360px; height: auto; margin: 0 auto 1.8rem; cursor: pointer;
-  mix-blend-mode: multiply; transition: opacity .2s;
-}
-.linea__dibujo:hover { opacity: .9; }
-.linea__dibujo--antiguo {
-  -webkit-mask-image: radial-gradient(closest-side, #000 85%, transparent); mask-image: radial-gradient(closest-side, #000 85%, transparent);
-}
+
+
+
 .linea h3 { font-size: 1.75rem; font-weight: 450; margin-bottom: .9rem; }
 .linea p { font-size: 1.06rem; line-height: 1.65; max-width: 340px; margin-inline: auto; }
 /* Toda la tarjeta es un enlace, sin subrayado ni cambio de color */
-.linea__enlace { display: block; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; border-radius: 12px; }
-.linea__enlace:focus-visible { outline: 3px solid #4F5E4A; outline-offset: 8px; }
-.lineas__accion { display: flex; justify-content: center; margin-top: 48px; }
+
+
+
 .boton-linea {
   display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px;
   border-radius: 999px; background: #E2E7DA; color: #4F5E4A;
@@ -416,42 +324,34 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 }
 
 /* Tipos de sesión (dentro de Mis líneas de trabajo) */
-.tipos-sesion { max-width: 1104px; margin: 7rem auto 0; color: #2B2620; }
-.tipos-sesion__antetitulo {
-  display: flex; align-items: center; gap: 18px; margin-bottom: 14px;
-  font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #8C4F30;
-}
-.tipos-sesion__antetitulo span { height: 1px; flex: 1; background: #D8CDBD; }
-.tipos-sesion__titulo { margin: 0 0 56px; text-align: center; font-family: 'Fraunces', serif; font-weight: 400; font-size: 60px; line-height: 1.1; color: #22323F; }
-.tipos-sesion__titulo em { font-style: italic; color: #B7704A; }
+
+
+
+
+
 .tipos {
   display: grid; grid-template-columns: repeat(3, 1fr);
   background: none; border: 0;
 }
 /* Cada columna ocupa todo el alto de la caja */
-.tipo {
-  position: relative;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 60px 48px 44px; outline: none;
-  transition: background-color .35s ease;
-}
-.tipo > * { transition: filter .35s ease, opacity .35s ease; }
+
+
 /* Línea vertical entre columnas, sin llegar a los bordes de la caja */
-.tipo + .tipo::before { content: ""; position: absolute; left: 0; top: 52px; bottom: 40px; width: 1px; background: #EDE6DA; }
+
 /* Las no señaladas: dibujo y texto en gris y apagados */
-.tipos:hover .tipo:not(:hover) > *, .tipos:focus-within .tipo:not(:focus-within) > * { filter: grayscale(1); opacity: .5; }
-.tipo__icono { display: block; height: 62px; width: auto; }
-.tipo__titulo { margin: 22px 0 16px; font-family: 'Fraunces', serif; font-weight: 400; font-size: 27px; line-height: 1.2; color: #22323F; }
-.tipo__raya { width: 36px; height: 1px; margin-bottom: 18px; background: #B7704A; }
-.tipo__desc { margin: 0 0 30px; max-width: 290px; font-family: 'Source Sans 3', sans-serif; font-size: 17px; line-height: 1.65; color: #4A433B; }
+
+
+
+
+
 @media (max-width: 760px) {
-  .tipos-sesion { margin-top: 5rem; }
-  .tipos-sesion__titulo { font-size: 44px; margin-bottom: 36px; }
+  
+  
   .tipos { grid-template-columns: 1fr; }
-  .tipo { padding: 44px 28px 32px; }
-  .tipo + .tipo::before { left: 28px; right: 28px; top: 0; bottom: auto; width: auto; height: 1px; }
+  
+  
 }
-@media (prefers-reduced-motion: reduce) { .tipo, .tipo > * { transition: none; } }
+
 
 /* ----- Círculo de Mujeres ----- */
 /* Recorta a los lados pero deja que la foto asome por arriba */
@@ -484,11 +384,11 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 .circulo__marco img { position: relative; display: block; z-index: 1; border: 8px solid #f6efe4; border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: 25% 50%; width: 100%; }
 
 /* ----- Agenda ----- */
-.agenda { padding: 6.8rem 0 8rem; }
-.agenda__cabecera { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.2rem; flex-wrap: wrap; }
-.agenda__cabecera .manuscrita { font-size: 1.5rem; margin-bottom: -.2rem; }
-.agenda__cabecera h2 { font-size: clamp(2.6rem, 4vw, 3.4rem); }
-.agenda__cabecera > p { max-width: 420px; font-size: 1.06rem; line-height: 1.6; margin-bottom: .6rem; }
+
+
+
+
+
 .eventos { list-style: none; border-top: 1px solid var(--linea); margin-bottom: 3.4rem; }
 .evento { display: grid; grid-template-columns: 96px 1fr auto; gap: 2.5rem; align-items: center; padding: 1.9rem 0; border-bottom: 1px solid var(--linea); }
 .evento__fecha { text-align: center; border-right: 1px solid var(--linea); padding: .2rem 1.75rem .2rem 0; font-family: var(--serif); color: var(--tinta); }
@@ -588,14 +488,13 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   }
   .menu--abierto { display: flex; }
   .menu a { font-size: 17px; padding: 12px 18px; }
-  .menu a.cabecera__cta { margin: 6px 0 0; justify-content: center; }
 }
 
 /* ===== Tablet ===== */
 @media (max-width: 960px) {
   .sobre__texto { padding: 4rem 1.5rem 4rem 2rem; }
 
-  .lineas__grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  
   .circulo__fila { grid-template-columns: 1fr; }
   /* Con una sola columna la foto va debajo del texto y ya no asoma */
   :root { --circulo-sobresale: 0px; }
@@ -629,7 +528,7 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   .cita__figura { padding: 56px 24px; gap: 22px; }
   .cita__texto { font-size: 34px; }
   .cita__firma { font-size: 14px; letter-spacing: 0.12em; }
-  .lineas { padding: 7rem 0 5rem; }
+  
   .titular-centro { --titular-aumento: 1.1; }
   .evento { grid-template-columns: 70px 1fr; gap: 1.2rem; }
   .evento .boton { grid-column: 2; justify-self: start; }
@@ -730,26 +629,11 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 /* ===== Sesiones y tarifas ===== */
 /* Cada vitrina mide 280 × 820 px en el diseño. Para adaptarla se escala entera
    con --s, así el texto sigue cayendo dentro del cristal del marco. */
-.tarifas {
-  --s: 1;
-  background: #F7EFE0;
-  padding: 96px 20px 100px;
-  font-family: 'Jost', system-ui, sans-serif;
-  overflow: hidden;
-}
-.tarifas__inner { max-width: 1300px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
-.tarifas__titulo {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(34px, 6vw, 64px);
-  line-height: 1;
-  letter-spacing: -.015em;
-  color: #2F4037;
-  text-align: center;
-}
-.tarifas__titulo span { font-weight: 400; font-style: italic; color: #A65A38; }
-.tarifas__intro { margin: 22px 0 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #55524B; text-align: center; }
+
+
+
+
+
 
 .vits {
   list-style: none; margin: 48px 0 0; padding: 0;
@@ -819,17 +703,17 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 .vits:hover .vit.sel:not(:hover) .btn { background: #6E7A70; }
 
 /* Pantallas medianas: las cuatro en fila, algo más pequeñas */
-@media (max-width: 1440px) { .tarifas { --s: .86; } .tarifas__inner { max-width: 1160px; } }
-@media (max-width: 1200px) { .tarifas { --s: .74; } .tarifas__inner { max-width: 960px; } }
+
+
 /* Tablet: 2 × 2 */
 @media (max-width: 1024px) {
-  .tarifas { --s: .86; }
+  
   .vits { grid-template-columns: repeat(2, calc(280px * var(--s))); justify-content: center; column-gap: 110px; }
 }
 /* Móvil: una columna */
 @media (max-width: 760px) {
-  .tarifas { --s: .84; padding: 64px 16px 72px; }
-  .tarifas__intro { font-size: 16px; }
+  
+  
   .vits { grid-template-columns: calc(280px * var(--s)); row-gap: 40px; }
 }
 /* Sin ratón (móvil, tablet táctil): todas en color */
@@ -845,7 +729,6 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 }
 
 /* ===== Sesiones y tarifas · versión 30 (la principal) ===== */
-.tarifas-versiones > [hidden] { display: none !important; }
 
 .precios {
   position: relative;
@@ -946,55 +829,32 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 }
 
 /* ===== Sesiones y tarifas · versión 6 ===== */
-.tarifas6 { padding: 96px 20px 110px; background: #F7EFE0; font-family: 'Jost', system-ui, sans-serif; }
-.tarifas6__inner { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
-.tarifas6__titulo {
-  margin: 0; font-family: var(--serif); font-weight: 400;
-  font-size: clamp(34px, 6vw, 64px); line-height: 1; letter-spacing: -.015em;
-  color: #2F4037; text-align: center;
-}
-.tarifas6__titulo span { font-weight: 400; font-style: italic; color: #A65A38; }
-.tarifas6__intro { margin: 22px 0 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: #55524B; text-align: center; }
-.tarifas6__tarjetas {
-  list-style: none; margin: 72px 0 0; padding: 0; width: 100%;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch;
-}
-.tarifa6 {
-  --t-fondo: #FBF5EE; --t-titulo: #2F4037; --t-texto: #55524B; --t-precio: #A65A38; --t-boton: #2F4037; --t-linea: #2F4037; --t-check: #A65A38;
-  position: relative; display: flex; flex-direction: column;
-  padding: 40px 28px 34px; border-radius: 18px;
-  background: var(--t-fondo); box-shadow: 0 10px 24px rgba(47, 64, 55, 0.1);
-}
-.tarifa6--oscura {
-  --t-fondo: #2F4037; --t-titulo: #FBF5EE; --t-texto: #D9E2D3; --t-precio: #E8B79A; --t-boton: #A65A38; --t-linea: #FBF5EE; --t-check: #E8B79A;
-  box-shadow: 0 24px 48px rgba(47, 64, 55, 0.28);
-}
-.tarifa6--borde { border: 1.5px solid #A65A38; }
-.tarifa6__etiqueta {
-  position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
-  padding: 6px 16px; border-radius: 999px; background: #A65A38; color: #FBF5EE;
-  font-size: 12px; font-weight: 600; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
-}
-.tarifa6__cabecera { display: flex; align-items: center; gap: 12px; }
-.tarifa6__icono { flex: none; fill: none; stroke: var(--t-titulo); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.tarifa6__titulo { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 28px; line-height: 1; letter-spacing: 0; color: var(--t-titulo); }
-.tarifa6__desc { margin: 10px 0 0; min-height: 45px; font-size: 15px; line-height: 1.5; color: var(--t-texto); }
-.tarifa6__importe { margin-top: 26px; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
-.tarifa6__cifra { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 60px; line-height: 1; color: var(--t-precio); }
-.tarifa6__por { font-size: 15px; color: var(--t-texto); }
-.tarifa6__duracion { margin: 6px 0 0; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--t-texto); }
-.tarifa6__boton {
-  margin-top: 24px; display: flex; align-items: center; justify-content: center; min-height: 50px;
-  border-radius: 999px; background: var(--t-boton); color: #FBF5EE;
-  font-size: 15px; font-weight: 500; text-decoration: none;
-}
-.tarifa6__boton:hover { color: #FBF5EE; filter: brightness(1.1); }
-.tarifa6__separador { display: block; margin: 26px 0 20px; height: 1px; background: var(--t-linea); opacity: 0.15; }
-.tarifa6__lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-.tarifa6__lista li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--t-texto); }
-.tarifa6__check { flex: none; margin-top: 3px; fill: none; stroke: var(--t-check); stroke-linecap: round; stroke-linejoin: round; }
-.tarifa6__check circle { stroke-width: 1.5; }
-.tarifa6__check path { stroke-width: 1.8; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ===== Sesiones y tarifas · versiones 30 y 6 en tablet y móvil ===== */
 /* Portátiles: cuatro tarjetas más estrechas; el título baja un poco para seguir en una línea */
@@ -1014,15 +874,15 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   .precio__desc, .precio__lista li { font-size: 14px; }
 }
 @media (max-width: 1100px) {
-  .precios__tarjetas, .tarifas6__tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 680px; }
-  .tarifas6__tarjetas { row-gap: 40px; }
+  .precios__tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 680px; }
+  
 }
 @media (max-width: 640px) {
   .precios { padding: 80px 16px; }
-  .tarifas6 { padding: 72px 16px 80px; }
-  .precios__intro, .tarifas6__intro { font-size: 16px; }
-  .precios__tarjetas, .tarifas6__tarjetas { grid-template-columns: 1fr; max-width: 400px; margin-top: 48px; }
-  .tarifas6__tarjetas { row-gap: 36px; }
+  
+  .precios__intro { font-size: 16px; }
+  .precios__tarjetas { grid-template-columns: 1fr; max-width: 400px; margin-top: 48px; }
+  
 }
 
 /* ===== En los medios ===== */
@@ -1333,23 +1193,6 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 
 /* /Colaboraciones */
 
-/* ===== Selector de versiones (provisional) ===== */
-.selector-version {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  padding: 10px 16px;
-  font-family: 'Jost', system-ui, sans-serif; font-size: 12px; font-weight: 500;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--suave);
-}
-.selector-version__etiqueta { min-width: 8.5em; text-align: center; }
-.selector-version__flecha {
-  width: 32px; height: 32px; border-radius: 50%;
-  border: 1px solid var(--linea); background: transparent; color: var(--tinta);
-  font-size: 18px; line-height: 1; cursor: pointer;
-  transition: background .2s, border-color .2s;
-}
-.selector-version__flecha:hover { background: var(--arena); border-color: #cfc6b6; }
-.selector-version__flecha:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
-/* /Selector de versiones */
 
 /* ===== Líneas de trabajo · versión 18 (prefijo lineas-v18-) · medidas de seccion-v9 =====
    Tamaños en px del diseño, reducidos con vw / cqi si la pantalla es más estrecha */
@@ -1367,15 +1210,10 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 }
 .lineas-v18__titulo em, .lineas-v18__tipos-titulo em { color: #A5573A; font-style: italic; }
 .lineas-v18__intro { margin: 0; max-width: 900px; font-size: clamp(18px, 1.736vw, 25px); line-height: 1.5; color: #46515B; }
-.lineas-v18__cambio {
-  flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border-radius: 50%;
-  display: grid; place-items: center; cursor: pointer;
-  background: transparent; color: #1F2D3A; border: 1px solid #CFC1AE;
-  transition: background .2s, color .2s;
-}
-.lineas-v18__cambio svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.lineas-v18__cambio:hover, .lineas-v18__cambio:focus-visible { background: #1F2D3A; color: #FFFFFF; }
-.lineas-v18__cambio:focus-visible { outline: 2px solid #A5573A; outline-offset: 3px; }
+
+
+
+
 .lineas-v18__foto {
   display: block; width: 100%; height: clamp(380px, 45.83vw, 660px); object-fit: cover; object-position: 50% 50%;
   border-radius: 24px; margin: 0 0 clamp(48px, 5.56vw, 80px);
@@ -1452,11 +1290,9 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   .lineas-v18__tipos-texto { gap: 28px; }
 }
 /* Versión anterior oculta: nada de su contenido se ve */
-#enfoque-anterior[hidden], #enfoque[hidden] { display: none; }
 
 /* ===== Portada tercera versión: butacas en la montaña (la cambia la flecha) =====
    Usa la misma distribución que la portada de montaña (.hero); solo cambia la foto */
-.portada-sillas[hidden] { display: none; }
 /* Ocupa exactamente la pantalla: la foto no lleva papel rasgado, así que no hace falta el alto extra de .hero */
 .portada-sillas { min-height: var(--portada-alto); padding-bottom: 0; }
 /* Cambio de sección recto: sin el degradado de la portada de montaña */
@@ -1474,36 +1310,29 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 
 /* ===== ¿Cómo empezamos? · versión con círculos (segunda versión) ===== */
 /* Botón redondo de 44 px arriba a la derecha; lo usan las dos versiones */
-.como-cambio { position: absolute; top: 24px; right: 24px; z-index: 2; }
-.como2[hidden] { display: none; }
-.como2 { position: relative; box-sizing: border-box; padding: 130px 150px; background: #F7EFE0; color: #2C3F38; font-family: 'Source Sans 3', sans-serif; }
-.como2__cabecera { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; }
-.como2__titulo { margin: 0; font-family: Fraunces, serif; font-variation-settings: 'WONK' 0; font-weight: 400; font-size: clamp(56px, 6.4vw, 92px); line-height: 1.05; letter-spacing: -0.033em; }
-.como2__titulo em { color: #A5573A; }
-.como2__intro { margin: 0; max-width: 600px; font-size: 24px; line-height: 1.55; color: #4C5852; text-wrap: balance; }
-.como2__pasos { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.como2__paso { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.como2__paso::before { content: ""; position: absolute; left: calc(50% + 98px); width: calc(100% - 196px); top: 86px; height: 1px; background: #A5573A; }
-.como2__paso:last-child::before { display: none; }
-.como2__circulo { position: relative; width: 172px; height: 172px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FFFCF6; border: 1px solid #D9BFA9; }
-.como2__circulo--oscuro { background: #2C3F38; border-color: #2C3F38; }
-.como2__circulo > svg { width: 60px; height: 60px; fill: none; stroke: #2C3F38; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.como2__circulo--oscuro > svg { stroke: #FFFFFF; }
-.como2__num { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; box-sizing: border-box; border: 4px solid #F7EFE0; border-radius: 50%; background: #A5573A; color: #FFFFFF; font-size: 19px; line-height: 1; font-weight: 600; display: flex; align-items: center; justify-content: center; }
-.como2__etiqueta { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); padding: 5px 18px; border-radius: 20px; background: #DDE6D8; color: #2C3F38; font-size: 17px; line-height: 22px; font-weight: 600; white-space: nowrap; }
-.como2__paso h3 { margin: 40px 0 0; font-family: Fraunces, serif; font-variation-settings: 'WONK' 0; font-weight: 400; font-size: 34px; line-height: 1.15; letter-spacing: -0.6px; }
-.como2__paso p { margin: 14px 0 0; max-width: 310px; font-size: 21px; line-height: 1.6; color: #4C5852; text-wrap: balance; }
-.como2__accion { display: flex; justify-content: center; margin-top: 76px; }
-.como2__boton { min-height: 64px; box-sizing: border-box; padding: 0 40px; display: flex; align-items: center; justify-content: center; border-radius: 32px; background: #2C3F38; color: #FFFFFF; font-size: 21px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.como2__boton:hover { color: #FFFFFF; background: #A5573A; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* Tablet: más margen para que quepan las cuatro columnas */
-@media (max-width: 1200px) { .como2 { padding: 100px 60px; } }
+
 /* Móvil: los cuatro pasos uno debajo de otro, sin la línea horizontal */
-@media (max-width: 900px) {
-  .como2 { padding: 72px 20px; }
-  .como2__intro { font-size: 19px; }
-  .como2__pasos { grid-template-columns: 1fr; gap: 56px; margin-top: 56px; }
-  .como2__paso::before { display: none; }
-  .como2__accion { margin-top: 56px; }
-  .como2__boton { padding: 0 28px; font-size: 19px; }
-}
+

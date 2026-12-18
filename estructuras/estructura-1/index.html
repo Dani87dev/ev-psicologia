@@ -1,18 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="nav-esconde">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <script src="../../js/acceso.js"></script>
-  <script>
-    // Variante de cabecera: por defecto la cápsula que se esconde al bajar
-    let variante = 'esconde';
-    try { variante = localStorage.getItem('variante-cabecera') || variante; } catch (e) {}
-    if (['antigua', 'esconde'].includes(variante)) document.documentElement.classList.add('nav-' + variante);
-    // Se abre con la portada nueva (Mallorca): el menú va sin «Llamada de valoración»
-    document.documentElement.classList.add('portada-nueva');
-  </script>
   <title>María del Diego Barquín · Psicóloga en Palma y online</title>
   <!-- SEO provisional: revisar cuando se trabaje el posicionamiento (ver memoria del proyecto) -->
   <meta name="description" content="Psicóloga en Palma y online. Acompañamiento psicológico individual, presencial u online, y el Círculo de Mujeres.">
@@ -47,8 +39,7 @@
   <header class="cabecera" id="cabecera">
     <div class="cabecera__capsula">
       <div class="cabecera__marca">
-        <!-- Al pulsar el sello pasa al siguiente logo (provisional, para que María elija) -->
-        <button type="button" class="cabecera__sello-btn" id="sello-btn" aria-label="Logo montaña. Pulsa para ver el siguiente"><img class="cabecera__sello" id="sello-img" src="../../imagenes/utilizado/sello-montana.png" alt="" width="50" height="50"></button>
+        <button type="button" class="cabecera__sello-btn" id="sello-btn" aria-label="Logo montaña"><img class="cabecera__sello" id="sello-img" src="../../imagenes/utilizado/sello-montana.png" alt="" width="50" height="50"></button>
         <a href="#inicio" class="cabecera__nombre" aria-label="María del Diego Barquín · inicio">María del Diego<br>Barquín</a>
       </div>
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
@@ -59,54 +50,14 @@
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#circulo">Círculo de Mujeres</a>
         <a href="#medios">En los medios</a>
-        <a href="#contacto" class="cabecera__cta">Llamada de valoración <svg class="cabecera__telefono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ===== Cabecera anterior (para comparar; se cambia con la flechita junto al logo) ===== -->
-  <header class="cabv1" id="cabv1">
-    <div class="contenedor-portada cabv1__fila">
-      <div class="logo-alterno">
-        <button type="button" class="marca marca--imagen" id="logo-btn" aria-label="Logo v1. Pulsa para ver el siguiente"><img id="logo-img" src="../../imagenes/utilizado/v1.png" alt="María del Diego Barquín"></button>
-        <button type="button" class="cambiar-cabecera" data-cambiar-cabecera aria-label="Ver la cabecera nueva" title="Ver la cabecera nueva"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <button type="button" class="cabv1__menu-btn" id="cabv1-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="cabv1-menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="cabv1__menu" id="cabv1-menu">
-        <a href="#enfoque">Enfoque</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#circulo">Círculo de Mujeres</a>
-        <a href="#medios">En los medios</a>
-        <a href="#contacto" class="boton boton--verde">Llamada de valoración</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- ===== Portadas: la nueva (Mallorca) y la anterior (montaña). Solo se ve una: la otra lleva «hidden».
-         La visible es la que lleva id="inicio" ===== -->
+    <!-- ===== Portada: butacas en la montaña ===== -->
     <div class="portadas">
-    <!-- Portada nueva: Mallorca -->
-    <section class="portada2" hidden>
-      <img class="portada2__imagen" src="../../imagenes/utilizado/portada-mallorca.jpg?v=2" alt="">
-      <div class="portada2__velo"></div>
-      <div class="portada2__contenedor">
-        <h1 class="portada2__titulo">Un lugar firme desde el<br class="br-desk"> que mirar <em>lo que cambia</em></h1>
-        <div class="portada2__abajo">
-          <p class="portada2__texto">Terapia psicológica con perspectiva de género, desde la terapia de aceptación y compromiso y el mindfulness.</p>
-          <p class="portada2__pie">Psicología sanitaria · Palma y online</p>
-        </div>
-        <!-- TODO: poner el número de María en el enlace (https://wa.me/34XXXXXXXXX) -->
-        <a class="portada2__whatsapp" href="https://wa.me/" target="_blank" rel="noopener">
-          <span class="portada2__whatsapp-circulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
-          Escríbeme por WhatsApp
-        </a>
-      </div>
-    </section>
-
-    <!-- Portada tercera versión: butacas en la montaña (la cambia la flecha). Misma distribución que la portada de montaña -->
+    <!-- Portada de butacas (la única portada) -->
     <section class="hero portada-sillas" id="inicio">
       <img class="hero__imagen portada-sillas__imagen" src="../../imagenes/utilizado/hero-sillas-2.webp" alt="Dos butacas con una mesita de té frente a una montaña">
       <div class="hero__velo"></div>
@@ -120,28 +71,6 @@
         </div>
       </div></div>
     </section>
-
-    <!-- Portada anterior: montaña -->
-    <section class="hero" hidden>
-      <img class="hero__imagen" src="../../imagenes/utilizado/portada-mj2-sombra.jpg" alt="">
-      <div class="hero__velo"></div>
-      <div class="contenedor-portada hero__contenedor"><div class="hero__texto">
-        <p class="antetitulo">Psicología sanitaria · Palma y online</p>
-        <h1>Un lugar firme desde el que mirar <em>lo que cambia</em></h1>
-        <p class="hero__subtitulo">Terapia psicológica con perspectiva de género, desde la terapia de aceptación y compromiso y el mindfulness.</p>
-        <div class="botones">
-          <a href="#contacto" class="boton boton--grande boton--claro">Agenda tu llamada de valoración</a>
-          <a href="#sobre-mi" class="boton boton--grande boton--borde">Conóceme</a>
-        </div>
-      </div></div>
-    </section>
-
-    <!-- FLECHA DE PORTADAS (provisional, para enseñárselo a María) · para quitarla: borrar este botón,
-         el bloque «Flecha de portadas» del script y el de estilos.css, y la portada que no se quede -->
-    <button type="button" class="cambiar-portada" aria-label="Ver la otra versión de la portada">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-    <!-- /FLECHA DE PORTADAS -->
     </div>
 
     <!-- ===== Sobre mí ===== -->
@@ -171,7 +100,6 @@
         <header class="lineas-v18__cabecera">
           <div class="lineas-v18__titulo-fila">
             <h2 class="lineas-v18__titulo">Mis líneas de <em>trabajo</em></h2>
-            <button type="button" class="lineas-v18__cambio" data-cambiar-linea aria-label="Cambiar de versión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
           </div>
           <p class="lineas-v18__intro">Tres maneras de mirar que se entrelazan en cada sesión, a tu ritmo y sin juicios.</p>
         </header>
@@ -220,96 +148,6 @@
       </div>
     </section>
 
-    <!-- ===== Líneas de trabajo (anterior, oculta) ===== -->
-    <section class="lineas" id="enfoque-anterior" hidden>
-      <div class="contenedor">
-        <div class="titular-centro">
-          <div class="lineas-v18__titulo-fila">
-            <h2>Mis líneas de <em>trabajo</em></h2>
-            <button type="button" class="lineas-v18__cambio" data-cambiar-linea aria-label="Cambiar de versión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
-          </div>
-          <p>Tres maneras de mirar que se entrelazan en cada sesión, a tu ritmo y sin juicios.</p>
-        </div>
-
-        <div class="lineas__grid">
-          <article class="linea">
-            <a class="linea__enlace" href="terapias.html#aceptacion-compromiso">
-              <img class="linea__dibujo" src="../../imagenes/utilizado/aceptacion-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="../../imagenes/utilizado/aceptacion-1.jpg, ../../imagenes/utilizado/linea-1.png" title="Pulsa para ver otra opción">
-              <h3>Aceptación y compromiso</h3>
-              <p>Hacer espacio a lo que duele, sin que sea eso lo que decida por ti, y caminar hacia lo que de verdad te importa.</p>
-            </a>
-          </article>
-
-          <article class="linea">
-            <a class="linea__enlace" href="terapias.html#mindfulness">
-              <img class="linea__dibujo" src="../../imagenes/utilizado/mindfulness-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="../../imagenes/utilizado/mindfulness-1.jpg, ../../imagenes/utilizado/linea-2.png" title="Pulsa para ver otra opción">
-              <h3>Mindfulness</h3>
-              <p>Volver al presente, respirar y aprender a mirar tus pensamientos y emociones con más amabilidad.</p>
-            </a>
-          </article>
-
-          <article class="linea">
-            <a class="linea__enlace" href="terapias.html#perspectiva-genero">
-              <img class="linea__dibujo" src="../../imagenes/utilizado/genero-1.jpg" alt="" width="280" height="280" loading="lazy" data-opciones="../../imagenes/utilizado/genero-1.jpg, ../../imagenes/utilizado/linea-3.png" title="Pulsa para ver otra opción">
-              <h3>Perspectiva de género</h3>
-              <p>Entender cómo lo que nos han enseñado como mujeres pesa en el malestar, para que no lo cargues tú sola.</p>
-            </a>
-          </article>
-        </div>
-
-        <div class="lineas__accion">
-          <a class="boton-linea" href="terapias.html">Descubre cómo trabajo</a>
-        </div>
-
-        <!-- Tipos de sesión -->
-        <div class="tipos-sesion">
-          <div class="tipos-sesion__antetitulo"><span aria-hidden="true"></span>Modalidades<span aria-hidden="true"></span></div>
-          <h3 class="tipos-sesion__titulo">Tipos de <em>sesión</em></h3>
-          <div class="tipos">
-            <article class="tipo" tabindex="0">
-              <img class="tipo__icono" src="../../imagenes/utilizado/icono-presencial.png" alt="Icono de dos butacas con una planta" height="62" loading="lazy">
-              <h4 class="tipo__titulo">Presencial</h4>
-              <span class="tipo__raya" aria-hidden="true"></span>
-              <p class="tipo__desc">En consulta en Palma, en un espacio tranquilo y privado.</p>
-            </article>
-            <article class="tipo" tabindex="0">
-              <img class="tipo__icono" src="../../imagenes/utilizado/icono-online.png" alt="Icono de portátil con una taza" height="62" loading="lazy">
-              <h4 class="tipo__titulo">Online</h4>
-              <span class="tipo__raya" aria-hidden="true"></span>
-              <p class="tipo__desc">Por videollamada segura, con la misma eficacia que la terapia presencial.</p>
-            </article>
-            <article class="tipo" tabindex="0">
-              <img class="tipo__icono" src="../../imagenes/utilizado/icono-naturaleza.png" alt="Icono de montañas con sol" height="62" loading="lazy">
-              <h4 class="tipo__titulo">En la naturaleza</h4>
-              <span class="tipo__raya" aria-hidden="true"></span>
-              <p class="tipo__desc">Sesiones al aire libre en distintos entornos de Mallorca.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <script>
-    // Alterna entre la versión nueva (lineas-v18) y la anterior, sin que la página salte
-    (function () {
-      var nueva = document.getElementById('enfoque');
-      var anterior = document.getElementById('enfoque-anterior');
-      if (!nueva || !anterior) return;
-      document.querySelectorAll('[data-cambiar-linea]').forEach(function (boton) {
-        boton.addEventListener('click', function () {
-          var mostrandoNueva = !nueva.hidden;
-          var actual = mostrandoNueva ? nueva : anterior;
-          var otra = mostrandoNueva ? anterior : nueva;
-          var antes = actual.querySelector('h2').getBoundingClientRect().top;
-          actual.hidden = true;
-          otra.hidden = false;
-          var despues = otra.querySelector('h2').getBoundingClientRect().top;
-          window.scrollTo({ top: window.scrollY + (despues - antes), behavior: 'instant' });
-        });
-      });
-    })();
-    </script>
-
     <!-- ===== Círculo de Mujeres ===== -->
     <section class="circulo" id="circulo">
       <div class="contenedor--ancho circulo__fila">
@@ -335,7 +173,6 @@
 
     <!-- ===== ¿Cómo empezamos? ===== -->
     <section class="proceso" id="como-empezamos" aria-labelledby="proceso-titulo">
-      <button type="button" class="lineas-v18__cambio como-cambio" data-cambiar-proceso aria-label="Cambiar de versión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
       <div class="proceso__inner">
 
         <header class="proceso__header">
@@ -396,72 +233,6 @@
 
       </div>
     </section>
-
-    <!-- ===== ¿Cómo empezamos? · versión con círculos (oculta al cargar; el botón la cambia) ===== -->
-    <section class="como2" id="como-empezamos-circulos" aria-labelledby="como2-titulo" hidden>
-      <button type="button" class="lineas-v18__cambio como-cambio" data-cambiar-proceso aria-label="Cambiar de versión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
-      <header class="como2__cabecera">
-        <h2 class="como2__titulo" id="como2-titulo">¿Cómo <em>empezamos?</em></h2>
-        <p class="como2__intro">Cada proceso es diferente, pero estos son los pasos habituales desde que me escribes.</p>
-      </header>
-      <ol class="como2__pasos">
-        <li class="como2__paso">
-          <div class="como2__circulo como2__circulo--oscuro">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.500 4h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15.500 15.500 0 0 1 4.500 6a2 2 0 0 1 2-2z"></path></svg>
-            <span class="como2__num" aria-hidden="true">1</span>
-            <span class="como2__etiqueta">Gratuita</span>
-          </div>
-          <h3>Llamada de valoración</h3>
-          <p>50 minutos. Me cuentas qué te trae, sin compromiso. Es un rato para conocernos.</p>
-        </li>
-        <li class="como2__paso">
-          <div class="como2__circulo">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"></rect><path d="M9 5V3.500h6V5M9 11h6M9 15h4"></path></svg>
-            <span class="como2__num" aria-hidden="true">2</span>
-          </div>
-          <h3>Primeras sesiones</h3>
-          <p>Vemos con calma lo que te pasa y acordamos juntas en qué vamos a trabajar.</p>
-        </li>
-        <li class="como2__paso">
-          <div class="como2__circulo">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h11v8H9l-3 3v-3H4z"></path><path d="M18 9h2.500v8H19v3l-3-3h-5v-1.500"></path></svg>
-            <span class="como2__num" aria-hidden="true">3</span>
-          </div>
-          <h3>El proceso</h3>
-          <p>Sesiones semanales de 50 minutos, en consulta, online o en la naturaleza.</p>
-        </li>
-        <li class="como2__paso">
-          <div class="como2__circulo">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21v-9M8 21h8M12 14c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-4 3-6 7-6 0 4-3 6-7 6z"></path></svg>
-            <span class="como2__num" aria-hidden="true">4</span>
-          </div>
-          <h3>Cierre</h3>
-          <p>Vamos hacia tu autonomía, para que sigas tu camino con tus propias herramientas.</p>
-        </li>
-      </ol>
-      <div class="como2__accion"><a href="#contacto" class="como2__boton">Reservar llamada de valoración</a></div>
-    </section>
-
-    <script>
-      // Cambia entre la versión de siempre y la de los círculos, sin que la página salte
-      (function () {
-        var antigua = document.getElementById('como-empezamos');
-        var nueva = document.getElementById('como-empezamos-circulos');
-        if (!antigua || !nueva) return;
-        document.querySelectorAll('[data-cambiar-proceso]').forEach(function (boton) {
-          boton.addEventListener('click', function () {
-            var mostrandoNueva = !nueva.hidden;
-            var actual = mostrandoNueva ? nueva : antigua;
-            var otra = mostrandoNueva ? antigua : nueva;
-            var antes = actual.querySelector('h2').getBoundingClientRect().top;
-            actual.hidden = true;
-            otra.hidden = false;
-            var despues = otra.querySelector('h2').getBoundingClientRect().top;
-            window.scrollTo({ top: window.scrollY + (despues - antes), behavior: 'instant' });
-          });
-        });
-      })();
-    </script>
 
     <!-- ===== Contacto ===== -->
     <section class="contacto" id="contacto">
@@ -571,16 +342,6 @@
 
     <!-- ===== Sesiones y tarifas ===== -->
     <div class="tarifas-versiones" id="tarifas">
-      <!-- SELECTOR DE VERSIONES (provisional, para enseñárselo a María) · para quitarlo:
-           borrar este bloque, el <script> de selector-version.js, el bloque «Selector de versiones»
-           de estilos.css y las secciones de las versiones que no se queden. -->
-      <div class="selector-version" data-selector-version>
-        <button type="button" class="selector-version__flecha" data-dir="-1" aria-label="Versión anterior">‹</button>
-        <span class="selector-version__etiqueta" aria-live="polite">Versión 30</span>
-        <button type="button" class="selector-version__flecha" data-dir="1" aria-label="Versión siguiente">›</button>
-      </div>
-      <!-- /SELECTOR DE VERSIONES -->
-
       <!-- Versión 30 (la principal) -->
       <section class="precios" data-version="v30" aria-labelledby="precios-titulo">
         <img class="precios__fondo" src="../../imagenes/utilizado/fondo-rincon-consulta.png" alt="" loading="lazy">
@@ -680,184 +441,6 @@
         </div>
       </section>
 
-      <!-- Versión 11 -->
-      <section class="tarifas" data-version="v11" aria-labelledby="tarifas-titulo" hidden>
-        <div class="tarifas__inner">
-          <h2 class="tarifas__titulo" id="tarifas-titulo">Sesiones y <span>tarifas</span></h2>
-          <p class="tarifas__intro">La primera llamada de valoración es gratuita. Después, eliges la modalidad que mejor encaje contigo.</p>
-    
-          <ul class="vits">
-            <li class="vit-celda">
-              <div class="vit vit--consulta">
-                <img class="gris" src="../../imagenes/utilizado/consulta-gris.webp" alt="">
-                <img class="color" src="../../imagenes/utilizado/consulta-color.webp" alt="">
-                <div class="txt">
-                  <span class="vit__etiqueta vit__etiqueta--vacia" aria-hidden="true"></span>
-                  <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M8 40 V22 L24 10 L40 22 V40 Z"/><path d="M20 40 V30 H28 V40"/></svg>
-                  <h3 class="vit__titulo">En consulta</h3>
-                  <p class="vit__desc">Presencial, cara a cara.</p>
-                  <p class="vit__precio">70 €</p>
-                  <p class="vit__pie">Sesión · [Duración] min</p>
-                  <a class="btn" href="#contacto">Reservar</a>
-                  <span class="vit__separador" aria-hidden="true"></span>
-                  <ul class="vit__lista">
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual presencial</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Espacio tranquilo y confidencial</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Consulta en [zona]</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>1.ª llamada de valoración gratuita</span></li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="vit-celda">
-              <div class="vit vit--naturaleza sel">
-                <img class="gris" src="../../imagenes/utilizado/naturaleza-gris.webp" alt="">
-                <img class="color" src="../../imagenes/utilizado/naturaleza-color.webp" alt="">
-                <div class="txt">
-                  <span class="vit__etiqueta">Al aire libre</span>
-                  <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><path d="M24 42 V20"/><path d="M24 26 C 14 26, 10 18, 12 10 C 20 10, 25 16, 24 26 Z"/><path d="M24 22 C 32 22, 37 16, 36 8 C 28 8, 24 14, 24 22 Z"/><path d="M12 42 H36"/></svg>
-                  <h3 class="vit__titulo">En la naturaleza</h3>
-                  <p class="vit__desc">Terapia caminando, al aire libre.</p>
-                  <p class="vit__precio">85 €</p>
-                  <p class="vit__pie">Sesión · [Duración] min</p>
-                  <a class="btn" href="#contacto">Reservar</a>
-                  <span class="vit__separador" aria-hidden="true"></span>
-                  <ul class="vit__lista">
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual al aire libre</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Caminando o en un lugar tranquilo</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Reconectar con cuerpo y entorno</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Lugar: [zona]</span></li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="vit-celda">
-              <div class="vit vit--online">
-                <img class="gris" src="../../imagenes/utilizado/online-gris.webp" alt="">
-                <img class="color" src="../../imagenes/utilizado/online-color.webp" alt="">
-                <div class="txt">
-                  <span class="vit__etiqueta vit__etiqueta--vacia" aria-hidden="true"></span>
-                  <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="3"/><path d="M18 40 H30 M24 34 V40"/></svg>
-                  <h3 class="vit__titulo">Online</h3>
-                  <p class="vit__desc">Por videollamada, desde donde estés.</p>
-                  <p class="vit__precio">60 €</p>
-                  <p class="vit__pie">Sesión · [Duración] min</p>
-                  <a class="btn" href="#contacto">Reservar</a>
-                  <span class="vit__separador" aria-hidden="true"></span>
-                  <ul class="vit__lista">
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual por videollamada</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Desde casa o donde estés cómoda</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Mismo acompañamiento que en consulta</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>1.ª llamada de valoración gratuita</span></li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-            <li class="vit-celda">
-              <div class="vit vit--pack">
-                <img class="gris" src="../../imagenes/utilizado/pack-gris.webp" alt="">
-                <img class="color" src="../../imagenes/utilizado/pack-color.webp" alt="">
-                <div class="txt">
-                  <span class="vit__etiqueta">Ahorra</span>
-                  <svg class="vit__icono" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true"><rect x="8" y="16" width="32" height="24" rx="2"/><path d="M8 24 H40 M24 16 V40"/><path d="M24 16 C 20 8, 12 8, 14 14 C 16 17, 22 16, 24 16 Z M24 16 C 28 8, 36 8, 34 14 C 32 17, 26 16, 24 16 Z"/></svg>
-                  <h3 class="vit__titulo">Pack de 5</h3>
-                  <p class="vit__desc">Para dar continuidad al proceso.</p>
-                  <p class="vit__precio">325 €</p>
-                  <p class="vit__pie">5 sesiones · [Duración] min</p>
-                  <a class="btn" href="#contacto">Reservar pack</a>
-                  <span class="vit__separador" aria-hidden="true"></span>
-                  <ul class="vit__lista">
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>5 sesiones individuales</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Válido para [modalidades]</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Caduca a los [plazo]</span></li>
-                    <li><svg class="vit__check" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Ahorras 25 € frente a sueltas</span></li>
-                  </ul>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Versión 6 -->
-      <section class="tarifas6" data-version="v6" aria-labelledby="tarifas6-titulo" hidden>
-        <div class="tarifas6__inner">
-          <h2 class="tarifas6__titulo" id="tarifas6-titulo">Sesiones y <span>tarifas</span></h2>
-          <p class="tarifas6__intro">La primera llamada de valoración es gratuita. Después, eliges la modalidad que mejor encaje contigo.</p>
-          <ul class="tarifas6__tarjetas">
-            <li class="tarifa6">
-              <div class="tarifa6__cabecera">
-                <svg class="tarifa6__icono" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><path d="M8 40 V22 L24 10 L40 22 V40 Z"/><path d="M20 40 V30 H28 V40"/></svg>
-                <h3 class="tarifa6__titulo">En consulta</h3>
-              </div>
-              <p class="tarifa6__desc">Presencial, cara a cara.</p>
-              <div class="tarifa6__importe"><span class="tarifa6__cifra">70 €</span><span class="tarifa6__por">/ sesión</span></div>
-              <p class="tarifa6__duracion">[Duración] min</p>
-              <a class="tarifa6__boton" href="#contacto">Reservar</a>
-              <span class="tarifa6__separador" aria-hidden="true"></span>
-              <ul class="tarifa6__lista">
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual presencial</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Un espacio tranquilo y confidencial</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Consulta en [zona / dirección]</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Primera llamada de valoración gratuita</span></li>
-              </ul>
-            </li>
-            <li class="tarifa6 tarifa6--oscura">
-              <span class="tarifa6__etiqueta">Al aire libre</span>
-              <div class="tarifa6__cabecera">
-                <svg class="tarifa6__icono" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><path d="M24 42 V20"/><path d="M24 26 C 14 26, 10 18, 12 10 C 20 10, 25 16, 24 26 Z"/><path d="M24 22 C 32 22, 37 16, 36 8 C 28 8, 24 14, 24 22 Z"/><path d="M12 42 H36"/></svg>
-                <h3 class="tarifa6__titulo">En la naturaleza</h3>
-              </div>
-              <p class="tarifa6__desc">Terapia caminando, al aire libre.</p>
-              <div class="tarifa6__importe"><span class="tarifa6__cifra">85 €</span><span class="tarifa6__por">/ sesión</span></div>
-              <p class="tarifa6__duracion">[Duración] min</p>
-              <a class="tarifa6__boton" href="#contacto">Reservar</a>
-              <span class="tarifa6__separador" aria-hidden="true"></span>
-              <ul class="tarifa6__lista">
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual al aire libre</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Caminando o en un lugar tranquilo</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Para reconectar con el cuerpo y el entorno</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Lugar: [zona]</span></li>
-              </ul>
-            </li>
-            <li class="tarifa6">
-              <div class="tarifa6__cabecera">
-                <svg class="tarifa6__icono" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="3"/><path d="M18 40 H30 M24 34 V40"/></svg>
-                <h3 class="tarifa6__titulo">Online</h3>
-              </div>
-              <p class="tarifa6__desc">Por videollamada, desde donde estés.</p>
-              <div class="tarifa6__importe"><span class="tarifa6__cifra">60 €</span><span class="tarifa6__por">/ sesión</span></div>
-              <p class="tarifa6__duracion">[Duración] min</p>
-              <a class="tarifa6__boton" href="#contacto">Reservar</a>
-              <span class="tarifa6__separador" aria-hidden="true"></span>
-              <ul class="tarifa6__lista">
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Sesión individual por videollamada</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Desde casa o donde te sientas cómoda</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>El mismo acompañamiento que en consulta</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Primera llamada de valoración gratuita</span></li>
-              </ul>
-            </li>
-            <li class="tarifa6 tarifa6--borde">
-              <span class="tarifa6__etiqueta">Ahorra</span>
-              <div class="tarifa6__cabecera">
-                <svg class="tarifa6__icono" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect x="8" y="16" width="32" height="24" rx="2"/><path d="M8 24 H40 M24 16 V40"/><path d="M24 16 C 20 8, 12 8, 14 14 C 16 17, 22 16, 24 16 Z M24 16 C 28 8, 36 8, 34 14 C 32 17, 26 16, 24 16 Z"/></svg>
-                <h3 class="tarifa6__titulo">Pack de 5</h3>
-              </div>
-              <p class="tarifa6__desc">Para darle continuidad al proceso.</p>
-              <div class="tarifa6__importe"><span class="tarifa6__cifra">325 €</span><span class="tarifa6__por">/ 5 sesiones</span></div>
-              <p class="tarifa6__duracion">[Duración] min</p>
-              <a class="tarifa6__boton" href="#contacto">Reservar pack</a>
-              <span class="tarifa6__separador" aria-hidden="true"></span>
-              <ul class="tarifa6__lista">
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>5 sesiones individuales</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Válido para [modalidades]</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Caduca a los [plazo]</span></li>
-                <li><svg class="tarifa6__check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.5 L9 13 L14 7.5"/></svg><span>Ahorras 25 € frente a sesiones sueltas</span></li>
-              </ul>
-            </li>
-          </ul>
-        </div>
-      </section>
     </div>
 
     <!-- ===== Colaboraciones ===== -->
@@ -949,59 +532,6 @@
       </div>
     </section>
 
-    <!-- ===== Agenda ===== -->
-    <section class="agenda" id="agenda" hidden>
-      <div class="contenedor contenedor--estrecho">
-        <div class="agenda__cabecera">
-          <div>
-            <p class="manuscrita">próximos encuentros</p>
-            <h2>Agenda</h2>
-          </div>
-          <p>Talleres, encuentros en la naturaleza y prácticas en grupo. Plazas limitadas para cuidar cada grupo.</p>
-        </div>
-
-        <ul class="eventos">
-          <li class="evento">
-            <div class="evento__fecha"><span>Nov</span><strong>21</strong><small>Sábado</small></div>
-            <div class="evento__info">
-              <p class="evento__tipo evento__tipo--circulo">Círculo de Mujeres</p>
-              <h3>Encuentro de noviembre: escuchar el cuerpo</h3>
-              <p>10:00 – 13:00 · [Lugar], Mallorca</p>
-            </div>
-            <a href="#contacto" class="boton boton--linea">Reservar plaza</a>
-          </li>
-          <li class="evento">
-            <div class="evento__fecha"><span>Nov</span><strong>29</strong><small>Domingo</small></div>
-            <div class="evento__info">
-              <p class="evento__tipo evento__tipo--naturaleza">Naturaleza</p>
-              <h3>Terapia grupal en la naturaleza: un paseo consciente por el bosque, con Malena Bibiloni</h3>
-              <p>10:00 – 13:30 · Serra de Tramuntana</p>
-            </div>
-            <a href="#contacto" class="boton boton--linea">Reservar plaza</a>
-          </li>
-          <li class="evento">
-            <div class="evento__fecha"><span>Dic</span><strong>3</strong><small>Jueves</small></div>
-            <div class="evento__info">
-              <p class="evento__tipo evento__tipo--consulta">En consulta</p>
-              <h3>Taller: convivir con la ansiedad desde la aceptación</h3>
-              <p>18:30 – 20:30 · Consulta, Palma</p>
-            </div>
-            <a href="#contacto" class="boton boton--linea">Reservar plaza</a>
-          </li>
-          <li class="evento">
-            <div class="evento__fecha"><span>Dic</span><strong>10</strong><small>Miércoles</small></div>
-            <div class="evento__info">
-              <p class="evento__tipo evento__tipo--online">Online</p>
-              <h3>Práctica guiada de mindfulness para cerrar el año</h3>
-              <p>19:00 – 20:00 · Online, por videollamada</p>
-            </div>
-            <a href="#contacto" class="boton boton--linea">Apuntarme</a>
-          </li>
-        </ul>
-
-        <a href="#agenda" class="enlace-subrayado">Ver toda la agenda</a>
-      </div>
-    </section>
   </main>
 
   <!-- ===== Pie ===== -->
@@ -1051,7 +581,7 @@
     }));
 
     // Enlace activo del menú según la sección que cruza el centro de la pantalla
-    const enlaces = [...menu.querySelectorAll('a[href^="#"]:not(.cabecera__cta)')];
+    const enlaces = [...menu.querySelectorAll('a[href^="#"]')];
     const visibles = new Set();
     const observador = new IntersectionObserver(entradas => {
       entradas.forEach(e => e.isIntersecting ? visibles.add(e.target.id) : visibles.delete(e.target.id));
@@ -1063,91 +593,8 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     enlaces.forEach(a => { const s = document.querySelector(a.hash); if (s) observador.observe(s); });
 
-    // ----- Cabecera anterior, para comparar -----
-    const cabv1 = document.getElementById('cabv1');
     const cabecera = document.getElementById('cabecera');
-    const cabv1Btn = document.getElementById('cabv1-menu-btn');
-    const cabv1Menu = document.getElementById('cabv1-menu');
-    const cerrarMenus = () => {
-      menu.classList.remove('menu--abierto'); menuBtn.setAttribute('aria-expanded', false);
-      cabv1Menu.classList.remove('cabv1__menu--abierto'); cabv1Btn.setAttribute('aria-expanded', false);
-    };
-    cabv1Btn.addEventListener('click', () => {
-      const abierto = cabv1Menu.classList.toggle('cabv1__menu--abierto');
-      cabv1Btn.setAttribute('aria-expanded', abierto);
-    });
-    cabv1Menu.querySelectorAll('a').forEach(a => a.addEventListener('click', cerrarMenus));
-    // La portada ocupa el resto de la ventana bajo la cabecera anterior
-    const medirCabecera = () => document.documentElement.style.setProperty('--alto-cabecera', cabv1.offsetHeight + 'px');
-    addEventListener('resize', medirCabecera);
-    const sombra = () => cabv1.classList.toggle('cabv1--fija', scrollY > 40);
-    addEventListener('scroll', sombra, { passive: true });
-    sombra();
-    // Logos para comparar: al pulsar el logo pasa al siguiente
-    // Sello de la cápsula: al pulsarlo pasa al siguiente (el símbolo de cada logo, sin el nombre)
-    const SELLOS = ['montana', 'v1', 'v19', 'v24', 'v18'];
-    const selloImg = document.getElementById('sello-img');
-    const selloBtn = document.getElementById('sello-btn');
-    let selloActual = 0;
-    try { selloActual = Math.max(0, SELLOS.indexOf(localStorage.getItem('sello-elegido'))); } catch (e) {}
-    const mostrarSello = () => {
-      const v = SELLOS[selloActual];
-      selloImg.src = `../../imagenes/utilizado/sello-${v}.png`;
-      selloBtn.title = `Logo ${v} (${selloActual + 1}/${SELLOS.length}) · pulsa para ver el siguiente`;
-      selloBtn.setAttribute('aria-label', `Logo ${v}. Pulsa para ver el siguiente`);
-      try { localStorage.setItem('sello-elegido', v); } catch (e) {}
-    };
-    selloBtn.addEventListener('click', () => {
-      selloActual = (selloActual + 1) % SELLOS.length;
-      mostrarSello();
-    });
-    mostrarSello();
-
-    const LOGOS = ['v1', 'v10', 'v19', 'v24', 'v18'];
-    const logoImg = document.getElementById('logo-img');
-    const logoBtn = document.getElementById('logo-btn');
-    let logoActual = 0;
-    try { logoActual = Math.max(0, LOGOS.indexOf(localStorage.getItem('logo-elegido'))); } catch (e) {}
-    const mostrarLogo = () => {
-      const v = LOGOS[logoActual];
-      logoImg.src = `../../imagenes/utilizado/${v}.png`;
-      logoBtn.title = `Logo ${v} (${logoActual + 1}/${LOGOS.length}) · pulsa para ver el siguiente`;
-      logoBtn.setAttribute('aria-label', `Logo ${v}. Pulsa para ver el siguiente`);
-      try { localStorage.setItem('logo-elegido', v); } catch (e) {}
-    };
-    logoBtn.addEventListener('click', () => {
-      logoActual = (logoActual + 1) % LOGOS.length;
-      mostrarLogo();
-      medirCabecera();
-    });
-    mostrarLogo();
-    logoImg.addEventListener('load', medirCabecera);
-    medirCabecera();
-    // La flechita junto al logo pasa a la siguiente variante de cabecera y la recuerda
-    // (para añadir otra, se mete en VARIANTES con su clase nav-<nombre> en <html>)
-    const VARIANTES = ['antigua', 'nueva', 'esconde'];
-    const NOMBRES = { antigua: 'la cabecera original', nueva: 'la cápsula flotante', esconde: 'la cápsula que se esconde' };
     const raiz = document.documentElement;
-    const varianteActual = () => VARIANTES.find(v => raiz.classList.contains('nav-' + v)) || 'nueva';
-    const rotularFlechas = () => {
-      const siguiente = VARIANTES[(VARIANTES.indexOf(varianteActual()) + 1) % VARIANTES.length];
-      document.querySelectorAll('[data-cambiar-cabecera]').forEach(b => {
-        b.setAttribute('aria-label', 'Ver ' + NOMBRES[siguiente]);
-        b.title = 'Ver ' + NOMBRES[siguiente];
-      });
-    };
-    document.querySelectorAll('[data-cambiar-cabecera]').forEach(b => b.addEventListener('click', () => {
-      const siguiente = VARIANTES[(VARIANTES.indexOf(varianteActual()) + 1) % VARIANTES.length];
-      VARIANTES.forEach(v => raiz.classList.remove('nav-' + v));
-      raiz.classList.add('nav-' + siguiente);
-      try { localStorage.setItem('variante-cabecera', siguiente); } catch (e) {}
-      cerrarMenus();
-      mostrarCapsula();
-      medirCabecera();
-      rotularFlechas();
-    }));
-    rotularFlechas();
-
     // Cápsula que se esconde: al bajar se va hacia arriba y al subir vuelve (solo en la variante «esconde»)
     const altoPortada = () => document.getElementById('inicio').offsetHeight; // la portada visible
     let ultimoY = scrollY;
@@ -1176,52 +623,6 @@
       ultimoY = y;
     }, { passive: true });
 
-    // ===== Flecha de portadas (provisional) · para quitarla, borrar este bloque =====
-    // Cambia entre las tres portadas; en las dos nuevas, el menú va sin «Llamada de valoración»
-    document.querySelector('.cambiar-portada').addEventListener('click', () => {
-      // Tres versiones en orden: Mallorca → butacas → montaña → Mallorca
-      const versiones = [...document.querySelectorAll('.portadas > section')];
-      const actual = versiones.findIndex((s) => !s.hidden);
-      const siguiente = versiones[(actual + 1) % versiones.length];
-      versiones.forEach((s) => { s.hidden = s !== siguiente; s.removeAttribute('id'); });
-      siguiente.id = 'inicio';
-      raiz.classList.toggle('portada-nueva', siguiente !== versiones[versiones.length - 1]);
-      colocarFotoPortada();
-    });
-    // ===== /Flecha de portadas =====
-
-    // Portada nueva: coloca la foto para que el horizonte del mar (33,6 % de su alto) caiga entre el título
-    // y el párrafo, y el papel rasgado (68,5 %) nunca asome por encima del borde inferior de la pantalla
-    const colocarFotoPortada = () => {
-      const portada = document.querySelector('.portada2');
-      if (!portada || portada.hidden) return;
-      const arriba = portada.getBoundingClientRect().top;
-      const titulo = portada.querySelector('.portada2__titulo').getBoundingClientRect();
-      const parrafo = portada.querySelector('.portada2__texto').getBoundingClientRect();
-      // A medio camino entre el título y el párrafo
-      const horizonte = (titulo.bottom + parrafo.top) / 2 - arriba;
-      const pantalla = portada.querySelector('.portada2__contenedor').offsetHeight;
-      const alto = Math.max(portada.offsetWidth * 928 / 1232, (pantalla - horizonte) / 0.349);
-      portada.style.setProperty('--foto-alto', alto + 'px');
-      portada.style.setProperty('--foto-top', (horizonte - alto * 0.336) + 'px');
-    };
-    colocarFotoPortada();
-    document.fonts.ready.then(colocarFotoPortada);
-    addEventListener('resize', colocarFotoPortada);
-
-    // Dibujos de las líneas: al pulsar, pasa a la siguiente opción (sin seguir el enlace de la tarjeta)
-    document.querySelectorAll('.linea__dibujo[data-opciones]').forEach(img => {
-      const opciones = img.dataset.opciones.split(',').map(o => o.trim());
-      let actual = 0;
-      opciones.forEach(o => { new Image().src = o; });
-      img.addEventListener('click', e => {
-        e.preventDefault();
-        actual = (actual + 1) % opciones.length;
-        img.src = opciones[actual];
-        img.classList.toggle('linea__dibujo--antiguo', opciones[actual].endsWith('.png'));
-      });
-    });
   </script>
-  <script src="selector-version.js"></script><!-- SELECTOR DE VERSIONES (provisional) -->
 </body>
 </html>
