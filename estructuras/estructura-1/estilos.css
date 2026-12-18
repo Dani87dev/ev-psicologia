@@ -480,7 +480,7 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
   top: 42%; right: -3%; bottom: -10%; left: 38%; background: var(--grano), linear-gradient(160deg, #8b5145, #9c5a44);
   border-radius: 60% 40% 55% 45% / 40% 35% 65% 60%;
 }
-.circulo__marco img { position: relative; display: block; z-index: 1; border: 8px solid #f6efe4; border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: 55% 50%; width: 100%; }
+.circulo__marco img { position: relative; display: block; z-index: 1; border: 8px solid #f6efe4; border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: 25% 50%; width: 100%; }
 
 /* ----- Agenda ----- */
 .agenda { padding: 6.8rem 0 8rem; }
