@@ -1451,3 +1451,17 @@ html:not(.nav-antigua) .cabv1, html.nav-antigua .cabecera { display: none; }
 }
 /* Versión anterior oculta: nada de su contenido se ve */
 #enfoque-anterior[hidden], #enfoque[hidden] { display: none; }
+
+/* ===== Portada tercera versión: butacas en la montaña (la cambia la flecha) =====
+   Usa la misma distribución que la portada de montaña (.hero); solo cambia la foto */
+.portada-sillas[hidden] { display: none; }
+/* Ocupa exactamente la pantalla: la foto no lleva papel rasgado, así que no hace falta el alto extra de .hero */
+.portada-sillas { min-height: var(--portada-alto); padding-bottom: 0; }
+/* Cambio de sección recto: sin el degradado de la portada de montaña */
+.portada-sillas::after { content: none; }
+.portada-sillas .hero__velo { -webkit-mask-image: none; mask-image: none; }
+.portada-sillas__imagen { object-position: 35% 100%; }
+/* Móvil: encuadre que deja ver las dos butacas */
+@media (max-width: 700px) {
+  .portada-sillas__imagen { object-position: 71% 100%; }
+}

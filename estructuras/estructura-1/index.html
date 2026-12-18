@@ -89,7 +89,7 @@
          La visible es la que lleva id="inicio" ===== -->
     <div class="portadas">
     <!-- Portada nueva: Mallorca -->
-    <section class="portada2" id="inicio">
+    <section class="portada2" hidden>
       <img class="portada2__imagen" src="../../imagenes/utilizado/portada-mallorca.jpg?v=2" alt="">
       <div class="portada2__velo"></div>
       <div class="portada2__contenedor">
@@ -104,6 +104,21 @@
           Escríbeme por WhatsApp
         </a>
       </div>
+    </section>
+
+    <!-- Portada tercera versión: butacas en la montaña (la cambia la flecha). Misma distribución que la portada de montaña -->
+    <section class="hero portada-sillas" id="inicio">
+      <img class="hero__imagen portada-sillas__imagen" src="../../imagenes/utilizado/hero-sillas-2.webp" alt="Dos butacas con una mesita de té frente a una montaña">
+      <div class="hero__velo"></div>
+      <div class="contenedor-portada hero__contenedor"><div class="hero__texto">
+        <p class="antetitulo">Psicología sanitaria · Palma y online</p>
+        <h1>Un lugar firme desde el que mirar <em>lo que cambia</em></h1>
+        <p class="hero__subtitulo">Terapia psicológica con perspectiva de género, desde la terapia de aceptación y compromiso y el mindfulness.</p>
+        <div class="botones">
+          <a href="#contacto" class="boton boton--grande boton--claro">Agenda tu llamada de valoración</a>
+          <a href="#sobre-mi" class="boton boton--grande boton--borde">Conóceme</a>
+        </div>
+      </div></div>
     </section>
 
     <!-- Portada anterior: montaña -->
@@ -1096,14 +1111,15 @@
     }, { passive: true });
 
     // ===== Flecha de portadas (provisional) · para quitarla, borrar este bloque =====
-    // Alterna entre la portada nueva (por defecto) y la anterior; con la nueva, el menú va sin «Llamada de valoración»
+    // Cambia entre las tres portadas; en las dos nuevas, el menú va sin «Llamada de valoración»
     document.querySelector('.cambiar-portada').addEventListener('click', () => {
-      const [nueva, anterior] = document.querySelectorAll('.portadas > section');
-      const verNueva = nueva.hidden;
-      nueva.hidden = !verNueva; anterior.hidden = verNueva;
-      (verNueva ? anterior : nueva).removeAttribute('id');
-      (verNueva ? nueva : anterior).id = 'inicio';
-      raiz.classList.toggle('portada-nueva', verNueva);
+      // Tres versiones en orden: Mallorca → butacas → montaña → Mallorca
+      const versiones = [...document.querySelectorAll('.portadas > section')];
+      const actual = versiones.findIndex((s) => !s.hidden);
+      const siguiente = versiones[(actual + 1) % versiones.length];
+      versiones.forEach((s) => { s.hidden = s !== siguiente; s.removeAttribute('id'); });
+      siguiente.id = 'inicio';
+      raiz.classList.toggle('portada-nueva', siguiente !== versiones[versiones.length - 1]);
       colocarFotoPortada();
     });
     // ===== /Flecha de portadas =====
