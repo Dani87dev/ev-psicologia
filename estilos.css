@@ -33,6 +33,8 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hueco-cabecera) + 16px); }
+#circulo { scroll-margin-top: -100px; } /* al ir desde el menú, la sección sube hasta la altura de la segunda imagen */
+#medios { scroll-margin-top: -150px; } /* al ir desde el menú, la sección sube hasta la altura de la segunda imagen */
 /* La portada y «Sobre mí» miden una pantalla: al acercarse a ellas, el scroll las encaja enteras bajo la cabecera */
 html { scroll-snap-type: y proximity; }
 body { font-family: var(--sans); color: var(--texto); background: var(--papel); line-height: 1.6; font-size: 1rem; }

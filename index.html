@@ -39,14 +39,14 @@
   <header class="cabecera" id="cabecera">
     <div class="cabecera__capsula">
       <div class="cabecera__marca">
-        <button type="button" class="cabecera__sello-btn" id="sello-btn" aria-label="Logo montaña"><img class="cabecera__sello" id="sello-img" src="imagenes/utilizado/sello-montana.png" alt="" width="50" height="50"></button>
+        <a href="#inicio" class="cabecera__sello-enlace" aria-label="María del Diego Barquín · inicio"><img class="cabecera__sello" src="imagenes/utilizado/sello-montana.png" alt="" width="50" height="50"></a>
         <a href="#inicio" class="cabecera__nombre" aria-label="María del Diego Barquín · inicio">María del Diego<br>Barquín</a>
       </div>
       <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
       <nav class="menu" id="menu" aria-label="Principal">
-        <a href="#enfoque">Enfoque</a>
+        <a href="#enfoque-columnas">Enfoque</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#circulo">Círculo de Mujeres</a>
         <a href="#medios">En los medios</a>
@@ -104,7 +104,7 @@
           <p class="lineas-v18__intro">Tres maneras de mirar que se entrelazan en cada sesión, a tu ritmo y sin juicios.</p>
         </header>
         <img class="lineas-v18__foto" src="imagenes/utilizado/maria-jardin.jpg" alt="María del Diego de espaldas en un jardín mediterráneo" loading="lazy">
-        <div class="lineas-v18__columnas">
+        <div class="lineas-v18__columnas" id="enfoque-columnas">
           <article class="lineas-v18__col">
             <h3>Aceptación y compromiso</h3>
             <p class="lineas-v18__subtitulo">Hacer espacio a lo que duele, sin que sea eso lo que decida por ti, y caminar hacia lo que de verdad te importa.</p>
@@ -346,7 +346,6 @@
       <section class="precios" data-version="v30" aria-labelledby="precios-titulo">
         <img class="precios__fondo" src="imagenes/utilizado/fondo-rincon-consulta.png" alt="" loading="lazy">
         <div class="precios__inner">
-          <span class="precios__antetitulo">Precios</span>
           <h2 class="precios__titulo" id="precios-titulo">Sesiones y <em>tarifas</em></h2>
           <ul class="precios__tarjetas">
             <li class="precio" tabindex="0">
