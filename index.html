@@ -59,8 +59,12 @@
     <div class="portadas">
     <!-- Portada de butacas (la única portada) -->
     <section class="hero portada-sillas" id="inicio">
-      <img class="hero__imagen portada-sillas__imagen" src="imagenes/utilizado/hero-sillas-2.webp" alt="Dos butacas con una mesita de té frente a una montaña">
+      <picture>
+        <source media="(max-width: 700px)" srcset="imagenes/utilizado/hero-sillas-vertical-2.webp">
+        <img class="hero__imagen portada-sillas__imagen" src="imagenes/utilizado/hero-sillas-2.webp" alt="Dos butacas con una mesita de té frente a una montaña">
+      </picture>
       <div class="hero__velo"></div>
+            <button type="button" class="portada-sillas__alternar" aria-pressed="false" aria-label="Ver la foto original"><span aria-hidden="true">&#8644;</span></button>
       <div class="contenedor-portada hero__contenedor"><div class="hero__texto">
         <p class="antetitulo">Psicología sanitaria · Palma y online</p>
         <h1>Un lugar firme desde el que mirar <em>lo que cambia</em></h1>
@@ -447,57 +451,62 @@
         </ul>
 
         <div class="colab__abanico">
-        <a class="colab__nav colab__nav--1" href="https://herbetadelbosc.com/" target="_blank" rel="noopener" aria-label="Herbeta del Bosc (se abre en otra pestaña)">
-          <div class="colab__barra">
-            <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="colab__url">herbetadelbosc.com</div>
-            <div class="colab__barra-hueco"></div>
-          </div>
-          <img class="colab__web" src="imagenes/utilizado/web-herbeta.jpg" alt="Portada de la web de Herbeta del Bosc">
-        </a>
-        <a class="colab__nav colab__nav--2" href="https://iki.health/es" target="_blank" rel="noopener" aria-label="IKI Health (se abre en otra pestaña)">
-          <div class="colab__barra">
-            <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="colab__url">iki.health</div>
-            <div class="colab__barra-hueco"></div>
-          </div>
-          <img class="colab__web" src="imagenes/utilizado/web-iki.jpg" alt="Portada de la web de IKI Health">
-        </a>
-        <a class="colab__nav colab__nav--3" href="https://probrehabilitacion.com/" target="_blank" rel="noopener" aria-label="PROB (se abre en otra pestaña)">
-          <div class="colab__barra">
-            <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="colab__url">probrehabilitacion.com</div>
-            <div class="colab__barra-hueco"></div>
-          </div>
-          <img class="colab__web" src="imagenes/utilizado/web-prob.jpg" alt="Portada de la web de PROB">
-        </a>
-        <a class="colab__nav colab__nav--4" href="https://www.elabalears.org/" target="_blank" rel="noopener" aria-label="ELA Balears (se abre en otra pestaña)">
-          <div class="colab__barra">
-            <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="colab__url">elabalears.org</div>
-            <div class="colab__barra-hueco"></div>
-          </div>
-          <img class="colab__web" src="imagenes/utilizado/web-ela.jpg" alt="Portada de la web de ELA Balears">
-        </a>
+        <div class="colab__item colab__item--1">
+          <a class="colab__nav colab__nav--1" href="https://herbetadelbosc.com/" target="_blank" rel="noopener" aria-label="Herbeta del Bosc (se abre en otra pestaña)">
+            <div class="colab__barra">
+              <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="colab__url">herbetadelbosc.com</div>
+              <div class="colab__barra-hueco"></div>
+            </div>
+            <img class="colab__web" src="imagenes/utilizado/web-herbeta.jpg" alt="Portada de la web de Herbeta del Bosc">
+          </a>
+            <div class="colab__texto colab__texto--1">
+              <h3>Herbeta del Bosc</h3>
+              <p>Experiencias guiadas en la naturaleza de Mallorca: baños de bosque, educación ambiental y propuestas creativas.</p>
+            </div>
         </div>
-
-        <div class="colab__textos">
-          <div class="colab__texto colab__texto--1">
-            <h3>Herbeta del Bosc</h3>
-            <p>Experiencias guiadas en la naturaleza de Mallorca: baños de bosque, educación ambiental y propuestas creativas.</p>
-          </div>
-          <div class="colab__texto colab__texto--2">
-            <h3>IKI Health</h3>
-            <p>Plataforma de salud de la mujer que ayuda a los profesionales a acompañar a sus pacientes entre consultas.</p>
-          </div>
-          <div class="colab__texto colab__texto--3">
-            <h3>PROB</h3>
-            <p>Centro de medicina física y rehabilitación en Palma, con un enfoque integral y transdisciplinar.</p>
-          </div>
-          <div class="colab__texto colab__texto--4">
-            <h3>ELA Balears</h3>
-            <p>Asociación balear de esclerosis lateral amiotrófica, que acompaña a las personas afectadas y a sus familias.</p>
-          </div>
+        <div class="colab__item colab__item--2">
+          <a class="colab__nav colab__nav--2" href="https://iki.health/es" target="_blank" rel="noopener" aria-label="IKI Health (se abre en otra pestaña)">
+            <div class="colab__barra">
+              <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="colab__url">iki.health</div>
+              <div class="colab__barra-hueco"></div>
+            </div>
+            <img class="colab__web" src="imagenes/utilizado/web-iki.jpg" alt="Portada de la web de IKI Health">
+          </a>
+            <div class="colab__texto colab__texto--2">
+              <h3>IKI Health</h3>
+              <p>Plataforma de salud de la mujer que ayuda a los profesionales a acompañar a sus pacientes entre consultas.</p>
+            </div>
+        </div>
+        <div class="colab__item colab__item--3">
+          <a class="colab__nav colab__nav--3" href="https://probrehabilitacion.com/" target="_blank" rel="noopener" aria-label="PROB (se abre en otra pestaña)">
+            <div class="colab__barra">
+              <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="colab__url">probrehabilitacion.com</div>
+              <div class="colab__barra-hueco"></div>
+            </div>
+            <img class="colab__web" src="imagenes/utilizado/web-prob.jpg" alt="Portada de la web de PROB">
+          </a>
+            <div class="colab__texto colab__texto--3">
+              <h3>PROB</h3>
+              <p>Centro de medicina física y rehabilitación en Palma, con un enfoque integral y transdisciplinar.</p>
+            </div>
+        </div>
+        <div class="colab__item colab__item--4">
+          <a class="colab__nav colab__nav--4" href="https://www.elabalears.org/" target="_blank" rel="noopener" aria-label="ELA Balears (se abre en otra pestaña)">
+            <div class="colab__barra">
+              <div class="colab__puntos" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="colab__url">elabalears.org</div>
+              <div class="colab__barra-hueco"></div>
+            </div>
+            <img class="colab__web" src="imagenes/utilizado/web-ela.jpg" alt="Portada de la web de ELA Balears">
+          </a>
+            <div class="colab__texto colab__texto--4">
+              <h3>ELA Balears</h3>
+              <p>Asociación balear de esclerosis lateral amiotrófica, que acompaña a las personas afectadas y a sus familias.</p>
+            </div>
+        </div>
         </div>
 
         <a class="colab__sello" href="https://www.doctoralia.es/perfil/maria-del-diego-barquin" target="_blank" rel="noopener">
@@ -599,6 +608,19 @@
       ultimoY = y;
     }, { passive: true });
 
+    // Portada: el botón redondo cambia entre la foto vertical (móvil) y la original apaisada
+    (function () {
+      const boton = document.querySelector('.portada-sillas__alternar');
+      const fuente = document.querySelector('.portada-sillas picture source');
+      if (!boton || !fuente) return;
+      boton.addEventListener('click', () => {
+        const verOriginal = boton.getAttribute('aria-pressed') !== 'true';
+        boton.setAttribute('aria-pressed', verOriginal ? 'true' : 'false');
+        boton.setAttribute('aria-label', verOriginal ? 'Volver a la foto vertical' : 'Ver la foto original');
+        // Un media que nunca se cumple desactiva la fuente móvil y la imagen usa la original
+        fuente.media = verOriginal ? 'not all' : '(max-width: 700px)';
+      });
+    })();
   </script>
 </body>
 </html>

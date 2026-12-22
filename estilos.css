@@ -878,20 +878,25 @@ a.cabecera__nombre { text-decoration: none; }
 
 /* Abanico de navegadores */
 /* Cuatro navegadores abiertos en abanico; el alto sigue al ancho */
-.colab__abanico { position: relative; margin-top: 72px; width: 100%; aspect-ratio: 1200 / 340; }
+.colab__abanico { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 72px; width: 100%; }
+/* Cada web va con su descripción debajo: el elemento lleva la posición, la tarjeta gira sola */
+.colab__item { grid-area: 1 / 1; width: 33%; display: flex; flex-direction: column; align-items: stretch; }
+.colab__item--1 { margin-left: 3%; margin-top: 44px; }
+.colab__item--2 { margin-left: 23.33%; margin-top: 8px; }
+.colab__item--3 { margin-left: 43.67%; margin-top: 8px; }
+.colab__item--4 { margin-left: 64%; margin-top: 44px; }
 .colab__nav {
-  position: absolute; display: block; border-radius: 10px; overflow: hidden;
+  position: relative; display: block; border-radius: 10px; overflow: hidden;
   background: #FFFFFF; border: 1px solid #E2D8C8;
   box-shadow: 0 22px 48px -26px rgba(34, 50, 63, .45);
   /* Misma curva y duración que el abanico de Estudi Vila */
   transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .8s ease;  /* el borde y la sombra cambian al momento */
   text-decoration: none;
 }
-.colab__nav--1, .colab__nav--2, .colab__nav--3, .colab__nav--4 { width: 33%; }
-.colab__nav--1 { left: 3%; top: 44px; transform: rotate(-5deg); z-index: 3; }
-.colab__nav--2 { left: 23.33%; top: 8px; transform: rotate(-1.5deg); z-index: 3; }
-.colab__nav--3 { left: 43.67%; top: 8px; transform: rotate(1.5deg); z-index: 3; }
-.colab__nav--4 { left: 64%; top: 44px; transform: rotate(5deg); z-index: 2; }
+.colab__nav--1 { transform: rotate(-5deg); z-index: 3; }
+.colab__nav--2 { transform: rotate(-1.5deg); z-index: 3; }
+.colab__nav--3 { transform: rotate(1.5deg); z-index: 3; }
+.colab__nav--4 { transform: rotate(5deg); z-index: 2; }
 /* Al pasar el ratón: se endereza, sube un poco, crece algo y pasa al frente sin moverse a los lados */
 /* Marcada: borde terracota claro, más grueso (el borde de 1 px más un anillo de 2 px por fuera) */
 .colab__nav:hover, .colab__nav:focus-visible { transform: translateY(-8px) rotate(0deg) scale(1.15); z-index: 4; border-color: #D9A07A; box-shadow: 0 0 0 2px #D9A07A, 0 30px 60px -26px rgba(34, 50, 63, .55); filter: none; }
@@ -921,16 +926,16 @@ a.cabecera__nombre { text-decoration: none; }
 .colab__web { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0%; }
 
 /* Textos bajo el abanico */
-.colab__textos { margin-top: 30px; width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
-.colab__textos h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; line-height: 1.1; color: #22323F; }
-.colab__textos p { margin: 10px 0 0; font-size: 15px; font-weight: 300; line-height: 1.7; color: #4A4640; }
+.colab__texto { width: 57%; margin: 26px auto 0; text-align: center; }
+.colab__texto h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; line-height: 1.1; color: #22323F; }
+.colab__texto p { margin: 10px 0 0; font-size: 15px; font-weight: 300; line-height: 1.7; color: #4A4640; }
 /* Al marcar una web (o pasar por un texto), los textos de las demás se apagan */
 .colab__texto { transition: opacity .8s ease, filter .8s ease; }
 .colab__inner:has(.colab__nav--1:is(:hover, :focus-visible)) .colab__texto:not(.colab__texto--1),
 .colab__inner:has(.colab__nav--2:is(:hover, :focus-visible)) .colab__texto:not(.colab__texto--2),
 .colab__inner:has(.colab__nav--3:is(:hover, :focus-visible)) .colab__texto:not(.colab__texto--3),
 .colab__inner:has(.colab__nav--4:is(:hover, :focus-visible)) .colab__texto:not(.colab__texto--4),
-.colab__textos:has(.colab__texto:hover) .colab__texto:not(:hover) { opacity: .35; filter: grayscale(1); }
+.colab__abanico:has(.colab__texto:hover) .colab__texto:not(:hover) { opacity: .35; filter: grayscale(1); }
 
 /* Sello de Doctoralia */
 .colab__sello {
@@ -957,9 +962,10 @@ a.cabecera__nombre { text-decoration: none; }
 }
 /* Móvil: navegadores en columna y sin giros; textos en una columna */
 @media (max-width: 900px) {
-  .colab__abanico { height: auto; aspect-ratio: auto; display: flex; flex-direction: column; gap: 24px; }
-  .colab__nav { position: static; width: 100%; margin: 0; transform: none !important; }
-  .colab__textos { grid-template-columns: 1fr; }
+  .colab__abanico { display: flex; flex-direction: column; gap: 36px; }
+  .colab__item { width: 100%; margin: 0 !important; }
+  .colab__nav { width: 100%; transform: none !important; }
+  .colab__texto { width: 100%; margin-top: 18px; }
 }
 @media (max-width: 860px) {
   .colab__logos { gap: 24px 32px; }
@@ -969,6 +975,25 @@ a.cabecera__nombre { text-decoration: none; }
   .colab__cabecera { gap: 16px; }
   .colab__titulo { font-size: clamp(42px, 12vw, 64px); }
   .colab__subtitulo { font-size: clamp(22px, 6.4vw, 30px); text-align: center; }
+}
+/* Móvil estrecho: logos más pequeños en una rejilla de tres columnas (Diario de Mallorca, muy ancho, ocupa la última fila);
+   cada logo cabe en su celda y ninguno se sale de la pantalla */
+@media (max-width: 600px) {
+  .colab__logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 10px; margin-top: 40px; justify-items: center; align-items: center; }
+  .colab__logos li { min-width: 0; width: 100%; display: flex; justify-content: center; align-items: center; }
+  .colab__logos img { width: auto; max-width: 100%; object-fit: contain; }
+  .colab__logos .colab__logo--iki { height: 40px; }
+  .colab__logos .colab__logo--prob { height: 28px; }
+  .colab__logos .colab__logo--herbeta { height: 28px; }
+  .colab__logos .colab__logo--ela { height: 26px; }
+  .colab__logos .colab__logo--rne { height: 36px; width: 36px; }
+  .colab__logos .colab__logo--diario { height: 18px; }
+  .colab__logos li.colab__circulo { padding: 4px 0; }
+  .colab__logos .colab__circulo svg { width: 100px; height: auto; }
+  .colab__logos .colab__circulo-de { font-size: 13px; }
+  .colab__logos .colab__circulo-mujeres { font-size: 20px; }
+  /* El diario va al final, ocupando toda la fila */
+  .colab__logos li:has(.colab__logo--diario) { grid-column: 1 / -1; order: 10; }
 }
 
 /* /Colaboraciones */
@@ -1077,7 +1102,17 @@ a.cabecera__nombre { text-decoration: none; }
 }
 /* Móvil: encuadre que deja ver las dos butacas */
 @media (max-width: 700px) {
-  .portada-sillas__imagen { object-position: 71% 100%; }
+  /* Botón redondo de la portada (solo móvil): cambia entre la foto vertical y la original */
+.portada-sillas__alternar {
+  display: none; position: absolute; z-index: 5; left: 16px; top: calc(var(--hueco-cabecera) + 8px);
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; place-items: center; cursor: pointer;
+  border: 1px solid rgba(245, 239, 227, .6); background: rgba(22, 34, 44, .55); color: var(--crema);
+  font-size: 20px; line-height: 1; -webkit-tap-highlight-color: transparent;
+}
+.portada-sillas__alternar[aria-pressed="true"] { background: var(--crema); color: #22323F; }
+.portada-sillas__alternar:focus-visible { outline: 2px solid var(--crema); outline-offset: 3px; }
+/* Foto vertical con los sillones grandes al fondo: a pantalla completa y centrada, sin zoom */
+  .portada-sillas__imagen { object-position: 50% 100%; }
 }
 
 /* ===== ¿Cómo empezamos? · versión con círculos (segunda versión) ===== */
