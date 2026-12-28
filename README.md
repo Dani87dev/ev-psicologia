@@ -74,7 +74,7 @@ ev-psicologia/
 ├── js/
 │   └── acceso.js           # Access PIN
 ├── imagenes/
-│   └── utilizado/          # Images in use (listed in .gitignore if unused)
+│   └── utilizado/          # Images in use
 ├── documentos/             # Working documents (not published)
 └── CNAME
 ```
