@@ -29,7 +29,7 @@
     "sameAs": ["https://www.doctoralia.es/perfil/maria-del-diego-barquin"]
   }
   </script>
-  <link rel="stylesheet" href="estilos.css?v=101">
+  <link rel="stylesheet" href="estilos.css?v=103">
 </head>
 <body>
   <!-- ===== Cabecera ===== -->
@@ -260,7 +260,8 @@
               <span class="contacto__whatsapp-sub">Escríbeme por WhatsApp</span>
             </div>
           </div>
-          <a class="contacto__llamada" href="https://calendly.com/mariadeldiegobarquinpsico/llamada-de-valoracion" target="_blank" rel="noopener" aria-label="o agenda tu llamada de valoración (se abre en otra pestaña)">o agenda tu llamada de valoración</a>
+          <a class="contacto__llamada" id="abrir-reserva" href="https://calendly.com/mariadeldiegobarquinpsico/llamada-de-valoracion" target="_blank" rel="noopener" aria-label="o agenda tu llamada de valoración (se abre en otra pestaña)">o agenda tu llamada de valoración</a>
+          <p class="contacto__nota">Se abrirá el calendario de Calendly, que usa sus propias cookies.</p>
         </div>
       </div>
     </section>
@@ -553,6 +554,12 @@
     </div>
   </footer>
 
+  <!-- ===== Reserva de la llamada: Calendly solo se carga al pulsar el enlace ===== -->
+  <dialog class="reserva" id="reserva" aria-label="Agenda tu llamada de valoración">
+    <button type="button" class="reserva__cerrar" aria-label="Cerrar el calendario">&times;</button>
+    <p class="reserva__cargando">Cargando el calendario…</p>
+  </dialog>
+
   <script>
     // Menú del móvil
     const menuBtn = document.getElementById('menu-btn');
@@ -621,6 +628,32 @@
         // Un media que nunca se cumple desactiva la fuente móvil y la imagen usa la original
         fuente.media = verOriginal ? 'not all' : '(max-width: 700px)';
       });
+    })();
+
+    // Reserva: en ordenador abre Calendly en una ventana; en móvil y tableta, o con Ctrl/Cmd, el enlace va a otra pestaña
+    (function () {
+      const enlace = document.getElementById('abrir-reserva');
+      const ventana = document.getElementById('reserva');
+      if (!enlace || !ventana || !ventana.showModal) return;
+      const ordenador = matchMedia('(min-width: 901px) and (hover: hover)'); // la misma condición que en el CSS
+      const ponerEtiqueta = () => enlace.setAttribute('aria-label', 'o agenda tu llamada de valoración (se abre en ' + (ordenador.matches ? 'una ventana' : 'otra pestaña') + ')');
+      ponerEtiqueta();
+      ordenador.addEventListener('change', ponerEtiqueta);
+      enlace.addEventListener('click', e => {
+        if (!ordenador.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        if (!ventana.querySelector('iframe')) {
+          const marco = document.createElement('iframe');
+          marco.title = 'Calendario para agendar la llamada de valoración';
+          marco.src = enlace.href + '?embed_type=Inline&embed_domain=' + encodeURIComponent(location.hostname || 'localhost');
+          ventana.append(marco);
+        }
+        ventana.showModal();
+        document.documentElement.classList.add('con-reserva');
+      });
+      ventana.querySelector('.reserva__cerrar').addEventListener('click', () => ventana.close());
+      ventana.addEventListener('click', e => { if (e.target === ventana) ventana.close(); }); // clic fuera
+      ventana.addEventListener('close', () => document.documentElement.classList.remove('con-reserva'));
     })();
   </script>
 </body>
