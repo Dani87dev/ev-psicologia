@@ -213,6 +213,14 @@ a.cabecera__nombre { text-decoration: none; }
 }
 .sobre__texto h2 em { color: inherit; }
 .sobre__texto p { font-size: calc(var(--portada-texto) * var(--sobre-aumento)); line-height: 1.56; margin-bottom: 2.4rem; max-width: 640px; }
+/* «Conoce mi trayectoria»: el botón despliega la formación */
+.trayectoria summary { width: max-content; max-width: 100%; cursor: pointer; list-style: none; }
+.trayectoria summary::-webkit-details-marker { display: none; }
+.trayectoria summary::after { content: ""; width: 8px; height: 8px; margin: -4px 0 0 .8em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.trayectoria[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+.trayectoria__lista { list-style: none; max-width: 640px; margin-top: 1.6rem; }
+.trayectoria__lista li { padding: .75rem 0; border-top: 1px solid rgba(34,48,60,.18); font-size: 1.05rem; line-height: 1.4; }
+.trayectoria__lista strong { display: block; font-weight: 600; color: var(--tinta); }
 
 /* ----- Cita: franja oscura sobre la foto del río ----- */
 /* La foto (1800 × 994) es más alta que la franja (1800 × 865): su parte de abajo,
