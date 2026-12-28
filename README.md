@@ -32,7 +32,7 @@ A custom static website for a general health psychologist who works from a gende
 
 The aim is a calm, trustworthy and easy-to-read site that works just as well on a phone as on a desktop, with no unnecessary weight.
 
-The site is currently a **work in progress under client review**. The home page is the navigable prototype; it is PIN-protected and hidden from search engines.
+The site is currently a **work in progress under client review**. The home page is public and open to search engines; the legal notice and privacy pages are set to noindex.
 
 <br>
 
@@ -71,8 +71,6 @@ The visual identity (logo, palette and typography) was created specifically for 
 ev-psicologia/
 ├── index.html              # Home page (navigable prototype)
 ├── estilos.css             # Styles
-├── js/
-│   └── acceso.js           # Access PIN
 ├── imagenes/
 │   └── utilizado/          # Images in use
 ├── documentos/             # Working documents (not published)
@@ -89,7 +87,7 @@ cd ev-psicologia
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. The site asks for an access PIN.
+Then open `http://localhost:8000`.
 
 <br>
 
